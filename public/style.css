@@ -1153,6 +1153,42 @@ body::after {
   border: 1px solid var(--border);
 }
 
+/* ── Arrivo Mockup ── */
+.arv-mock {
+  background: rgba(8,8,8,0.9);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  font-size: 0.82rem;
+}
+.arv-msg { display: flex; gap: 12px; padding: 16px; }
+.arv-avatar {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #5865f2; color: #fff; font-weight: 700;
+}
+.arv-msg-body { flex: 1; min-width: 0; }
+.arv-author { font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.arv-app { font-size: 0.6rem; padding: 1px 5px; border-radius: 4px; background: #5865f2; color: #fff; }
+.arv-card {
+  border: 1px solid var(--border);
+  border-left: 3px solid #5865f2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+}
+.arv-card-title { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.arv-card-text { color: var(--text-sub); font-size: 0.78rem; margin: 0 0 10px; }
+.arv-answer { display: flex; flex-direction: column; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+.arv-q { font-size: 0.7rem; color: var(--text-muted); }
+.arv-a { color: var(--text); font-size: 0.8rem; }
+.arv-buttons { display: flex; gap: 8px; margin-top: 10px; }
+.arv-btn { font-size: 0.72rem; padding: 5px 12px; border-radius: 6px; color: #fff; }
+.arv-btn--ok { background: #248046; }
+.arv-btn--danger { background: #da373c; }
+.arv-claim { margin-top: 8px; font-size: 0.72rem; color: #34e89a; }
+
 /* ── FlowWave Scene (Three.js full-viewport) ── */
 .flowwave-scene {
   position: relative;

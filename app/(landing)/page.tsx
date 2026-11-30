@@ -11,7 +11,7 @@ import { UPDATES } from './changelog/updates-data';
 
 export const metadata: Metadata = {
   title: 'Flux Network, Tools. Produkte. Indikatoren.',
-  description: 'Flux Network baut digitale Produkte, Developer-Frameworks und TradingView-Indikatoren. LumaSpace, FlowWave, Vex0 und mehr.',
+  description: 'Flux Network baut digitale Produkte, Developer-Frameworks und TradingView-Indikatoren. LumaSpace, FlowWave, Arrivo, Vex0 und mehr.',
   openGraph: {
     type: 'website',
     url: 'https://flux0.dev/',
@@ -60,6 +60,7 @@ export default function LandingPage() {
       <LumaSpaceSection />
       <FlowWaveSection />
       <BuildFrameOSSection />
+      <ArrivoSection />
       <VylderCard />
       <Vex0Section />
       <RoadmapSection />
@@ -166,6 +167,7 @@ const CHANGELOG_ITEMS = UPDATES.slice(0, 5);
 const ROADMAP_ITEMS = [
   { name: 'LumaSpace',      desc: 'KI-gestütztes Produktivitätssystem für Teams', status: 'Live',  cls: 'rm-live',  href: 'https://lumaspace.de/' },
   { name: 'FlowWave',       desc: 'Discord-Bots visuell bauen, ohne Boilerplate', status: 'Beta',  cls: 'rm-beta',  href: 'https://flowwave.app' },
+  { name: 'Arrivo',         desc: 'Discord-Bot für Communitys mit Web-Dashboard',   status: 'Beta',  cls: 'rm-beta',  href: 'https://worker-production-00f59bc8.up.railway.app' },
   { name: 'BuildFrameOS',   desc: 'Digitales Bautagebuch für Bauprojekte',         status: 'Beta',  cls: 'rm-beta',  href: 'https://buildframeos.app' },
   { name: 'Vex0',           desc: 'Open Source Component Framework',              status: 'Dev',   cls: 'rm-dev',   href: '#vex0' },
   { name: 'Vylder',         desc: 'Visueller Website-Builder mit Code-Editor',    status: 'Dev',   cls: 'rm-dev',   href: '#vylder' },
@@ -361,6 +363,78 @@ function BuildFrameOSSection() {
 }
 
 
+const ARRIVO_URL = 'https://worker-production-00f59bc8.up.railway.app';
+
+function ArrivoMockup() {
+  const answers = [
+    { q: 'Wofür brauchst du ein Ticket?', a: 'Rang fehlt' },
+    { q: 'Wie dringend?', a: 'Mittel' },
+  ];
+  return (
+    <div className="arv-mock">
+      <div className="bfo-mock-bar">
+        <span className="dmock-dot" style={{ background: '#ff5f57' }} />
+        <span className="dmock-dot" style={{ background: '#ffbd2e' }} />
+        <span className="dmock-dot" style={{ background: '#28c840' }} />
+        <span className="bfo-mock-url"># ticket-0042</span>
+      </div>
+      <div className="arv-msg">
+        <span className="arv-avatar">A</span>
+        <div className="arv-msg-body">
+          <div className="arv-author">Arrivo <span className="arv-app">APP</span></div>
+          <div className="arv-card">
+            <div className="arv-card-title">🛠️ Support</div>
+            <p className="arv-card-text">Danke, @Bezzo. Das Team meldet sich gleich bei dir.</p>
+            {answers.map(x => (
+              <div key={x.q} className="arv-answer">
+                <span className="arv-q">{x.q}</span>
+                <span className="arv-a">{x.a}</span>
+              </div>
+            ))}
+            <div className="arv-buttons">
+              <span className="arv-btn arv-btn--ok">Übernehmen</span>
+              <span className="arv-btn arv-btn--danger">Schließen</span>
+            </div>
+          </div>
+          <div className="arv-claim">✓ Ticket übernommen von @Staff</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ArrivoSection() {
+  return (
+    <section id="arrivo" className="product-spotlight section">
+      <div className="container">
+        <div className="product-split">
+          <div className="product-split-text">
+            <div className="section-label-row">
+              <span className="dot" />
+              ARRIVO
+            </div>
+            <h2 className="section-title">Dein Server.<br />Ein Bot.</h2>
+            <p className="section-sub">
+              Der Discord-Bot für Communitys. Tickets, Moderation, Level und Willkommensnachrichten, alles im Web-Dashboard eingestellt statt mit Befehlen.
+            </p>
+            <ul className="feature-list">
+              <li>Ticket-System mit Formularen und Bewertungen</li>
+              <li>Verwarnungen, Fälle und Scam-Schutz</li>
+              <li>Level, Wirtschaft und Giveaways</li>
+            </ul>
+            <a href={ARRIVO_URL} className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
+              Arrivo öffnen →
+            </a>
+          </div>
+          <div className="product-split-visual">
+            <ArrivoMockup />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function VylderCard() {
   return (
     <div id="vylder" className="vylder-card-wrap">
@@ -405,6 +479,15 @@ const PRODUCTS = [
     href: 'https://flowwave.app',
   },
   {
+    icon: null,
+    name: 'Arrivo',
+    status: 'Beta',
+    statusClass: 'product-status--dev',
+    desc: 'Der Discord-Bot für Communitys. Tickets, Moderation, Level, Wirtschaft und Willkommensnachrichten, alles im Web-Dashboard eingestellt.',
+    tags: ['Tickets', 'Moderation', 'Level & XP', 'Web-Dashboard'],
+    href: 'https://worker-production-00f59bc8.up.railway.app',
+  },
+  {
     icon: '/lyqdex-icon.PNG' as string | null,
     name: 'LyqDex',
     status: 'In Entwicklung',
@@ -443,7 +526,7 @@ function ProductsSection() {
         </div>
         <div className="section-intro">
           <h2 className="section-title">Was wir bauen.</h2>
-          <p className="section-sub">Fünf Produkte. Unterschiedliche Domänen. Derselbe Anspruch.</p>
+          <p className="section-sub">Sechs Produkte. Unterschiedliche Domänen. Derselbe Anspruch.</p>
         </div>
         <div className="products-list">
           {PRODUCTS.map(p => (
