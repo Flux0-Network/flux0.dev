@@ -1,5 +1,26 @@
 export const UPDATES = [
   {
+    slug:    'flux0-dev-dez-2026',
+    date:    'Dez 2026',
+    product: 'Flux Network',
+    version: 'v1.3.0',
+    tagCls:  'cl-tag--flux',
+    title:   'Neue Docs.',
+    tagline: 'Mehr Produkte. Besser auf dem Handy.',
+    descDe:  'Das große Dezember-Update für flux0.dev: komplett neu gestaltete Docs, Web-Services im Store, Vreo als neues Produkt auf der Startseite und viele Fixes für die mobile Ansicht, vor allem auf dem iPhone.',
+    changes: [
+      'Docs komplett neu gestaltet, mit moderner Seitenleiste und Kategorien für Plugins und Produkte',
+      'Neuer Docs-Bereich für PrismLobby',
+      'Docs auf dem Handy: schwebender Menü-Knopf statt Klappmenü',
+      'Store: neuer Bereich für Web-Services (Webseiten-Entwicklung und Wartung)',
+      'Vreo als neues Produkt: eigene Sektion auf der Startseite, in der Roadmap und in der Produktliste',
+      'Changelog: eigener Filter und eigene Farbe für Vreo',
+      'Fix: Navigation reagiert auf iOS nicht mehr versehentlich auf Berührungen',
+      'Fix: Docs-Leiste verschwindet nicht mehr beim Scrollen in Safari',
+      'Fix: Menüpunkte auf dem Handy öffnen die richtigen Seiten',
+    ],
+  },
+  {
     slug:    'vreo-beta-dez-2026',
     date:    'Dez 2026',
     product: 'Vreo',
