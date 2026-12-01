@@ -479,7 +479,7 @@ const PRODUCTS = [
     href: 'https://flowwave.app',
   },
   {
-    icon: null,
+    icon: '/arrivo-icon.png' as string | null,
     name: 'Arrivo',
     status: 'Beta',
     statusClass: 'product-status--dev',
