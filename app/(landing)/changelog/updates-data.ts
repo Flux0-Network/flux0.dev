@@ -1,5 +1,22 @@
 export const UPDATES = [
   {
+    slug:    'lyxora-verschoben-dez-2026',
+    date:    'Dez 2026',
+    product: 'Flux Network',
+    version: 'Info',
+    tagCls:  'cl-tag--flux',
+    title:   'Lyxora verschoben',
+    tagline: 'Start Anfang 2027.',
+    descDe:  'Der Start von Lyxora verschiebt sich auf Anfang 2027. Vorher läuft eine Beta-Phase mit ausgewählten Testern, und einige Bugs müssen noch behoben werden. Lieber ein paar Wochen später als ein holpriger Start.',
+    changes: [
+      'Neuer Release-Zeitraum: Anfang 2027',
+      'Beta-Phase mit ausgewählten Testern startet vorher',
+      'Bekannte Bugs werden vor dem Start behoben',
+      'Eigene Plugins (Lobby, Casino, Crates, Economy) sollen zum Start stabil laufen',
+      'Das genaue Datum folgt nach der Beta auf Discord und hier im Changelog',
+    ],
+  },
+  {
     slug:    'prism-suite-nov-2026',
     date:    'Nov 2026',
     product: 'Flux Network',
