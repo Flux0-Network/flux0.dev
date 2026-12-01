@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { UPDATES, ogUrl, type Update } from './updates-data';
 
 const BASE = typeof window !== 'undefined' ? window.location.origin : 'https://flux0.dev';
-const PRODUCTS = ['Alle', 'LumaSpace', 'FlowWave', 'Vex0', 'BuildFrameOS'];
+const PRODUCTS = ['Alle', 'LumaSpace', 'FlowWave', 'Vreo', 'Vex0', 'BuildFrameOS'];
 
 function UpdateCard({ u }: { u: Update }) {
   const [copied, setCopied] = useState(false);

@@ -1,5 +1,24 @@
 export const UPDATES = [
   {
+    slug:    'vreo-beta-dez-2026',
+    date:    'Dez 2026',
+    product: 'Vreo',
+    version: 'Beta',
+    tagCls:  'cl-tag--vreo',
+    title:   'Vreo ist da',
+    tagline: 'Dein Server. Ein Bot.',
+    descDe:  'Unser Discord-Bot Arrivo heißt ab sofort Vreo und startet in die Beta. Tickets, Moderation, Level und Willkommensnachrichten stellst du im Web-Dashboard ein statt mit Befehlen. Vreo ist ein Public Bot und kann auf jeden Server eingeladen werden.',
+    changes: [
+      'Neuer Name: aus Arrivo wird Vreo, mit neuem Logo',
+      'Web-Dashboard: alle Einstellungen im Browser statt per Befehl',
+      'Ticket-System mit Formularen und Bewertungen',
+      'Moderation: Verwarnungen, Fälle und Scam-Schutz',
+      'Level, Wirtschaft und Giveaways',
+      'Willkommensnachrichten für neue Mitglieder',
+      'Vreo als eigenes Produkt auf der Startseite und in der Produktliste',
+    ],
+  },
+  {
     slug:    'lyxora-verschoben-dez-2026',
     date:    'Dez 2026',
     product: 'Flux Network',
