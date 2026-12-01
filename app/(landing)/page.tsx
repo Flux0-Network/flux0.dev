@@ -11,7 +11,7 @@ import { UPDATES } from './changelog/updates-data';
 
 export const metadata: Metadata = {
   title: 'Flux Network, Tools. Produkte. Indikatoren.',
-  description: 'Flux Network baut digitale Produkte, Developer-Frameworks und TradingView-Indikatoren. LumaSpace, FlowWave, Arrivo, Vex0 und mehr.',
+  description: 'Flux Network baut digitale Produkte, Developer-Frameworks und TradingView-Indikatoren. LumaSpace, FlowWave, Vreo, Vex0 und mehr.',
   openGraph: {
     type: 'website',
     url: 'https://flux0.dev/',
@@ -60,7 +60,7 @@ export default function LandingPage() {
       <LumaSpaceSection />
       <FlowWaveSection />
       <BuildFrameOSSection />
-      <ArrivoSection />
+      <VreoSection />
       <VylderCard />
       <Vex0Section />
       <RoadmapSection />
@@ -167,7 +167,7 @@ const CHANGELOG_ITEMS = UPDATES.slice(0, 5);
 const ROADMAP_ITEMS = [
   { name: 'LumaSpace',      desc: 'KI-gestütztes Produktivitätssystem für Teams', status: 'Live',  cls: 'rm-live',  href: 'https://lumaspace.de/' },
   { name: 'FlowWave',       desc: 'Discord-Bots visuell bauen, ohne Boilerplate', status: 'Beta',  cls: 'rm-beta',  href: 'https://flowwave.app' },
-  { name: 'Arrivo',         desc: 'Discord-Bot für Communitys mit Web-Dashboard',   status: 'Beta',  cls: 'rm-beta',  href: 'https://worker-production-00f59bc8.up.railway.app' },
+  { name: 'Vreo',         desc: 'Discord-Bot für Communitys mit Web-Dashboard',   status: 'Beta',  cls: 'rm-beta',  href: 'https://worker-production-00f59bc8.up.railway.app' },
   { name: 'BuildFrameOS',   desc: 'Digitales Bautagebuch für Bauprojekte',         status: 'Beta',  cls: 'rm-beta',  href: 'https://buildframeos.app' },
   { name: 'Vex0',           desc: 'Open Source Component Framework',              status: 'Dev',   cls: 'rm-dev',   href: '#vex0' },
   { name: 'Vylder',         desc: 'Visueller Website-Builder mit Code-Editor',    status: 'Dev',   cls: 'rm-dev',   href: '#vylder' },
@@ -363,9 +363,9 @@ function BuildFrameOSSection() {
 }
 
 
-const ARRIVO_URL = 'https://worker-production-00f59bc8.up.railway.app';
+const VREO_URL = 'https://worker-production-00f59bc8.up.railway.app';
 
-function ArrivoMockup() {
+function VreoMockup() {
   const answers = [
     { q: 'Wofür brauchst du ein Ticket?', a: 'Rang fehlt' },
     { q: 'Wie dringend?', a: 'Mittel' },
@@ -381,7 +381,7 @@ function ArrivoMockup() {
       <div className="arv-msg">
         <span className="arv-avatar">A</span>
         <div className="arv-msg-body">
-          <div className="arv-author">Arrivo <span className="arv-app">APP</span></div>
+          <div className="arv-author">Vreo <span className="arv-app">APP</span></div>
           <div className="arv-card">
             <div className="arv-card-title">🛠️ Support</div>
             <p className="arv-card-text">Danke, @Bezzo. Das Team meldet sich gleich bei dir.</p>
@@ -403,15 +403,15 @@ function ArrivoMockup() {
   );
 }
 
-function ArrivoSection() {
+function VreoSection() {
   return (
-    <section id="arrivo" className="product-spotlight section">
+    <section id="vreo" className="product-spotlight section">
       <div className="container">
         <div className="product-split">
           <div className="product-split-text">
             <div className="section-label-row">
               <span className="dot" />
-              ARRIVO
+              VREO
             </div>
             <h2 className="section-title">Dein Server.<br />Ein Bot.</h2>
             <p className="section-sub">
@@ -422,12 +422,12 @@ function ArrivoSection() {
               <li>Verwarnungen, Fälle und Scam-Schutz</li>
               <li>Level, Wirtschaft und Giveaways</li>
             </ul>
-            <a href={ARRIVO_URL} className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
-              Arrivo öffnen →
+            <a href={VREO_URL} className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
+              Vreo öffnen →
             </a>
           </div>
           <div className="product-split-visual">
-            <ArrivoMockup />
+            <VreoMockup />
           </div>
         </div>
       </div>
@@ -479,8 +479,8 @@ const PRODUCTS = [
     href: 'https://flowwave.app',
   },
   {
-    icon: '/arrivo-icon.png' as string | null,
-    name: 'Arrivo',
+    icon: '/vreo-icon.png' as string | null,
+    name: 'Vreo',
     status: 'Beta',
     statusClass: 'product-status--dev',
     desc: 'Der Discord-Bot für Communitys. Tickets, Moderation, Level, Wirtschaft und Willkommensnachrichten, alles im Web-Dashboard eingestellt.',
