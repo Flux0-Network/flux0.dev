@@ -30,6 +30,7 @@ interface StoreItem {
   desc: string;
   version: string;
   tags: string[];
+  downloads?: number;
   comingSoon?: boolean;
 }
 
@@ -46,6 +47,7 @@ const ITEMS: StoreItem[] = [
     desc: 'Lobby-Management Plugin für PaperMC-Server. Verwaltet Lobby-Bereiche, Spieler-Routing und bietet eine flexible Konfiguration für Server-Admins.',
     version: 'v1.0',
     tags: ['Lobby', 'Utility', 'Admin'],
+    downloads: 65,
   },
   {
     slug: 'prismquests',
@@ -239,6 +241,14 @@ export default function StorePage() {
             Alle Plugins werden aktiv gepflegt und sind kostenlos auf Modrinth verfügbar.
           </p>
 
+          <div className="store-milestone">
+            <div className="store-milestone-icon">🎉</div>
+            <div className="store-milestone-text">
+              <span className="store-milestone-title">65 Downloads — Danke!</span>
+              <span className="store-milestone-sub">PrismLobby hat soeben die 65 Downloads geknackt. Danke an jeden, der das Plugin heruntergeladen und ausprobiert hat!</span>
+            </div>
+          </div>
+
           <div className="store-grid">
             {ITEMS.filter(i => i.category === 'Plugin').map(item => {
               const cat = CATEGORY_COLORS[item.category];
@@ -256,6 +266,12 @@ export default function StorePage() {
                         {MODRINTH_ICON}
                         Modrinth
                       </span>
+                      {item.downloads !== undefined && (
+                        <span className="store-badge store-badge--downloads">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v13M5 14l7 7 7-7"/><path d="M5 21h14"/></svg>
+                          {item.downloads}
+                        </span>
+                      )}
                       {item.comingSoon && (
                         <span className="store-badge store-badge--soon">Bald</span>
                       )}

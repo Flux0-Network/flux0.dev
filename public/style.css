@@ -3887,6 +3887,30 @@ body::after {
 }
 .store-card--upcoming { opacity: 0.72; }
 .store-card--upcoming:hover { opacity: 0.9; }
+
+/* Downloads badge */
+.store-badge--downloads {
+  background: rgba(99,179,237,0.1);
+  border-color: rgba(99,179,237,0.3);
+  color: #90cdf4;
+  gap: 4px;
+}
+
+/* Milestone banner */
+.store-milestone {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(27,217,106,0.06);
+  border: 1px solid rgba(27,217,106,0.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+}
+.store-milestone-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+.store-milestone-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.store-milestone-title { font-size: .88rem; font-weight: 600; color: #6ee7a8; }
+.store-milestone-sub { font-size: .8rem; color: rgba(232,232,240,0.6); line-height: 1.5; }
 .store-card-cta--disabled {
   display: inline-flex;
   align-items: center;
