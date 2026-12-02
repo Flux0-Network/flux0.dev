@@ -9,6 +9,7 @@ const ACCENT: Record<string, string> = {
   Vex0:         '#fbbf24',
   BuildFrameOS: '#f472b6',
   'Flux Network': '#00d4b1',
+  Vreo:         '#38bdf8',
 };
 
 export async function GET(request: NextRequest) {
