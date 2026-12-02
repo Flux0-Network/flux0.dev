@@ -167,7 +167,7 @@ const CHANGELOG_ITEMS = UPDATES.slice(0, 5);
 const ROADMAP_ITEMS = [
   { name: 'LumaSpace',      desc: 'KI-gestütztes Produktivitätssystem für Teams', status: 'Live',  cls: 'rm-live',  href: 'https://lumaspace.de/' },
   { name: 'FlowWave',       desc: 'Discord-Bots visuell bauen, ohne Boilerplate', status: 'Beta',  cls: 'rm-beta',  href: 'https://flowwave.app' },
-  { name: 'Vreo',         desc: 'Discord-Bot für Communitys mit Web-Dashboard',   status: 'Beta',  cls: 'rm-beta',  href: 'https://worker-production-00f59bc8.up.railway.app' },
+  { name: 'Vreo',         desc: 'Discord-Bot für Communitys mit Web-Dashboard',   status: 'Beta',  cls: 'rm-beta',  href: 'https://vreo.app' },
   { name: 'BuildFrameOS',   desc: 'Digitales Bautagebuch für Bauprojekte',         status: 'Beta',  cls: 'rm-beta',  href: 'https://buildframeos.app' },
   { name: 'Vex0',           desc: 'Open Source Component Framework',              status: 'Dev',   cls: 'rm-dev',   href: '#vex0' },
   { name: 'Vylder',         desc: 'Visueller Website-Builder mit Code-Editor',    status: 'Dev',   cls: 'rm-dev',   href: '#vylder' },
@@ -363,7 +363,7 @@ function BuildFrameOSSection() {
 }
 
 
-const VREO_URL = 'https://worker-production-00f59bc8.up.railway.app';
+const VREO_URL = 'https://vreo.app';
 
 function VreoMockup() {
   const answers = [
@@ -485,7 +485,7 @@ const PRODUCTS = [
     statusClass: 'product-status--dev',
     desc: 'Der Discord-Bot für Communitys. Tickets, Moderation, Level, Wirtschaft und Willkommensnachrichten, alles im Web-Dashboard eingestellt.',
     tags: ['Tickets', 'Moderation', 'Level & XP', 'Web-Dashboard'],
-    href: 'https://worker-production-00f59bc8.up.railway.app',
+    href: 'https://vreo.app',
   },
   {
     icon: '/lyqdex-icon.PNG' as string | null,
