@@ -1,5 +1,20 @@
 export const UPDATES = [
   {
+    slug:    'prismlobby-65-downloads-dez-2026',
+    date:    'Dez 2026',
+    product: 'PrismLobby',
+    version: 'v1.0',
+    tagCls:  'cl-tag--flux',
+    title:   '65 Downloads',
+    tagline: 'Danke an die Community.',
+    descDe:  'PrismLobby hat die 65 Downloads auf Modrinth geknackt. Ein riesiges Dankeschön an jeden, der das Plugin heruntergeladen, ausprobiert und weiterempfohlen hat — ihr seid der Grund, warum wir weitermachen.',
+    changes: [
+      '65 Downloads auf Modrinth erreicht',
+      'Danke an alle, die PrismLobby heruntergeladen und getestet haben',
+      'Feedback und Bug-Reports über unseren Discord willkommen',
+    ],
+  },
+  {
     slug:    'prism-suite-nov-2026',
     date:    'Nov 2026',
     product: 'Flux Network',
