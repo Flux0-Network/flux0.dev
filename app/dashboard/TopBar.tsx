@@ -40,7 +40,7 @@ export default function TopBar({ user, userName }: Props) {
   return (
     <header className="dash-top-bar">
       <a href="/" className="dash-top-bar-logo">
-        <img src="/flux-logo.png" alt="Flux Network" style={{ height: '28px', width: '28px', borderRadius: '7px' }} />
+        <img src="/flux-logo.png" alt="Flux Network" style={{ height: '26px', width: 'auto' }} />
       </a>
       <div className="dash-top-bar-spacer" />
       <div

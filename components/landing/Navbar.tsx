@@ -121,7 +121,7 @@ export default function Navbar() {
             width={28}
             height={28}
             priority
-            style={{ height: '28px', width: '28px', display: 'block', borderRadius: '7px' }}
+            style={{ height: '26px', width: 'auto', display: 'block' }}
           />
         </Link>
 

@@ -132,7 +132,7 @@ export default function DashboardClient() {
           </div>
         )}
         <div className="dash-login-card">
-          <img src="/flux-logo.png" alt="Flux Network" style={{ height: 28, width: 28, borderRadius: 7, marginBottom: 24 }} />
+          <img src="/flux-logo.png" alt="Flux Network" style={{ height: 26, width: 'auto', marginBottom: 24 }} />
           <h2 style={{ marginBottom: 6 }}>Anmelden</h2>
           <p style={{ marginBottom: 20 }}>Early Access &amp; Beta-Releases, für alle die eingeloggt sind.</p>
 
@@ -186,7 +186,7 @@ export default function DashboardClient() {
     <div className="dash-app">
       {/* Mobile header */}
       <div className="dash-mobile-header">
-        <img src="/flux-logo.png" alt="Flux0" className="dash-mobile-logo" style={{ borderRadius: 7 }} />
+        <img src="/flux-logo.png" alt="Flux0" className="dash-mobile-logo" style={{ height: 26, width: 'auto' }} />
         <div className="dash-mobile-avatar">
           <DiscordAvatar id={user.id} avatar={user.avatar} username={userName} size={60} style={{ width: '100%', height: '100%' }} />
         </div>
