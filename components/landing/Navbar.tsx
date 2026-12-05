@@ -116,12 +116,12 @@ export default function Navbar() {
           style={{ display: 'flex', alignItems: 'center', flexShrink: 0, textDecoration: 'none', marginRight: '8px' }}
         >
           <Image
-            src="/logo1.png"
+            src="/flux-logo.png"
             alt="Flux Network"
-            width={120}
-            height={32}
+            width={28}
+            height={28}
             priority
-            style={{ height: '22px', width: 'auto', display: 'block' }}
+            style={{ height: '28px', width: '28px', display: 'block', borderRadius: '7px' }}
           />
         </Link>
 
