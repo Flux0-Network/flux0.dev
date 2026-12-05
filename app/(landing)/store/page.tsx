@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/landing/Navbar';
 import SiteFooter from '@/components/landing/SiteFooter';
 import CookieNotice from '@/components/landing/CookieNotice';
+import { modrinthDownloads } from '@/lib/modrinth';
+
+// Download-Zahlen höchstens einmal pro Stunde neu von Modrinth holen
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Store · Flux Network',
@@ -137,7 +141,13 @@ function PluginIcon({ name }: { name: string }) {
   );
 }
 
-export default function StorePage() {
+export default async function StorePage() {
+  const items = await Promise.all(ITEMS.map(async item => {
+    if (item.platform !== 'modrinth' || !item.platformUrl || item.comingSoon) return item;
+    const live = await modrinthDownloads(item.slug);
+    return live === null ? item : { ...item, downloads: live };
+  }));
+  const prism = items.find(i => i.slug === 'prismlobby')?.downloads;
   return (
     <>
       <Navbar />
@@ -244,13 +254,13 @@ export default function StorePage() {
           <div className="store-milestone">
             <div className="store-milestone-icon">🎉</div>
             <div className="store-milestone-text">
-              <span className="store-milestone-title">65 Downloads — Danke!</span>
-              <span className="store-milestone-sub">PrismLobby hat soeben die 65 Downloads geknackt. Danke an jeden, der das Plugin heruntergeladen und ausprobiert hat!</span>
+              <span className="store-milestone-title">{(prism ?? 65).toLocaleString('de-DE')} Downloads — Danke!</span>
+              <span className="store-milestone-sub">PrismLobby steht bei {(prism ?? 65).toLocaleString('de-DE')} Downloads auf Modrinth. Danke an jeden, der das Plugin heruntergeladen und ausprobiert hat!</span>
             </div>
           </div>
 
           <div className="store-grid">
-            {ITEMS.filter(i => i.category === 'Plugin').map(item => {
+            {items.filter(i => i.category === 'Plugin').map(item => {
               const cat = CATEGORY_COLORS[item.category];
               return (
                 <div key={item.slug} className={`store-card${item.comingSoon ? ' store-card--upcoming' : ''}`}>
@@ -269,7 +279,7 @@ export default function StorePage() {
                       {item.downloads !== undefined && (
                         <span className="store-badge store-badge--downloads">
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v13M5 14l7 7 7-7"/><path d="M5 21h14"/></svg>
-                          {item.downloads}
+                          {item.downloads.toLocaleString('de-DE')}
                         </span>
                       )}
                       {item.comingSoon && (
