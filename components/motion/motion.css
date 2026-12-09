@@ -1,0 +1,103 @@
+/* ── Flux0 Motion-Kit ─────────────────────────────────────────────────────
+   Monochrom: nur Weiß/Schwarz/Grau mit niedriger Deckkraft.            */
+
+/* Lenis (Auszug aus lenis/dist/lenis.css) + native smooth scroll abschalten,
+   sonst kämpfen CSS scroll-behavior und Lenis gegeneinander. */
+html.lenis,
+html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Pre-Hydration-Gate: nur wenn das Inline-Script `motion-ok` gesetzt hat.
+   Fallback-Animation macht nach 3 s alles sichtbar, falls JS hängt. */
+html.motion-ok [data-motion]:not([data-motion-ready]) {
+  opacity: 0;
+  animation: motion-failsafe 0.01s linear 3s forwards;
+}
+@keyframes motion-failsafe { to { opacity: 1; } }
+
+.motion-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* SplitReveal: Masken dürfen Unterlängen nicht abschneiden */
+.motion-split { display: inline; }
+.motion-split [class*='-mask'] { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* Magnetic */
+.motion-magnetic { display: inline-flex; will-change: transform; }
+
+/* CursorGlow */
+:where(.motion-glow) { position: relative; }
+.motion-glow__light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    var(--glow-size, 320px) circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(255, 255, 255, var(--glow-alpha, 0.07)),
+    transparent 70%
+  );
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .motion-glow:hover > .motion-glow__light { opacity: 1; }
+}
+
+/* Grain: ersetzt das statische body::after-Grain */
+html:has(.motion-grain) body::after { display: none; }
+.motion-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: motion-grain 0.9s steps(6) infinite;
+}
+@keyframes motion-grain {
+  0%   { transform: translate(0, 0); }
+  17%  { transform: translate(-4%, 3%); }
+  33%  { transform: translate(3%, -5%); }
+  50%  { transform: translate(-6%, -2%); }
+  67%  { transform: translate(5%, 4%); }
+  83%  { transform: translate(-2%, 6%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Pinned: Default = normale Liste; mit .is-pinned gestapelt */
+.motion-pinned__steps { list-style: none; display: grid; gap: 24px; }
+.motion-pinned__dots { display: none; }
+.motion-pinned.is-pinned { min-height: 100vh; display: flex; align-items: center; }
+.motion-pinned.is-pinned .motion-pinned__inner { width: 100%; }
+.motion-pinned.is-pinned .motion-pinned__steps { gap: 0; }
+.motion-pinned.is-pinned .motion-pinned__step { grid-area: 1 / 1; }
+.motion-pinned.is-pinned .motion-pinned__dots { display: flex; gap: 8px; margin-top: 28px; }
+.motion-pinned__dot {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.3s ease, width 0.3s ease;
+}
+.motion-pinned__dot[data-active] { background: rgba(255, 255, 255, 0.85); width: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-grain { animation: none; }
+  .motion-glow__light { display: none; }
+}

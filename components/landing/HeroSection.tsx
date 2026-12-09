@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { SplitReveal, Reveal, Magnetic } from '@/components/motion';
 
 const TW_TEXT = 'Tools. Produkte. Indikatoren.';
 
@@ -48,14 +49,18 @@ export default function HeroSection() {
       <div className="container hero-layout">
         <div className="hero-text">
           <h1>
-            <a href="/" className="hero-name-link">Flux Network.</a><br />
+            <a href="/" className="hero-name-link"><SplitReveal>Flux Network.</SplitReveal></a><br />
             <span ref={twRef} className="typewriter" />
           </h1>
-          <p className="hero-sub">Software, die bleibt. Produkte, Frameworks und Indikatoren, gebaut von Entwicklern, für Entwickler.</p>
-          <div className="hero-ctas">
-            <a href="#produkte" className="btn-primary">Produkte ansehen →</a>
+          <SplitReveal as="p" className="hero-sub" type="lines" delay={0.35} stagger={0.12} duration={1.1}>
+            Software, die bleibt. Produkte, Frameworks und Indikatoren, gebaut von Entwicklern, für Entwickler.
+          </SplitReveal>
+          <Reveal className="hero-ctas" stagger={0.1} delay={0.6} y={20}>
+            <Magnetic style={{ width: '100%' }}>
+              <a href="#produkte" className="btn-primary">Produkte ansehen →</a>
+            </Magnetic>
             <a href="https://discord.gg/D9GwqWpwHT" className="btn-ghost" target="_blank" rel="noopener">Discord joinen</a>
-          </div>
+          </Reveal>
         </div>
       </div>
 

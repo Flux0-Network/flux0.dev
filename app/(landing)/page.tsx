@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import ScrollReveal from '@/components/landing/ScrollReveal';
 import Navbar from '@/components/landing/Navbar';
 import HeroSection from '@/components/landing/HeroSection';
 import Threads from '@/components/landing/Threads';
@@ -8,6 +7,7 @@ import CookieNotice from '@/components/landing/CookieNotice';
 import SiteFooter from '@/components/landing/SiteFooter';
 import EarlyAccessForm from '@/components/landing/EarlyAccessForm';
 import { UPDATES } from './changelog/updates-data';
+import { Reveal, CursorGlow, Magnetic, Counter } from '@/components/motion';
 
 export const metadata: Metadata = {
   title: 'Flux Network, Tools. Produkte. Indikatoren.',
@@ -34,7 +34,6 @@ export const metadata: Metadata = {
 export default function LandingPage() {
   return (
     <>
-      <ScrollReveal />
       <Navbar />
       <div className="hero-scroll-stage">
         <div className="above-fold-wrapper">
@@ -109,7 +108,7 @@ function Vex0Section() {
     <section id="vex0" className="vex0-section section">
       <div className="container">
         <div className="vex0-split">
-          <div className="vex0-text">
+          <Reveal className="vex0-text" stagger={0.08}>
             <div className="section-label-row">
               <span className="dot" />
               VEX0 FRAMEWORK
@@ -118,12 +117,14 @@ function Vex0Section() {
             <p className="section-sub">
               Das Open-Source Component Framework von Flux Network. Komponenten kopieren, einfügen, fertig, kein Wrapper, kein Lock-in. Dein Code, deine Regeln.
             </p>
-            <a href="/docs" className="btn-primary" style={{ display: 'inline-flex', marginTop: '8px' }}>
-              Docs ansehen →
-            </a>
-          </div>
-          <div className="vex0-code">
-            <div className="code-block">
+            <Magnetic>
+              <a href="/docs" className="btn-primary" style={{ display: 'inline-flex', marginTop: '8px' }}>
+                Docs ansehen →
+              </a>
+            </Magnetic>
+          </Reveal>
+          <Reveal className="vex0-code" delay={0.15}>
+            <CursorGlow className="code-block">
               <div className="code-block-header">
                 <span className="code-block-filename">example.tsx</span>
                 <div className="code-block-dots">
@@ -131,8 +132,8 @@ function Vex0Section() {
                 </div>
               </div>
               <pre><code dangerouslySetInnerHTML={{ __html: VEX0_CODE_HTML }} /></pre>
-            </div>
-          </div>
+            </CursorGlow>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -141,22 +142,26 @@ function Vex0Section() {
 
 function StatsStrip() {
   const items = [
-    { val: '6+', label: 'Produkte im Ökosystem' },
-    { val: '3',  label: 'Live / Beta' },
-    { val: '2',  label: 'In Entwicklung' },
-    { val: '∞',  label: 'Open Community' },
+    { num: 6,    suffix: '+', label: 'Produkte im Ökosystem' },
+    { num: 3,    suffix: '',  label: 'Live / Beta' },
+    { num: 2,    suffix: '',  label: 'In Entwicklung' },
+    { num: null, suffix: '∞', label: 'Open Community' },
   ];
   return (
     <div className="stats-strip">
       <div className="container">
-        <div className="stats-strip-inner">
+        <Reveal className="stats-strip-inner" stagger={0.08} y={20}>
           {items.map((s, i) => (
             <div key={i} className="stats-strip-item">
-              <span className="stats-strip-val">{s.val}</span>
+              {s.num === null ? (
+                <span className="stats-strip-val">{s.suffix}</span>
+              ) : (
+                <Counter className="stats-strip-val" value={s.num} suffix={s.suffix} duration={1.4} />
+              )}
               <span className="stats-strip-label">{s.label}</span>
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </div>
   );
@@ -178,12 +183,14 @@ function RoadmapSection() {
   return (
     <section id="roadmap" className="roadmap-section section">
       <div className="container">
-        <div className="section-label-row">ROADMAP</div>
-        <div className="section-intro">
-          <h2 className="section-title">Was wir bauen.</h2>
-          <p className="section-sub">Von Live bis Coming Soon, das Flux Network Ökosystem wächst.</p>
-        </div>
-        <div className="roadmap-list">
+        <Reveal stagger={0.08}>
+          <div className="section-label-row">ROADMAP</div>
+          <div className="section-intro">
+            <h2 className="section-title">Was wir bauen.</h2>
+            <p className="section-sub">Von Live bis Coming Soon, das Flux Network Ökosystem wächst.</p>
+          </div>
+        </Reveal>
+        <Reveal className="roadmap-list" stagger={0.06} y={20}>
           {ROADMAP_ITEMS.map((item, i) => (
             <a
               key={item.name}
@@ -199,7 +206,7 @@ function RoadmapSection() {
               <span className={`roadmap-status ${item.cls}`}>{item.status}</span>
             </a>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -212,7 +219,7 @@ function LumaSpaceMockup() {
     { done: false, label: 'Dokumentation',   tag: 'Offen',     tagCls: 'luma-tag-open' },
   ];
   return (
-    <div className="luma-mock">
+    <CursorGlow className="luma-mock">
       <div className="luma-mock-bar">
         <span className="dmock-dot" style={{ background: '#ff5f57' }} />
         <span className="dmock-dot" style={{ background: '#ffbd2e' }} />
@@ -242,7 +249,7 @@ function LumaSpaceMockup() {
           </div>
         </div>
       </div>
-    </div>
+    </CursorGlow>
   );
 }
 
@@ -251,7 +258,7 @@ function LumaSpaceSection() {
     <section id="produkte" className="product-spotlight section">
       <div className="container">
         <div className="product-split">
-          <div className="product-split-text">
+          <Reveal className="product-split-text" stagger={0.08}>
             <div className="section-label-row">LUMASPACE</div>
             <h2 className="section-title">Planung.<br />KI-gestützt.</h2>
             <p className="section-sub">
@@ -262,13 +269,15 @@ function LumaSpaceSection() {
               <li>Realtime Collaboration im Team</li>
               <li>Automatisierte Workflows</li>
             </ul>
-            <a href="https://lumaspace.de/" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
-              LumaSpace öffnen →
-            </a>
-          </div>
-          <div className="product-split-visual">
+            <Magnetic>
+              <a href="https://lumaspace.de/" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
+                LumaSpace öffnen →
+              </a>
+            </Magnetic>
+          </Reveal>
+          <Reveal className="product-split-visual" delay={0.15}>
             <LumaSpaceMockup />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -279,7 +288,7 @@ function FlowWaveSection() {
   return (
     <section className="flowwave-scene" id="flowwave">
       <div className="flowwave-scene-overlay" />
-      <div className="container flowwave-scene-content">
+      <Reveal className="container flowwave-scene-content" stagger={0.08}>
         <div className="section-label-row">FLOWWAVE</div>
         <h2 className="section-title">Discord Bots.<br />Ohne Boilerplate.</h2>
         <p className="section-sub">Slash Commands, Events und UI-Komponenten visuell aufsetzen, powered by pycord v2.</p>
@@ -288,10 +297,12 @@ function FlowWaveSection() {
           <li>Slash Commands &amp; Events ohne Code</li>
           <li>Powered by pycord v2</li>
         </ul>
-        <a href="https://flowwave.app" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '24px' }}>
-          FlowWave öffnen →
-        </a>
-      </div>
+        <Magnetic>
+          <a href="https://flowwave.app" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '24px' }}>
+            FlowWave öffnen →
+          </a>
+        </Magnetic>
+      </Reveal>
     </section>
   );
 }
@@ -303,7 +314,7 @@ function BuildFrameOSMockup() {
     { date: '18. Sep', phase: 'Aushub',    note: 'Erdarbeiten abgeschlossen', photos: 3, cls: 'bfo-tag-done'   },
   ];
   return (
-    <div className="bfo-mock">
+    <CursorGlow className="bfo-mock">
       <div className="bfo-mock-bar">
         <span className="dmock-dot" style={{ background: '#ff5f57' }} />
         <span className="dmock-dot" style={{ background: '#ffbd2e' }} />
@@ -326,7 +337,7 @@ function BuildFrameOSMockup() {
           </div>
         ))}
       </div>
-    </div>
+    </CursorGlow>
   );
 }
 
@@ -335,10 +346,10 @@ function BuildFrameOSSection() {
     <section id="buildframeos" className="product-spotlight section">
       <div className="container">
         <div className="product-split product-split--reverse">
-          <div className="product-split-visual">
+          <Reveal className="product-split-visual" delay={0.15}>
             <BuildFrameOSMockup />
-          </div>
-          <div className="product-split-text">
+          </Reveal>
+          <Reveal className="product-split-text" stagger={0.08}>
             <div className="section-label-row">
               <span className="dot" />
               BUILDFRAMEOS
@@ -352,10 +363,12 @@ function BuildFrameOSSection() {
               <li>Bauphasen &amp; Fortschritt tracken</li>
               <li>Mobil nutzbar, immer dabei</li>
             </ul>
-            <a href="https://buildframeos.app" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
-              BuildFrameOS öffnen →
-            </a>
-          </div>
+            <Magnetic>
+              <a href="https://buildframeos.app" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
+                BuildFrameOS öffnen →
+              </a>
+            </Magnetic>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -371,7 +384,7 @@ function VreoMockup() {
     { q: 'Wie dringend?', a: 'Mittel' },
   ];
   return (
-    <div className="arv-mock">
+    <CursorGlow className="arv-mock">
       <div className="bfo-mock-bar">
         <span className="dmock-dot" style={{ background: '#ff5f57' }} />
         <span className="dmock-dot" style={{ background: '#ffbd2e' }} />
@@ -399,7 +412,7 @@ function VreoMockup() {
           <div className="arv-claim">✓ Ticket übernommen von @Staff</div>
         </div>
       </div>
-    </div>
+    </CursorGlow>
   );
 }
 
@@ -408,7 +421,7 @@ function VreoSection() {
     <section id="vreo" className="product-spotlight section">
       <div className="container">
         <div className="product-split">
-          <div className="product-split-text">
+          <Reveal className="product-split-text" stagger={0.08}>
             <div className="section-label-row">
               <span className="dot" />
               VREO
@@ -422,13 +435,15 @@ function VreoSection() {
               <li>Verwarnungen, Fälle und Scam-Schutz</li>
               <li>Level, Wirtschaft und Giveaways</li>
             </ul>
-            <a href={VREO_URL} className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
-              Vreo öffnen →
-            </a>
-          </div>
-          <div className="product-split-visual">
+            <Magnetic>
+              <a href={VREO_URL} className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex', marginTop: '8px' }}>
+                Vreo öffnen →
+              </a>
+            </Magnetic>
+          </Reveal>
+          <Reveal className="product-split-visual" delay={0.15}>
             <VreoMockup />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -437,8 +452,8 @@ function VreoSection() {
 
 function VylderCard() {
   return (
-    <div id="vylder" className="vylder-card-wrap">
-      <div className="vylder-card">
+    <Reveal id="vylder" className="vylder-card-wrap">
+      <CursorGlow className="vylder-card">
         <div className="vylder-card-top">
           <span className="vylder-badge">Coming Soon</span>
           <span className="vylder-name">Vylder</span>
@@ -454,8 +469,8 @@ function VylderCard() {
         >
           vylder.dev →
         </a>
-      </div>
-    </div>
+      </CursorGlow>
+    </Reveal>
   );
 }
 
@@ -566,7 +581,7 @@ function DashboardMockup() {
     { name: 'Vex0',      status: 'Dev',  color: '#888' },
   ];
   return (
-    <div className="dmock">
+    <CursorGlow className="dmock">
       <div className="dmock-bar">
         <span className="dmock-dot" style={{ background: '#ff5f57' }} />
         <span className="dmock-dot" style={{ background: '#ffbd2e' }} />
@@ -596,7 +611,7 @@ function DashboardMockup() {
           </div>
         </div>
       </div>
-    </div>
+    </CursorGlow>
   );
 }
 
@@ -604,15 +619,17 @@ function ChangelogSection() {
   return (
     <section className="changelog-section section">
       <div className="container">
-        <div className="section-label-row">
-          <span className="dot dot--grün" />
-          CHANGELOG
-        </div>
-        <div className="section-intro">
-          <h2 className="section-title">Was wir shipped haben.</h2>
-          <p className="section-sub">Letzte Updates aus dem Flux Network Ökosystem.</p>
-        </div>
-        <div className="changelog-list">
+        <Reveal stagger={0.08}>
+          <div className="section-label-row">
+            <span className="dot dot--grün" />
+            CHANGELOG
+          </div>
+          <div className="section-intro">
+            <h2 className="section-title">Was wir shipped haben.</h2>
+            <p className="section-sub">Letzte Updates aus dem Flux Network Ökosystem.</p>
+          </div>
+        </Reveal>
+        <Reveal className="changelog-list" stagger={0.07} y={20}>
           {CHANGELOG_ITEMS.map((item) => (
             <Link key={item.slug} href={`/changelog/${item.slug}`} className="changelog-item changelog-item--link">
               <div className="changelog-meta">
@@ -623,12 +640,12 @@ function ChangelogSection() {
               <p className="changelog-desc">{item.descDe}</p>
             </Link>
           ))}
-        </div>
-        <div className="changelog-footer">
+        </Reveal>
+        <Reveal className="changelog-footer">
           <a href="/changelog" className="btn-ghost" style={{ display: 'inline-flex', fontSize: '0.85rem' }}>
             Alle Updates ansehen →
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -639,7 +656,7 @@ function DashboardSection() {
     <section className="dashboard-section section">
       <div className="container">
         <div className="dashboard-split">
-          <div className="dashboard-text">
+          <Reveal className="dashboard-text" stagger={0.08}>
             <div className="section-label-row">
               <span className="dot" />
               DASHBOARD
@@ -648,13 +665,15 @@ function DashboardSection() {
             <p className="section-sub">
               Ein Ort für alle Flux Network Produkte. Early Access verwalten, Beta-Releases freischalten und den Status aller Tools im Blick behalten, Login via Discord.
             </p>
-            <a href="/dashboard" className="btn-primary" style={{ display: 'inline-flex', marginTop: '8px' }}>
-              Dashboard öffnen →
-            </a>
-          </div>
-          <div className="dashboard-preview">
+            <Magnetic>
+              <a href="/dashboard" className="btn-primary" style={{ display: 'inline-flex', marginTop: '8px' }}>
+                Dashboard öffnen →
+              </a>
+            </Magnetic>
+          </Reveal>
+          <Reveal className="dashboard-preview" delay={0.15}>
             <DashboardMockup />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -665,8 +684,8 @@ function PartnersSection() {
   return (
     <section className="logo-cloud-section">
       <div className="container">
-        <p className="logo-cloud-label">Discord Partner &amp; befreundete Server</p>
-        <div className="logo-cloud">
+        <Reveal as="p" className="logo-cloud-label">Discord Partner &amp; befreundete Server</Reveal>
+        <Reveal className="logo-cloud" stagger={0.08} y={16}>
           <a href="https://discord.gg/WV3GCj3CaU" className="logo-cloud-item" target="_blank" rel="noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -684,7 +703,7 @@ function PartnersSection() {
             <span className="logo-cloud-plus">+</span>
             <span>Partner werden</span>
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -721,22 +740,24 @@ function FaqSection() {
   return (
     <section id="faq" className="section">
       <div className="container">
-        <div className="section-label-row">
-          <span className="dot dot--gelb" />
-          FAQ
-        </div>
-        <div className="section-intro">
-          <h2 className="section-title">Häufige Fragen</h2>
-          <p className="section-sub">Kurz, klar, alles, was du wissen musst.</p>
-        </div>
-        <div className="faq-grid">
+        <Reveal stagger={0.08}>
+          <div className="section-label-row">
+            <span className="dot dot--gelb" />
+            FAQ
+          </div>
+          <div className="section-intro">
+            <h2 className="section-title">Häufige Fragen</h2>
+            <p className="section-sub">Kurz, klar, alles, was du wissen musst.</p>
+          </div>
+        </Reveal>
+        <Reveal className="faq-grid" stagger={0.06} y={20}>
           {FAQ_ITEMS.map(item => (
             <details key={item.q} className="faq-item">
               <summary>{item.q}</summary>
               <p>{item.a}</p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -752,7 +773,8 @@ function CtaSection() {
   return (
     <section className="cta section">
       <div className="container">
-        <div className="cta-inner">
+        <Reveal>
+          <CursorGlow className="cta-inner" size={480} intensity={0.05}>
           <div className="section-label-row">
             <span className="dot dot--grün" />
             EARLY ACCESS
@@ -764,7 +786,8 @@ function CtaSection() {
           <a href="https://discord.gg/D9GwqWpwHT" className="btn-ghost" target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             <DiscordIcon /> Discord joinen
           </a>
-        </div>
+          </CursorGlow>
+        </Reveal>
       </div>
     </section>
   );
