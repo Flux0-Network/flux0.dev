@@ -1,5 +1,21 @@
 export const UPDATES = [
   {
+    slug:    'prismlobby-100-downloads-dez-2026',
+    date:    'Dez 2026',
+    product: 'PrismLobby',
+    version: 'v1.0',
+    tagCls:  'cl-tag--flux',
+    title:   '100 Downloads & PrismEconomy in Prüfung',
+    tagline: 'Danke an die Community – und es geht weiter.',
+    descDe:  'PrismLobby hat auf Modrinth die 100 Downloads geknackt – ein riesiges Dankeschön an alle, die das Plugin heruntergeladen, getestet und Feedback gegeben haben. Gleichzeitig freuen wir uns ankündigen zu können, dass PrismEconomy aktuell in der offiziellen Modrinth-Überprüfung ist und bald öffentlich verfügbar sein wird.',
+    changes: [
+      '100 Downloads auf Modrinth erreicht',
+      'Danke an alle, die PrismLobby heruntergeladen und unterstützt haben',
+      'PrismEconomy befindet sich aktuell in der Modrinth-Überprüfung',
+      'PrismEconomy wird in Kürze öffentlich verfügbar sein',
+    ],
+  },
+  {
     slug:    'flowwave-v0-9-0',
     date:    'Okt 2026',
     product: 'FlowWave',
