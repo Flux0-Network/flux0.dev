@@ -23,7 +23,7 @@ html { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
   --grün:   #22c55e;
 }
 
-html { scroll-behavior: smooth; }
+/* scroll-behavior: smooth removed — motion.css sets html.lenis { scroll-behavior: auto !important } */
 body {
   font-family: var(--font-space, 'Manrope', system-ui, sans-serif);
   background: #000000;

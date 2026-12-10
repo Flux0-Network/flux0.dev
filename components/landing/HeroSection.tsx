@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { gsap, useGSAP, NO_PREFERENCE } from '@/components/motion/gsap';
 import { SplitReveal, Reveal, Magnetic } from '@/components/motion';
 
 const TW_TEXT = 'Tools. Produkte. Indikatoren.';
@@ -24,24 +25,27 @@ export default function HeroSection() {
     return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
+  // Hero zoom via GSAP ScrollTrigger — synced to Lenis, eliminates frame-lag from window.scroll
+  useGSAP(() => {
     const stage = document.querySelector('.hero-scroll-stage') as HTMLElement | null;
     const inner = document.querySelector('.hero-zoom-inner') as HTMLElement | null;
     if (!stage || !inner) return;
-
-    function onScroll() {
-      if (!stage || !inner) return;
-      const scrolled = Math.max(0, window.scrollY - stage.offsetTop);
-      const vh = window.innerHeight;
-      const progress = Math.min(1, scrolled / (vh * 0.5));
-      const scale = 1 + progress * 0.18;
-      inner.style.transform = `scale(${scale})`;
-      inner.style.opacity = String(Math.max(0, 1 - progress * 1.6));
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    const mm = gsap.matchMedia();
+    mm.add(NO_PREFERENCE, () => {
+      // Match original: scale 1→1.18 and opacity 1→0 over 50vh of scroll
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: 'top top',
+          end: `+=${window.innerHeight * 0.5}`,
+          scrub: 0.6,
+        },
+      });
+      tl.to(inner, { scale: 1.18, ease: 'none', duration: 1 }, 0);
+      // Opacity reaches 0 at 62.5% progress (matches original 1 - progress * 1.6 = 0)
+      tl.to(inner, { opacity: 0, ease: 'none', duration: 0.625 }, 0);
+    });
+    return () => mm.revert();
   }, []);
 
   return (
