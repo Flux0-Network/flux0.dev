@@ -206,6 +206,12 @@ a { color: inherit; }
   text-decoration: none;
   flex-shrink: 0;
 }
+.site-header-logo img {
+  transition: filter 0.25s ease;
+}
+[data-theme="dark"] .site-header-logo img {
+  filter: invert(1);
+}
 .site-header-wordmark {
   font-size: 1rem;
   font-weight: 700;
