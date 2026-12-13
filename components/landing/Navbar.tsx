@@ -23,7 +23,7 @@ const NAV_LINKS = [
 
 function SunIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="4" />
       <line x1="12" y1="2"  x2="12" y2="4"  />
@@ -40,7 +40,7 @@ function SunIcon() {
 
 function MoonIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
@@ -49,7 +49,7 @@ function MoonIcon() {
 
 function SystemIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" />
       <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" stroke="none" />
@@ -136,7 +136,7 @@ export default function Navbar() {
         {/* ── Logo ───────────────────────────────── */}
         <Link href="/" className="site-header-logo" aria-label="Flux0 — Startseite">
           <Image src="/flux-logo.png" alt="Flux0" width={24} height={24} priority
-            style={{ height: '22px', width: 'auto', display: 'block' }} />
+            style={{ height: '18px', width: 'auto', display: 'block' }} />
         </Link>
 
         {/* ── Desktop nav (≥1024px) ──────────────── */}
