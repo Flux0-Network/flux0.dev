@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, Inter } from 'next/font/google';
+import { Manrope, Barlow_Condensed } from 'next/font/google';
 import './globals.css';
 
 const manrope = Manrope({
@@ -8,9 +8,10 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const inter = Inter({
+const barlow = Barlow_Condensed({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -20,14 +21,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Flux Network',
-  description: 'Professionelle Web-Lösungen für dein Unternehmen',
+  title: 'Flux0',
+  description: 'Digitales Produktstudio — Discord-Bots, Web-Apps, Minecraft-Plugins.',
   icons: { icon: '/favicon.ico' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${manrope.variable} ${inter.variable}`}>
+    <html lang="de" className={`${manrope.variable} ${barlow.variable}`}>
       <body>{children}</body>
     </html>
   );
