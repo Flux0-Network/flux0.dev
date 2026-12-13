@@ -60,28 +60,28 @@ export default function Navbar() {
     <header ref={headerRef} className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="site-header-inner">
 
-        {/* ── Left: Logo + links ─────────────────── */}
-        <div className="site-header-left">
-          <Link href="/" className="site-header-logo" aria-label="Flux0 — Startseite">
-            <Image src="/flux-logo.png" alt="Flux0" width={28} height={28} priority
-              style={{ height: '26px', width: 'auto', display: 'block' }} />
-          </Link>
+        {/* ── Left: Logo ────────────────────────── */}
+        <Link href="/" className="site-header-logo" aria-label="Flux0 — Startseite">
+          <Image src="/flux-logo.png" alt="" width={22} height={22} priority
+            style={{ height: '20px', width: 'auto', display: 'block', opacity: 0.9 }} />
+          <span className="site-header-wordmark">Flux0</span>
+        </Link>
 
-          <nav className="site-header-nav" aria-label="Primary">
-            {NAV_LINKS.map(link =>
-              link.external ? (
-                <a key={link.href} href={link.href} target="_blank" rel="noopener"
-                  className="site-header-link">
-                  {link.label}
-                </a>
-              ) : (
-                <Link key={link.href} href={link.href} className="site-header-link">
-                  {link.label}
-                </Link>
-              )
-            )}
-          </nav>
-        </div>
+        {/* ── Center: Nav links ─────────────────── */}
+        <nav className="site-header-nav" aria-label="Primary">
+          {NAV_LINKS.map(link =>
+            link.external ? (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener"
+                className="site-header-link">
+                {link.label}
+              </a>
+            ) : (
+              <Link key={link.href} href={link.href} className="site-header-link">
+                {link.label}
+              </Link>
+            )
+          )}
+        </nav>
 
         {/* ── Right: Login + hamburger ───────────── */}
         <div className="site-header-right">
