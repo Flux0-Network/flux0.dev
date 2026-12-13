@@ -193,11 +193,10 @@ export default function Navbar() {
                 <line x1="13" y1="1" x2="1" y2="13" />
               </svg>
             ) : (
-              <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor"
-                strokeWidth="1.75" strokeLinecap="round">
-                <line x1="0" y1="1"   x2="16" y2="1"   />
-                <line x1="0" y1="5.5" x2="16" y2="5.5" />
-                <line x1="0" y1="10"  x2="16" y2="10"  />
+              <svg width="17" height="9" viewBox="0 0 17 9" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round">
+                <line x1="0" y1="1" x2="17" y2="1" />
+                <line x1="0" y1="8" x2="17" y2="8" />
               </svg>
             )}
           </button>
