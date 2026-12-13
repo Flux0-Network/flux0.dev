@@ -1,15 +1,6 @@
 /* ── Flux0 Motion-Kit ─────────────────────────────────────────────────────
    Monochrom: nur Weiß/Schwarz/Grau mit niedriger Deckkraft.            */
 
-/* Lenis (Auszug aus lenis/dist/lenis.css) + native smooth scroll abschalten,
-   sonst kämpfen CSS scroll-behavior und Lenis gegeneinander. */
-html.lenis,
-html.lenis body { height: auto; }
-html.lenis { scroll-behavior: auto !important; }
-.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
-.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-smooth iframe { pointer-events: none; }
-
 /* Pre-Hydration-Gate: nur wenn das Inline-Script `motion-ok` gesetzt hat.
    Fallback-Animation macht nach 3 s alles sichtbar, falls JS hängt. */
 html.motion-ok [data-motion]:not([data-motion-ready]) {
