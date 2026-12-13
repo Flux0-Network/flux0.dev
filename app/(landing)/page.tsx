@@ -53,16 +53,18 @@ export default function LandingPage() {
         {/* ── Products ───────────────────────────── */}
         <section id="produkte" className="work-section">
           <div className="container">
-            <div className="work-header">
+            <div className="work-header" data-reveal>
               <span className="work-header-title">PRODUKTE</span>
               <span className="work-header-count">0{PRODUCTS.length}</span>
             </div>
             <div className="work-list">
-              {PRODUCTS.map((p) => (
+              {PRODUCTS.map((p, i) => (
                 <a
                   key={p.num}
                   href={p.href}
                   className="work-item"
+                  data-reveal
+                  data-reveal-delay={i * 60}
                   target={p.external ? '_blank' : undefined}
                   rel={p.external ? 'noopener' : undefined}
                 >
@@ -79,7 +81,7 @@ export default function LandingPage() {
         {/* ── Spotlight: Vreo ────────────────────── */}
         <section className="spotlight">
           <div className="container">
-            <div className="spotlight-inner">
+            <div className="spotlight-inner" data-reveal>
               <div className="spotlight-text">
                 <p className="spotlight-label">
                   Vreo
@@ -114,7 +116,7 @@ export default function LandingPage() {
         {/* ── Spotlight: LumaSpace ───────────────── */}
         <section className="spotlight">
           <div className="container">
-            <div className="spotlight-inner spotlight-inner--flip">
+            <div className="spotlight-inner spotlight-inner--flip" data-reveal>
               <div className="spotlight-text">
                 <p className="spotlight-label">
                   LumaSpace
@@ -149,15 +151,15 @@ export default function LandingPage() {
         {/* ── Changelog strip ────────────────────── */}
         <section className="cl-strip">
           <div className="container">
-            <div className="cl-strip-header">
+            <div className="cl-strip-header" data-reveal>
               <h2 className="cl-strip-title">UPDATES</h2>
               <Link href="/changelog" className="btn-ghost" style={{ fontSize: '0.82rem', padding: '7px 14px' }}>
                 Alle ansehen →
               </Link>
             </div>
             <div className="cl-strip-list">
-              {latestUpdates.map((u) => (
-                <Link key={u.slug} href={`/changelog/${u.slug}`} className="cl-strip-item">
+              {latestUpdates.map((u, i) => (
+                <Link key={u.slug} href={`/changelog/${u.slug}`} className="cl-strip-item" data-reveal data-reveal-delay={i * 50}>
                   <span className="cl-strip-date">{u.date}</span>
                   <span className="cl-strip-name">{u.title}</span>
                   <span className="cl-strip-desc">{(u as { tagline?: string }).tagline ?? ''}</span>
@@ -170,11 +172,11 @@ export default function LandingPage() {
         {/* ── CTA ────────────────────────────────── */}
         <section className="cta-band">
           <div className="container">
-            <h2 className="cta-band-title">WERDE TEIL<br />DER COMMUNITY.</h2>
-            <p className="cta-band-sub">
+            <h2 className="cta-band-title" data-reveal>WERDE TEIL<br />DER COMMUNITY.</h2>
+            <p className="cta-band-sub" data-reveal data-reveal-delay="80">
               Tritt unserem Discord bei und bleib auf dem neuesten Stand aller Produkte.
             </p>
-            <div className="cta-band-actions">
+            <div className="cta-band-actions" data-reveal data-reveal-delay="140">
               <a
                 href="https://discord.gg/D9GwqWpwHT"
                 target="_blank"

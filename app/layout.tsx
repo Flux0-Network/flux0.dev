@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, Barlow_Condensed } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 import './globals.css';
 
 const manrope = Manrope({
@@ -8,12 +8,6 @@ const manrope = Manrope({
   display: 'swap',
 });
 
-const barlow = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -28,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${manrope.variable} ${barlow.variable}`}>
+    <html lang="de" className={manrope.variable}>
       <body>{children}</body>
     </html>
   );

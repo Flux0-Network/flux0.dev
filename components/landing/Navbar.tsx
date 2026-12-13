@@ -12,387 +12,143 @@ interface MeData {
 }
 
 const NAV_LINKS = [
-  { href: '#produkte',                        label: 'Produkte'  },
-  { href: '#roadmap',                         label: 'Roadmap'   },
-  { href: '/docs',                            label: 'Docs'      },
-  { href: '/store',                           label: 'Store'     },
-  { href: '/changelog',                       label: 'Updates'   },
-  { href: 'https://discord.gg/D9GwqWpwHT',   label: 'Community', external: true },
+  { href: '#produkte',                       label: 'Produkte'  },
+  { href: '/docs',                           label: 'Docs'      },
+  { href: '/store',                          label: 'Store'     },
+  { href: '/changelog',                      label: 'Updates'   },
+  { href: 'https://discord.gg/D9GwqWpwHT',  label: 'Community', external: true },
 ];
 
 export default function Navbar() {
   const [user, setUser]         = useState<MeData | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef               = useRef<HTMLElement>(null);
 
   useEffect(() => {
     fetch('/api/me', { credentials: 'include' })
       .then(r => r.ok ? r.json() : null)
-      .then((data: MeData | null) => { if (data?.id) setUser(data); })
+      .then((d: MeData | null) => { if (d?.id) setUser(d); })
       .catch(() => {});
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 700);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
+    const fn = () => setScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-    function onOutside(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node))
+    const fn = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node))
         setMenuOpen(false);
-    }
-    document.addEventListener('click', onOutside);
-    return () => document.removeEventListener('click', onOutside);
+    };
+    document.addEventListener('click', fn);
+    return () => document.removeEventListener('click', fn);
   }, [menuOpen]);
 
-  const displayName = user ? (user.global_name || user.username) : null;
+  useEffect(() => {
+    const fn = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
+    window.addEventListener('resize', fn);
+    return () => window.removeEventListener('resize', fn);
+  }, []);
 
-  const iconBtnStyle: React.CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: 'none',
-    border: '1px solid rgba(255,255,255,0.18)',
-    borderRadius: '8px',
-    padding: '5px 7px',
-    cursor: 'pointer',
-    color: 'rgba(255,255,255,0.65)',
-    transition: 'color 0.15s, border-color 0.15s',
-    flexShrink: 0,
-  };
+  const displayName = user?.global_name ?? user?.username ?? null;
 
   return (
-    <nav
-      style={{
-        position: 'fixed',
-        top: '16px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: 'calc(100% - 32px)',
-        maxWidth: '900px',
-        zIndex: 100,
-      }}
-      aria-label="Navigation"
-    >
-      <div
-        ref={menuRef}
-        style={{
-          position: 'relative',
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
-          flexWrap: 'nowrap',
-          height: '52px',
-          padding: '0 8px 0 16px',
-          background: scrolled
-            ? 'rgba(8, 8, 8, 0.92)'
-            : 'rgba(12, 12, 12, 0.76)',
-          border: '1px solid rgba(255,255,255,0.09)',
-          borderRadius: '16px',
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          boxShadow: '0 2px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05)',
-          transition: 'background 0.3s',
-          gap: '4px',
-        }}
-        className="nav-pill-inner"
-      >
-        {/* Logo */}
-        <Link
-          href="/"
-          onClick={() => setMenuOpen(false)}
-          style={{ display: 'flex', alignItems: 'center', flexShrink: 0, textDecoration: 'none', marginRight: '8px' }}
-        >
-          <Image
-            src="/flux-logo.png"
-            alt="Flux Network"
-            width={28}
-            height={28}
-            priority
-            style={{ height: '26px', width: 'auto', display: 'block' }}
-          />
-        </Link>
+    <header ref={headerRef} className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
+      <div className="site-header-inner">
 
-        {/* Desktop links */}
-        <ul
-          className="nav-desktop-links"
-          style={{
-            display: 'flex',
-            listStyle: 'none',
-            gap: '2px',
-            flex: 1,
-            justifyContent: 'center',
-            margin: 0,
-            padding: 0,
-          }}
-        >
-          {NAV_LINKS.map(link => (
-            <li key={link.href}>
-              {link.external ? (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'rgba(255,255,255,0.55)',
-                    fontSize: '0.84rem',
-                    fontWeight: 500,
-                    padding: '6px 12px',
-                    borderRadius: '10px',
-                    display: 'block',
-                    transition: 'color 0.15s, background 0.15s',
-                    whiteSpace: 'nowrap',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.95)';
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)';
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
-                    (e.currentTarget as HTMLElement).style.background = 'transparent';
-                  }}
-                >
+        {/* ── Left: Logo + links ─────────────────── */}
+        <div className="site-header-left">
+          <Link href="/" className="site-header-logo" aria-label="Flux0 — Startseite">
+            <Image src="/flux-logo.png" alt="Flux0" width={28} height={28} priority
+              style={{ height: '26px', width: 'auto', display: 'block' }} />
+          </Link>
+
+          <nav className="site-header-nav" aria-label="Primary">
+            {NAV_LINKS.map(link =>
+              link.external ? (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener"
+                  className="site-header-link">
                   {link.label}
                 </a>
               ) : (
-                <Link
-                  href={link.href}
-                  style={{
-                    textDecoration: 'none',
-                    color: 'rgba(255,255,255,0.55)',
-                    fontSize: '0.84rem',
-                    fontWeight: 500,
-                    padding: '6px 12px',
-                    borderRadius: '10px',
-                    display: 'block',
-                    transition: 'color 0.15s, background 0.15s',
-                    whiteSpace: 'nowrap',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.95)';
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)';
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
-                    (e.currentTarget as HTMLElement).style.background = 'transparent';
-                  }}
-                >
+                <Link key={link.href} href={link.href} className="site-header-link">
                   {link.label}
                 </Link>
-              )}
-            </li>
-          ))}
-        </ul>
+              )
+            )}
+          </nav>
+        </div>
 
-        {/* Right side */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0, marginLeft: 'auto' }}>
-
+        {/* ── Right: Login + hamburger ───────────── */}
+        <div className="site-header-right">
           {user ? (
-            <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
+            <Link href="/dashboard" className="site-header-avatar" aria-label="Dashboard">
               {user.avatar ? (
                 <Image
                   src={`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`}
                   alt={displayName ?? ''}
-                  width={28}
-                  height={28}
-                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid rgba(255,255,255,0.2)', display: 'block' }}
+                  width={28} height={28}
+                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover',
+                    border: '1.5px solid rgba(255,255,255,0.2)', display: 'block' }}
                 />
               ) : (
-                <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#fff', color: '#000', fontSize: '0.75rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <span style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#fff',
+                  color: '#000', fontSize: '0.75rem', fontWeight: 700, display: 'flex',
+                  alignItems: 'center', justifyContent: 'center' }}>
                   {displayName?.[0]?.toUpperCase() ?? '?'}
-                </div>
+                </span>
               )}
             </Link>
           ) : (
-            <a
-              href="/dashboard"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                textDecoration: 'none',
-                background: 'transparent',
-                color: '#ffffff',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                padding: isMobile ? '6px 11px' : '7px 14px',
-                borderRadius: '10px',
-                whiteSpace: 'nowrap',
-                letterSpacing: '-0.01em',
-                border: '1px solid rgba(255,255,255,0.35)',
-              }}
-            >
-              Login
-            </a>
+            <a href="/dashboard" className="site-header-cta">Login</a>
           )}
 
-          {/* Hamburger */}
           <button
             aria-label="Menü"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(v => !v)}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              gap: '5px',
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              padding: '6px',
-              borderRadius: '8px',
-              flexShrink: 0,
-            }}
-            className="nav-hamburger"
+            className="site-header-burger"
           >
-            <span style={{
-              display: 'block', width: '18px', height: '1.5px',
-              background: 'rgba(255,255,255,0.8)', borderRadius: '2px',
-              transform: menuOpen ? 'translateY(6.5px) rotate(45deg)' : 'none',
-              transition: 'transform 0.2s',
-            }} />
-            <span style={{
-              display: 'block', width: '18px', height: '1.5px',
-              background: 'rgba(255,255,255,0.8)', borderRadius: '2px',
-              opacity: menuOpen ? 0 : 1,
-              transition: 'opacity 0.2s',
-            }} />
-            <span style={{
-              display: 'block', width: '18px', height: '1.5px',
-              background: 'rgba(255,255,255,0.8)', borderRadius: '2px',
-              transform: menuOpen ? 'translateY(-6.5px) rotate(-45deg)' : 'none',
-              transition: 'transform 0.2s',
-            }} />
+            <span className={`burger-line${menuOpen ? ' burger-line--top-open' : ''}`} />
+            <span className={`burger-line${menuOpen ? ' burger-line--mid-open' : ''}`} />
+            <span className={`burger-line${menuOpen ? ' burger-line--bot-open' : ''}`} />
           </button>
         </div>
+      </div>
 
-        {/* Mobile dropdown */}
-        {menuOpen && (
-          <div style={{
-            position: 'absolute',
-            top: 'calc(100% + 10px)',
-            left: 0, right: 0,
-            background: 'rgba(8, 8, 8, 0.96)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: '14px',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            padding: '8px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '2px',
-            boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
-            animation: 'navMenuIn 0.15s ease',
-          }}>
-            {NAV_LINKS.map(link => (
-              link.external ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    textDecoration: 'none',
-                    color: 'rgba(255,255,255,0.65)',
-                    fontSize: '0.9rem',
-                    fontWeight: 500,
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    transition: 'color 0.15s, background 0.15s',
-                  }}
-                >
-                  {link.label}
-                </a>
-              ) : link.href.startsWith('#') ? (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  style={{
-                    textDecoration: 'none',
-                    color: 'rgba(255,255,255,0.65)',
-                    fontSize: '0.9rem',
-                    fontWeight: 500,
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    transition: 'color 0.15s, background 0.15s',
-                  }}
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  style={{
-                    textDecoration: 'none',
-                    color: 'rgba(255,255,255,0.65)',
-                    fontSize: '0.9rem',
-                    fontWeight: 500,
-                    padding: '10px 14px',
-                    borderRadius: '10px',
-                    transition: 'color 0.15s, background 0.15s',
-                  }}
-                >
-                  {link.label}
-                </Link>
-              )
-            ))}
-
-            {user ? (
-              <a
-                href="/dashboard"
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '10px',
-                  textDecoration: 'none', color: 'rgba(255,255,255,0.85)',
-                  fontSize: '0.875rem', fontWeight: 600, padding: '10px 14px',
-                  borderRadius: '10px', marginTop: '4px', background: 'rgba(255,255,255,0.05)',
-                }}
-              >
-                {user.avatar ? (
-                  <img
-                    src={`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`}
-                    alt=""
-                    style={{ width: '22px', height: '22px', borderRadius: '50%', objectFit: 'cover' }}
-                  />
-                ) : (
-                  <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: '#fff', color: '#000', fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    {(user.global_name || user.username)?.[0]?.toUpperCase() ?? '?'}
-                  </div>
-                )}
-                {user.global_name || user.username}
+      {/* ── Mobile menu ────────────────────────────── */}
+      <div className={`site-header-mobile${menuOpen ? ' site-header-mobile--open' : ''}`}
+           aria-hidden={!menuOpen}>
+        <nav>
+          {NAV_LINKS.map(link =>
+            link.external ? (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener"
+                className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </a>
+            ) : link.href.startsWith('#') ? (
+              <a key={link.href} href={link.href}
+                className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                {link.label}
               </a>
             ) : (
-              <a
-                href="/dashboard"
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  display: 'block', textDecoration: 'none', textAlign: 'center',
-                  background: 'transparent', color: '#ffffff', fontSize: '0.875rem',
-                  fontWeight: 700, padding: '11px 14px', borderRadius: '10px',
-                  marginTop: '4px', border: '1px solid rgba(255,255,255,0.35)',
-                }}
-              >
-                Login
-              </a>
-            )}
-          </div>
+              <Link key={link.href} href={link.href}
+                className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </Link>
+            )
+          )}
+        </nav>
+        {!user && (
+          <a href="/dashboard" className="mobile-nav-cta" onClick={() => setMenuOpen(false)}>
+            Login
+          </a>
         )}
       </div>
-    </nav>
+    </header>
   );
 }
