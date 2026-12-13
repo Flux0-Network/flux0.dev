@@ -248,7 +248,7 @@ a { color: inherit; }
 .site-header-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 .site-header-avatar {
