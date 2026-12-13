@@ -277,9 +277,11 @@ a { color: inherit; }
   font-size: 0.82rem;
   font-weight: 500;
   color: #000;
-  padding: 6px 14px;
+  height: 32px;
+  padding: 0 14px;
   border-radius: 9999px;
   border: 1px solid #d4d4d4;
+  box-sizing: border-box;
   white-space: nowrap;
   letter-spacing: -0.01em;
   transition: border-color 0.15s, background 0.15s, color 0.15s;
@@ -301,6 +303,7 @@ a { color: inherit; }
 .site-header-burger {
   width: 32px;
   height: 32px;
+  box-sizing: border-box;
   border-radius: 9999px;
   background: #f0f0f0;
   border: 1px solid #d4d4d4;
@@ -418,6 +421,7 @@ a { color: inherit; }
   border: 1px solid #d4d4d4;
   border-radius: 9999px;
   padding: 3px;
+  box-sizing: border-box;
   flex-shrink: 0;
 }
 [data-theme="dark"] .theme-toggle {
