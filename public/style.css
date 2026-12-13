@@ -8,12 +8,13 @@ html { overflow-x: clip; }
 
 /* ── Tokens ─────────────────────────────────── */
 :root {
-  --bg:   #000;
-  --s1:   #0d0d0d;
-  --s2:   #111111;
-  --b1:   #1a1a1a;
+  /* Dark mode defaults */
+  --bg:   #0a0a0a;
+  --s1:   #111;
+  --s2:   #161616;
+  --b1:   #1f1f1f;
   --b2:   #2a2a2a;
-  --t1:   #fff;
+  --t1:   #f0f0f0;
   --t2:   #888;
   --t3:   #3a3a3a;
 
@@ -48,6 +49,20 @@ html { overflow-x: clip; }
   --fd: var(--font-space, 'Geist', ui-sans-serif, system-ui, sans-serif);
   --fs: var(--font-space, 'Geist', ui-sans-serif, system-ui, sans-serif);
   --fm: 'Geist Mono', ui-monospace, monospace;
+}
+
+/* Light mode token overrides */
+[data-theme="light"] {
+  --bg:  #ffffff;
+  --s1:  #f7f7f7;
+  --s2:  #efefef;
+  --b1:  #e8e8e8;
+  --b2:  #d4d4d4;
+  --t1:  #0a0a0a;
+  --t2:  #666;
+  --t3:  #c0c0c0;
+  --soon: #d4d4d4;
+  --muted: #555;
 }
 
 /* ── Base ────────────────────────────────────── */
@@ -340,6 +355,84 @@ a { color: inherit; }
 }
 .mobile-nav-cta:hover { background: rgba(255,255,255,0.16); }
 
+
+/* ── Navbar: dark mode overrides ────────────── */
+[data-theme="dark"] .site-header {
+  background: rgba(10,10,10,0.82);
+}
+[data-theme="dark"] .site-header--scrolled {
+  border-bottom-color: #1f1f1f;
+  background: rgba(10,10,10,0.96);
+}
+[data-theme="dark"] .site-header-wordmark { color: #f0f0f0; }
+[data-theme="dark"] .site-header-link     { color: rgba(255,255,255,0.4); }
+[data-theme="dark"] .site-header-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.07);
+}
+[data-theme="dark"] .site-header-cta {
+  color: rgba(255,255,255,0.88);
+  border-color: rgba(255,255,255,0.15);
+}
+[data-theme="dark"] .site-header-cta:hover {
+  border-color: rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+[data-theme="dark"] .site-header-burger {
+  background: rgba(255,255,255,0.09);
+  color: #fff;
+}
+[data-theme="dark"] .site-header-burger:hover {
+  background: rgba(255,255,255,0.14);
+}
+[data-theme="dark"] .site-header-avatar-fallback {
+  background: #fff;
+  color: #000;
+}
+
+/* Theme toggle pill */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #ebebeb;
+  border-radius: 9999px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .theme-toggle {
+  background: rgba(255,255,255,0.1);
+}
+.theme-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0,0,0,0.4);
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  flex-shrink: 0;
+}
+.theme-btn--active {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.14);
+}
+.theme-btn:not(.theme-btn--active):hover { color: rgba(0,0,0,0.7); }
+[data-theme="dark"] .theme-btn { color: rgba(255,255,255,0.35); }
+[data-theme="dark"] .theme-btn--active {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  box-shadow: none;
+}
+[data-theme="dark"] .theme-btn:not(.theme-btn--active):hover {
+  color: rgba(255,255,255,0.75);
+}
 
 /* ── Legacy keyframes (changelog pages use them) ── */
 @keyframes navMenuIn {

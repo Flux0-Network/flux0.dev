@@ -11,6 +11,8 @@ interface MeData {
   global_name?: string;
 }
 
+type ThemePref = 'light' | 'dark' | 'system';
+
 const NAV_LINKS = [
   { href: '#produkte',                        label: 'Produkte'  },
   { href: '/docs',                            label: 'Docs'      },
@@ -18,6 +20,78 @@ const NAV_LINKS = [
   { href: '/changelog',                       label: 'Updates'   },
   { href: 'https://discord.gg/flux-network',  label: 'Community', external: true },
 ];
+
+function SunIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4" />
+      <line x1="12" y1="2"  x2="12" y2="4"  />
+      <line x1="12" y1="20" x2="12" y2="22" />
+      <line x1="4.22" y1="4.22"  x2="5.64" y2="5.64"  />
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+      <line x1="2"  y1="12" x2="4"  y2="12" />
+      <line x1="20" y1="12" x2="22" y2="12" />
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  );
+}
+
+function SystemIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function ThemeToggle() {
+  const [pref, setPref] = useState<ThemePref>('system');
+
+  useEffect(() => {
+    const stored = (localStorage.getItem('flux0-theme') as ThemePref) || 'system';
+    setPref(stored);
+  }, []);
+
+  function apply(p: ThemePref) {
+    setPref(p);
+    localStorage.setItem('flux0-theme', p);
+    const effective =
+      p === 'system'
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        : p;
+    document.documentElement.setAttribute('data-theme', effective);
+  }
+
+  return (
+    <div className="theme-toggle" role="group" aria-label="Farbschema">
+      <button className={`theme-btn${pref === 'light'  ? ' theme-btn--active' : ''}`}
+        onClick={() => apply('light')}  aria-label="Helles Design">
+        <SunIcon />
+      </button>
+      <button className={`theme-btn${pref === 'dark'   ? ' theme-btn--active' : ''}`}
+        onClick={() => apply('dark')}   aria-label="Dunkles Design">
+        <MoonIcon />
+      </button>
+      <button className={`theme-btn${pref === 'system' ? ' theme-btn--active' : ''}`}
+        onClick={() => apply('system')} aria-label="Systemeinstellung">
+        <SystemIcon />
+      </button>
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [user, setUser]         = useState<MeData | null>(null);
@@ -82,8 +156,10 @@ export default function Navbar() {
           )}
         </nav>
 
-        {/* ── Right: Login + hamburger ───────────── */}
+        {/* ── Right: Theme + Login + Hamburger ──── */}
         <div className="site-header-right">
+          <ThemeToggle />
+
           {user ? (
             <Link href="/dashboard" className="site-header-avatar" aria-label="Dashboard">
               {user.avatar ? (
@@ -111,19 +187,17 @@ export default function Navbar() {
             className="site-header-burger"
           >
             {menuOpen ? (
-              /* × close icon */
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"
-                strokeWidth="1.8" strokeLinecap="round">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                strokeWidth="2" strokeLinecap="round">
                 <line x1="1" y1="1" x2="13" y2="13" />
                 <line x1="13" y1="1" x2="1" y2="13" />
               </svg>
             ) : (
-              /* ≡ hamburger icon */
-              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor"
-                strokeWidth="1.8" strokeLinecap="round">
-                <line x1="0" y1="1"  x2="16" y2="1"  />
-                <line x1="0" y1="6"  x2="16" y2="6"  />
-                <line x1="0" y1="11" x2="16" y2="11" />
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor"
+                strokeWidth="1.75" strokeLinecap="round">
+                <line x1="0" y1="1"   x2="16" y2="1"   />
+                <line x1="0" y1="5.5" x2="16" y2="5.5" />
+                <line x1="0" y1="10"  x2="16" y2="10"  />
               </svg>
             )}
           </button>
