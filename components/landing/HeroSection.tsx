@@ -5,9 +5,9 @@ export default function HeroSection() {
     <section className="hero container">
       <p className="hero-eyebrow" data-reveal>Flux0 · Studio & Produkte</p>
       <h1 className="hero-title" data-reveal data-reveal-delay="80">
-        BAUEN.<br />
-        SHIPPEN.<br />
-        <em>WACHSEN.</em>
+        Bauen.<br />
+        Shippen.<br />
+        <em>Wachsen.</em>
       </h1>
       <div className="hero-hr" />
       <div className="hero-bottom" data-reveal data-reveal-delay="160">

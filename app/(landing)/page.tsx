@@ -54,7 +54,7 @@ export default function LandingPage() {
         <section id="produkte" className="work-section">
           <div className="container">
             <div className="work-header" data-reveal>
-              <span className="work-header-title">PRODUKTE</span>
+              <span className="work-header-title">Produkte</span>
               <span className="work-header-count">0{PRODUCTS.length}</span>
             </div>
             <div className="work-list">
@@ -88,9 +88,9 @@ export default function LandingPage() {
                   <span className="spotlight-label-status ws-beta">BETA</span>
                 </p>
                 <h2 className="spotlight-title">
-                  DER BOT,<br />
-                  DEN DEIN<br />
-                  SERVER BRAUCHT.
+                  Der Bot,<br />
+                  den dein<br />
+                  Server braucht.
                 </h2>
                 <p className="spotlight-desc">
                   Economy, XP, Moderation, Geburtstage, Zähl-Spiel — alles in einem Bot.
@@ -123,9 +123,9 @@ export default function LandingPage() {
                   <span className="spotlight-label-status ws-live">LIVE</span>
                 </p>
                 <h2 className="spotlight-title">
-                  DEIN TEAM.<br />
-                  EINE<br />
-                  PLATTFORM.
+                  Dein Team.<br />
+                  Eine<br />
+                  Plattform.
                 </h2>
                 <p className="spotlight-desc">
                   KI-gestütztes Dashboard für Teams — Checklisten, Projekte,
@@ -152,7 +152,7 @@ export default function LandingPage() {
         <section className="cl-strip">
           <div className="container">
             <div className="cl-strip-header" data-reveal>
-              <h2 className="cl-strip-title">UPDATES</h2>
+              <h2 className="cl-strip-title">Updates</h2>
               <Link href="/changelog" className="btn-ghost" style={{ fontSize: '0.82rem', padding: '7px 14px' }}>
                 Alle ansehen →
               </Link>
@@ -172,7 +172,7 @@ export default function LandingPage() {
         {/* ── CTA ────────────────────────────────── */}
         <section className="cta-band">
           <div className="container">
-            <h2 className="cta-band-title" data-reveal>WERDE TEIL<br />DER COMMUNITY.</h2>
+            <h2 className="cta-band-title" data-reveal>Werde Teil<br />der Community.</h2>
             <p className="cta-band-sub" data-reveal data-reveal-delay="80">
               Tritt unserem Discord bei und bleib auf dem neuesten Stand aller Produkte.
             </p>
