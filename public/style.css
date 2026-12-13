@@ -291,20 +291,28 @@ a { color: inherit; }
 
 /* Circle hamburger */
 .site-header-burger {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 9999px;
-  background: #ebebeb;
-  border: none;
+  background: #f0f0f0;
+  border: 1px solid #d4d4d4;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   color: #000;
-  transition: background 0.15s;
+  transition: background 0.15s, border-color 0.15s;
 }
-.site-header-burger:hover { background: #e0e0e0; }
+.site-header-burger:hover { background: #e8e8e8; border-color: #aaa; }
+[data-theme="dark"] .site-header-burger {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+  color: #fff;
+}
+[data-theme="dark"] .site-header-burger:hover {
+  background: rgba(255,255,255,0.14);
+}
 
 /* Floating dark card */
 .site-header-mobile {
