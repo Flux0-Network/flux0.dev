@@ -45,7 +45,7 @@ html { overflow-x: clip; }
   --rl:      14px;
 
   /* Fonts */
-  --fd: var(--font-display, 'Barlow Condensed', 'Manrope', system-ui, sans-serif);
+  --fd: var(--font-display, 'Syne', 'Manrope', system-ui, sans-serif);
   --fs: var(--font-space, 'Manrope', system-ui, sans-serif);
   --fm: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -241,10 +241,10 @@ a { color: inherit; }
 }
 .hero-title {
   font-family: var(--fd);
-  font-size: clamp(5.5rem, 14vw, 12rem);
+  font-size: clamp(4rem, 11vw, 9.5rem);
   font-weight: 800;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
   text-transform: uppercase;
 }
@@ -965,7 +965,7 @@ a { color: inherit; }
 
 /* ── Responsive ───────────────────────────────── */
 @media (max-width: 1024px) {
-  .hero-title { font-size: clamp(4.5rem, 12vw, 10rem); }
+  .hero-title { font-size: clamp(3.5rem, 10vw, 8rem); }
 }
 
 @media (max-width: 768px) {
