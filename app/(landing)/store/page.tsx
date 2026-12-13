@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/landing/Navbar';
 import SiteFooter from '@/components/landing/SiteFooter';
 import CookieNotice from '@/components/landing/CookieNotice';
+import { modrinthDownloads } from '@/lib/modrinth';
+
+// Download-Zahlen höchstens einmal pro Stunde neu von Modrinth holen
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Store · Flux Network',
@@ -23,28 +27,96 @@ interface StoreItem {
   name: string;
   category: Category;
   platform: Platform;
-  platformUrl: string;
+  platformUrl?: string;
   mcVersion: string;
   loader: string;
   server?: string;
   desc: string;
   version: string;
   tags: string[];
+  downloads?: number;
+  comingSoon?: boolean;
 }
 
 const ITEMS: StoreItem[] = [
   {
-    slug: 'prismspawn',
-    name: 'PrismSpawn',
+    slug: 'prismlobby',
+    name: 'PrismLobby',
     category: 'Plugin',
     platform: 'modrinth',
-    platformUrl: 'https://modrinth.com/plugin/prismspawn',
+    platformUrl: 'https://modrinth.com/plugin/prismlobby',
     mcVersion: '1.21.1',
-    loader: 'Fabric',
-    server: 'NuvixMc.net',
-    desc: 'Spawn-Management Plugin für Fabric-Server. Setzt und verwaltet Spawn-Punkte, Rückkehr-Mechaniken und bietet flexible Konfiguration für Admins.',
+    loader: 'Paper',
+    server: 'Lyxora',
+    desc: 'Lobby-Management Plugin für PaperMC-Server. Verwaltet Lobby-Bereiche, Spieler-Routing und bietet eine flexible Konfiguration für Server-Admins.',
     version: 'v1.0',
-    tags: ['Spawn', 'Utility', 'Admin'],
+    tags: ['Lobby', 'Utility', 'Admin'],
+    downloads: 65,
+  },
+  {
+    slug: 'prismquests',
+    name: 'PrismQuests',
+    category: 'Plugin',
+    platform: 'modrinth',
+    mcVersion: '1.21.1',
+    loader: 'Paper',
+    server: 'Lyxora',
+    desc: 'Quest-System Plugin für PaperMC-Server. Erstelle und verwalte Quests, Belohnungen und Fortschritte für deine Spieler.',
+    version: 'v1.0',
+    tags: ['Quests', 'Progression'],
+    comingSoon: true,
+  },
+  {
+    slug: 'prismeconomy',
+    name: 'PrismEconomy',
+    category: 'Plugin',
+    platform: 'modrinth',
+    mcVersion: '1.21.1',
+    loader: 'Paper',
+    server: 'Lyxora',
+    desc: 'Wirtschaftssystem für PaperMC-Server. Währung, Shops, Transaktionen und eine vollständige Economy-API für andere Plugins.',
+    version: 'v1.0',
+    tags: ['Economy', 'Money', 'Shop'],
+    comingSoon: true,
+  },
+  {
+    slug: 'prismteam',
+    name: 'PrismTeam',
+    category: 'Plugin',
+    platform: 'modrinth',
+    mcVersion: '1.21.1',
+    loader: 'Paper',
+    server: 'Lyxora',
+    desc: 'Team-Management Plugin für PaperMC-Server. Spieler können Teams gründen, Mitglieder einladen und gemeinsam Ziele verfolgen.',
+    version: 'v1.0',
+    tags: ['Teams', 'Social'],
+    comingSoon: true,
+  },
+  {
+    slug: 'prismboard',
+    name: 'PrismBoard',
+    category: 'Plugin',
+    platform: 'modrinth',
+    mcVersion: '1.21.1',
+    loader: 'Paper',
+    server: 'Lyxora',
+    desc: 'Scoreboard & Leaderboard Plugin für PaperMC-Server. Zeigt Statistiken, Rankings und Live-Daten direkt im Scoreboard an.',
+    version: 'v1.0',
+    tags: ['Scoreboard', 'Stats'],
+    comingSoon: true,
+  },
+  {
+    slug: 'prismpets',
+    name: 'PrismPets',
+    category: 'Plugin',
+    platform: 'modrinth',
+    mcVersion: '1.21.1',
+    loader: 'Paper',
+    server: 'Lyxora',
+    desc: 'Haustier-System für PaperMC-Server. Spieler können Haustiere sammeln, leveln und anpassen.',
+    version: 'v1.0',
+    tags: ['Pets', 'Cosmetics'],
+    comingSoon: true,
   },
 ];
 
@@ -69,7 +141,13 @@ function PluginIcon({ name }: { name: string }) {
   );
 }
 
-export default function StorePage() {
+export default async function StorePage() {
+  const items = await Promise.all(ITEMS.map(async item => {
+    if (item.platform !== 'modrinth' || !item.platformUrl || item.comingSoon) return item;
+    const live = await modrinthDownloads(item.slug);
+    return live === null ? item : { ...item, downloads: live };
+  }));
+  const prism = items.find(i => i.slug === 'prismlobby')?.downloads;
   return (
     <>
       <Navbar />
@@ -81,16 +159,87 @@ export default function StorePage() {
             <span className="dot dot--grün" />
             STORE
           </div>
-          <h1>
-            Plugins &amp; Mods<br />
-            <span style={{ color: 'var(--accent)' }}>von Flux Network.</span>
-          </h1>
-          <p>Kostenlose Plugins und Mods für Minecraft, verfügbar auf Modrinth.</p>
         </div>
       </div>
 
-      {/* ITEMS */}
+      {/* WEB SERVICES */}
       <section className="store-section">
+        <div className="container">
+          <div className="store-section-label">
+            <span className="dot dot--blau" />
+            WEBSEITEN
+          </div>
+          <h2 className="store-section-title">Wir bauen deine Webseite.</h2>
+          <p className="store-section-sub">
+            Professionelle Webseiten — gebaut, gepflegt und rechtlich auf dem neuesten Stand gehalten.
+          </p>
+
+          <div className="ws-grid">
+            <div className="ws-card">
+              <div className="ws-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+                </svg>
+              </div>
+              <h3 className="ws-card-title">Webseiten-Entwicklung</h3>
+              <p className="ws-card-desc">
+                Moderne, schnelle Webseiten mit Next.js — individuell gestaltet, mobiloptimiert und SEO-ready. Von der Landing Page bis zum kompletten Auftritt.
+              </p>
+              <ul className="ws-card-list">
+                <li>Design & Umsetzung nach deinen Wünschen</li>
+                <li>Mobiloptimiert & schnell</li>
+                <li>Domain, Hosting & Deployment</li>
+                <li>Impressum & Datenschutzerklärung</li>
+              </ul>
+            </div>
+
+            <div className="ws-card">
+              <div className="ws-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+              </div>
+              <h3 className="ws-card-title">Wartung & Pflege</h3>
+              <p className="ws-card-desc">
+                Wir halten deine Webseite aktuell — Inhalte anpassen, rechtliche Änderungen einpflegen und technische Updates durchführen.
+              </p>
+              <ul className="ws-card-list">
+                <li>Regelmäßige Inhaltsaktualisierungen</li>
+                <li>Impressum & Datenschutz aktuell halten</li>
+                <li>Technische Updates & Bugfixes</li>
+                <li>Ansprechpartner bei Fragen</li>
+              </ul>
+            </div>
+
+            <div className="ws-card ws-card--cta">
+              <div className="ws-card-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <h3 className="ws-card-title">Interesse?</h3>
+              <p className="ws-card-desc">
+                Schreib uns auf Discord oder per E-Mail — wir besprechen dein Projekt und machen dir ein Angebot.
+              </p>
+              <a
+                href="https://discord.gg/D9GwqWpwHT"
+                className="store-card-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ marginTop: 'auto' }}
+              >
+                <span>Discord schreiben</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7v10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ITEMS */}
+      <section className="store-section" style={{ paddingTop: 0 }}>
         <div className="container">
 
           <div className="store-section-label">
@@ -102,11 +251,19 @@ export default function StorePage() {
             Alle Plugins werden aktiv gepflegt und sind kostenlos auf Modrinth verfügbar.
           </p>
 
+          <div className="store-milestone">
+            <div className="store-milestone-icon">🎉</div>
+            <div className="store-milestone-text">
+              <span className="store-milestone-title">{(prism ?? 65).toLocaleString('de-DE')} Downloads — Danke!</span>
+              <span className="store-milestone-sub">PrismLobby steht bei {(prism ?? 65).toLocaleString('de-DE')} Downloads auf Modrinth. Danke an jeden, der das Plugin heruntergeladen und ausprobiert hat!</span>
+            </div>
+          </div>
+
           <div className="store-grid">
-            {ITEMS.filter(i => i.category === 'Plugin').map(item => {
+            {items.filter(i => i.category === 'Plugin').map(item => {
               const cat = CATEGORY_COLORS[item.category];
               return (
-                <div key={item.slug} className="store-card">
+                <div key={item.slug} className={`store-card${item.comingSoon ? ' store-card--upcoming' : ''}`}>
                   <div className="store-card-top">
                     <div className="store-card-badges">
                       <span
@@ -119,6 +276,15 @@ export default function StorePage() {
                         {MODRINTH_ICON}
                         Modrinth
                       </span>
+                      {item.downloads !== undefined && (
+                        <span className="store-badge store-badge--downloads">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v13M5 14l7 7 7-7"/><path d="M5 21h14"/></svg>
+                          {item.downloads.toLocaleString('de-DE')}
+                        </span>
+                      )}
+                      {item.comingSoon && (
+                        <span className="store-badge store-badge--soon">Bald</span>
+                      )}
                     </div>
                   </div>
 
@@ -154,53 +320,26 @@ export default function StorePage() {
                     ))}
                   </div>
 
-                  <a
-                    href={item.platformUrl}
-                    className="store-card-cta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>Auf Modrinth ansehen</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M7 17L17 7M17 7H7M17 7v10"/>
-                    </svg>
-                  </a>
+                  {item.comingSoon ? (
+                    <div className="store-card-cta store-card-cta--disabled">
+                      <span>In Entwicklung</span>
+                    </div>
+                  ) : (
+                    <a
+                      href={item.platformUrl}
+                      className="store-card-cta"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Auf Modrinth ansehen</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M17 7H7M17 7v10"/>
+                      </svg>
+                    </a>
+                  )}
                 </div>
               );
             })}
-
-            {/* Placeholder — coming soon */}
-            <div className="store-card store-card--soon">
-              <div className="store-card-soon-inner">
-                <div className="store-card-soon-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-                  </svg>
-                </div>
-                <span className="store-card-soon-text">Mehr kommt bald</span>
-                <span className="store-card-soon-sub">Weitere Plugins &amp; Mods in Entwicklung.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* NUVIX BANNER */}
-      <section className="store-section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="store-nuvix-banner">
-            <div className="store-nuvix-icon">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" />
-              </svg>
-            </div>
-            <div className="store-nuvix-body">
-              <div className="store-nuvix-title">NuvixMc.net</div>
-              <div className="store-nuvix-sub">
-                Der Minecraft SMP Server von Flux Network · Fabric 1.21.1 · In Entwicklung
-              </div>
-            </div>
-            <span className="store-nuvix-badge">Coming Soon</span>
           </div>
         </div>
       </section>

@@ -11,32 +11,20 @@ interface MeData {
   global_name?: string;
 }
 
-const NAV_LINKS_DE = [
+const NAV_LINKS = [
   { href: '#produkte',                        label: 'Produkte'  },
   { href: '#roadmap',                         label: 'Roadmap'   },
   { href: '/docs',                            label: 'Docs'      },
   { href: '/store',                           label: 'Store'     },
+  { href: '/changelog',                       label: 'Updates'   },
   { href: 'https://discord.gg/D9GwqWpwHT',   label: 'Community', external: true },
 ];
-const NAV_LINKS_EN = [
-  { href: '#produkte',                        label: 'Products'  },
-  { href: '#roadmap',                         label: 'Roadmap'   },
-  { href: '/docs',                            label: 'Docs'      },
-  { href: '/store',                           label: 'Store'     },
-  { href: 'https://discord.gg/D9GwqWpwHT',   label: 'Community', external: true },
-];
-
-function getAttr(attr: string, fallback: string) {
-  if (typeof document === 'undefined') return fallback;
-  return document.documentElement.getAttribute(attr) ?? fallback;
-}
 
 export default function Navbar() {
   const [user, setUser]         = useState<MeData | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(true);
-  const [lang, setLang]         = useState<'de' | 'en'>('de');
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -65,22 +53,10 @@ export default function Navbar() {
       if (menuRef.current && !menuRef.current.contains(e.target as Node))
         setMenuOpen(false);
     }
-    document.addEventListener('mousedown', onOutside);
-    return () => document.removeEventListener('mousedown', onOutside);
+    document.addEventListener('click', onOutside);
+    return () => document.removeEventListener('click', onOutside);
   }, [menuOpen]);
 
-  useEffect(() => {
-    setLang((getAttr('data-lang', 'de') as 'de' | 'en'));
-  }, []);
-
-  function toggleLang() {
-    const next = lang === 'de' ? 'en' : 'de';
-    setLang(next);
-    document.documentElement.setAttribute('data-lang', next);
-    localStorage.setItem('lang', next);
-  }
-
-  const NAV_LINKS = lang === 'de' ? NAV_LINKS_DE : NAV_LINKS_EN;
   const displayName = user ? (user.global_name || user.username) : null;
 
   const iconBtnStyle: React.CSSProperties = {
@@ -140,12 +116,12 @@ export default function Navbar() {
           style={{ display: 'flex', alignItems: 'center', flexShrink: 0, textDecoration: 'none', marginRight: '8px' }}
         >
           <Image
-            src="/logo1.png"
+            src="/flux-logo.png"
             alt="Flux Network"
-            width={120}
-            height={32}
+            width={28}
+            height={28}
             priority
-            style={{ height: '22px', width: 'auto', display: 'block' }}
+            style={{ height: '26px', width: 'auto', display: 'block' }}
           />
         </Link>
 
@@ -164,46 +140,65 @@ export default function Navbar() {
         >
           {NAV_LINKS.map(link => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
-                style={{
-                  textDecoration: 'none',
-                  color: 'rgba(255,255,255,0.55)',
-                  fontSize: '0.84rem',
-                  fontWeight: 500,
-                  padding: '6px 12px',
-                  borderRadius: '10px',
-                  display: 'block',
-                  transition: 'color 0.15s, background 0.15s',
-                  whiteSpace: 'nowrap',
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.95)';
-                  (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
-                  (e.currentTarget as HTMLElement).style.background = 'transparent';
-                }}
-              >
-                {link.label}
-              </a>
+              {link.external ? (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  style={{
+                    textDecoration: 'none',
+                    color: 'rgba(255,255,255,0.55)',
+                    fontSize: '0.84rem',
+                    fontWeight: 500,
+                    padding: '6px 12px',
+                    borderRadius: '10px',
+                    display: 'block',
+                    transition: 'color 0.15s, background 0.15s',
+                    whiteSpace: 'nowrap',
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.95)';
+                    (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)';
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
+                    (e.currentTarget as HTMLElement).style.background = 'transparent';
+                  }}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  href={link.href}
+                  style={{
+                    textDecoration: 'none',
+                    color: 'rgba(255,255,255,0.55)',
+                    fontSize: '0.84rem',
+                    fontWeight: 500,
+                    padding: '6px 12px',
+                    borderRadius: '10px',
+                    display: 'block',
+                    transition: 'color 0.15s, background 0.15s',
+                    whiteSpace: 'nowrap',
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.95)';
+                    (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)';
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.55)';
+                    (e.currentTarget as HTMLElement).style.background = 'transparent';
+                  }}
+                >
+                  {link.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
 
         {/* Right side */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0, marginLeft: 'auto' }}>
-
-          {/* Language toggle */}
-          <button
-            aria-label="Switch language"
-            onClick={toggleLang}
-            style={{ ...iconBtnStyle, fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.04em', padding: '5px 8px' }}
-          >
-            {lang === 'de' ? 'EN' : 'DE'}
-          </button>
 
           {user ? (
             <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
@@ -302,39 +297,60 @@ export default function Navbar() {
             animation: 'navMenuIn 0.15s ease',
           }}>
             {NAV_LINKS.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
-                style={{
-                  textDecoration: 'none',
-                  color: 'rgba(255,255,255,0.65)',
-                  fontSize: '0.9rem',
-                  fontWeight: 500,
-                  padding: '10px 14px',
-                  borderRadius: '10px',
-                  transition: 'color 0.15s, background 0.15s',
-                }}
-              >
-                {link.label}
-              </a>
+              link.external ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => setMenuOpen(false)}
+                  style={{
+                    textDecoration: 'none',
+                    color: 'rgba(255,255,255,0.65)',
+                    fontSize: '0.9rem',
+                    fontWeight: 500,
+                    padding: '10px 14px',
+                    borderRadius: '10px',
+                    transition: 'color 0.15s, background 0.15s',
+                  }}
+                >
+                  {link.label}
+                </a>
+              ) : link.href.startsWith('#') ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  style={{
+                    textDecoration: 'none',
+                    color: 'rgba(255,255,255,0.65)',
+                    fontSize: '0.9rem',
+                    fontWeight: 500,
+                    padding: '10px 14px',
+                    borderRadius: '10px',
+                    transition: 'color 0.15s, background 0.15s',
+                  }}
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  style={{
+                    textDecoration: 'none',
+                    color: 'rgba(255,255,255,0.65)',
+                    fontSize: '0.9rem',
+                    fontWeight: 500,
+                    padding: '10px 14px',
+                    borderRadius: '10px',
+                    transition: 'color 0.15s, background 0.15s',
+                  }}
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
-
-            {/* Mobile lang row */}
-            <div style={{ padding: '6px 14px 4px' }}>
-              <button
-                onClick={toggleLang}
-                style={{
-                  width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: '8px', padding: '9px', cursor: 'pointer', color: 'rgba(255,255,255,0.7)',
-                  fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.04em',
-                }}
-              >
-                {lang === 'de' ? '🇬🇧 EN' : '🇩🇪 DE'}
-              </button>
-            </div>
 
             {user ? (
               <a
