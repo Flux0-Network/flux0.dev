@@ -12,11 +12,11 @@ interface MeData {
 }
 
 const NAV_LINKS = [
-  { href: '#produkte',                       label: 'Produkte'  },
-  { href: '/docs',                           label: 'Docs'      },
-  { href: '/store',                          label: 'Store'     },
-  { href: '/changelog',                      label: 'Updates'   },
-  { href: 'https://discord.gg/D9GwqWpwHT',  label: 'Community', external: true },
+  { href: '#produkte',                        label: 'Produkte'  },
+  { href: '/docs',                            label: 'Docs'      },
+  { href: '/store',                           label: 'Store'     },
+  { href: '/changelog',                       label: 'Updates'   },
+  { href: 'https://discord.gg/flux-network',  label: 'Community', external: true },
 ];
 
 export default function Navbar() {
@@ -44,15 +44,14 @@ export default function Navbar() {
       if (headerRef.current && !headerRef.current.contains(e.target as Node))
         setMenuOpen(false);
     };
-    document.addEventListener('click', fn);
-    return () => document.removeEventListener('click', fn);
+    document.addEventListener('mousedown', fn);
+    return () => document.removeEventListener('mousedown', fn);
   }, [menuOpen]);
 
   useEffect(() => {
-    const fn = () => { if (window.innerWidth >= 768) setMenuOpen(false); };
-    window.addEventListener('resize', fn);
-    return () => window.removeEventListener('resize', fn);
-  }, []);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [menuOpen]);
 
   const displayName = user?.global_name ?? user?.username ?? null;
 
@@ -60,14 +59,14 @@ export default function Navbar() {
     <header ref={headerRef} className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="site-header-inner">
 
-        {/* ── Left: Logo ────────────────────────── */}
+        {/* ── Logo ───────────────────────────────── */}
         <Link href="/" className="site-header-logo" aria-label="Flux0 — Startseite">
           <Image src="/flux-logo.png" alt="" width={22} height={22} priority
-            style={{ height: '20px', width: 'auto', display: 'block', opacity: 0.9 }} />
+            style={{ height: '20px', width: 'auto', display: 'block' }} />
           <span className="site-header-wordmark">Flux0</span>
         </Link>
 
-        {/* ── Center: Nav links ─────────────────── */}
+        {/* ── Desktop nav (≥1024px) ──────────────── */}
         <nav className="site-header-nav" aria-label="Primary">
           {NAV_LINKS.map(link =>
             link.external ? (
@@ -92,13 +91,11 @@ export default function Navbar() {
                   src={`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`}
                   alt={displayName ?? ''}
                   width={28} height={28}
-                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover',
-                    border: '1.5px solid rgba(255,255,255,0.2)', display: 'block' }}
+                  style={{ width: '28px', height: '28px', borderRadius: '50%',
+                    objectFit: 'cover', display: 'block' }}
                 />
               ) : (
-                <span style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#fff',
-                  color: '#000', fontSize: '0.75rem', fontWeight: 700, display: 'flex',
-                  alignItems: 'center', justifyContent: 'center' }}>
+                <span className="site-header-avatar-fallback">
                   {displayName?.[0]?.toUpperCase() ?? '?'}
                 </span>
               )}
@@ -108,21 +105,38 @@ export default function Navbar() {
           )}
 
           <button
-            aria-label="Menü"
+            aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(v => !v)}
             className="site-header-burger"
           >
-            <span className={`burger-line${menuOpen ? ' burger-line--top-open' : ''}`} />
-            <span className={`burger-line${menuOpen ? ' burger-line--mid-open' : ''}`} />
-            <span className={`burger-line${menuOpen ? ' burger-line--bot-open' : ''}`} />
+            {menuOpen ? (
+              /* × close icon */
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor"
+                strokeWidth="1.8" strokeLinecap="round">
+                <line x1="1" y1="1" x2="13" y2="13" />
+                <line x1="13" y1="1" x2="1" y2="13" />
+              </svg>
+            ) : (
+              /* ≡ hamburger icon */
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor"
+                strokeWidth="1.8" strokeLinecap="round">
+                <line x1="0" y1="1"  x2="16" y2="1"  />
+                <line x1="0" y1="6"  x2="16" y2="6"  />
+                <line x1="0" y1="11" x2="16" y2="11" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
 
-      {/* ── Mobile menu ────────────────────────────── */}
-      <div className={`site-header-mobile${menuOpen ? ' site-header-mobile--open' : ''}`}
-           aria-hidden={!menuOpen}>
+      {/* ── Floating mobile menu ────────────────── */}
+      <div
+        className={`site-header-mobile${menuOpen ? ' site-header-mobile--open' : ''}`}
+        aria-hidden={!menuOpen}
+        role="dialog"
+        aria-label="Navigation"
+      >
         <nav>
           {NAV_LINKS.map(link =>
             link.external ? (
@@ -144,9 +158,11 @@ export default function Navbar() {
           )}
         </nav>
         {!user && (
-          <a href="/dashboard" className="mobile-nav-cta" onClick={() => setMenuOpen(false)}>
-            Login
-          </a>
+          <div className="mobile-nav-footer">
+            <a href="/dashboard" className="mobile-nav-cta" onClick={() => setMenuOpen(false)}>
+              Login
+            </a>
+          </div>
         )}
       </div>
     </header>
