@@ -417,7 +417,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: 2px;
-  background: #f0f0f0;
+  background: #fff;
   border: 1px solid #d4d4d4;
   border-radius: 9999px;
   padding: 3px;
@@ -443,9 +443,9 @@ a { color: inherit; }
   flex-shrink: 0;
 }
 .theme-btn--active {
-  background: #fff;
+  background: #ebebeb;
   color: #000;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.14);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 .theme-btn:not(.theme-btn--active):hover { color: rgba(0,0,0,0.65); }
 [data-theme="dark"] .theme-btn { color: rgba(255,255,255,0.3); }
