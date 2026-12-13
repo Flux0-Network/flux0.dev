@@ -135,8 +135,8 @@ export default function Navbar() {
 
         {/* ── Logo ───────────────────────────────── */}
         <Link href="/" className="site-header-logo" aria-label="Flux0 — Startseite">
-          <Image src="/flux-logo.png" alt="Flux0" width={32} height={32} priority
-            style={{ height: '28px', width: 'auto', display: 'block' }} />
+          <Image src="/flux-logo.png" alt="Flux0" width={24} height={24} priority
+            style={{ height: '22px', width: 'auto', display: 'block' }} />
         </Link>
 
         {/* ── Desktop nav (≥1024px) ──────────────── */}
