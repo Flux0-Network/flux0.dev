@@ -525,11 +525,10 @@ a { color: inherit; }
 .hero-bg-dots {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, var(--b2) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px);
   background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 100%);
-  opacity: 0.45;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 50%, black 10%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 50%, black 10%, transparent 100%);
   pointer-events: none;
   z-index: 0;
 }
