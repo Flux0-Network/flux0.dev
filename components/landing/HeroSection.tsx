@@ -45,12 +45,12 @@ export default function HeroSection() {
           >
             <div className="hpc-dot" style={{ background: p.color }} />
             <div className="hpc-info">
-              <span className="hpc-name">{p.name}</span>
-              <span className="hpc-desc">{p.desc}</span>
+              <div className="hpc-name">{p.name}</div>
+              <div className="hpc-desc">{p.desc}</div>
             </div>
-            <span className={`work-item-status ws-${p.status}`}>
+            <div className={`work-item-status ws-${p.status}`}>
               {p.status === 'live' ? 'Live' : p.status === 'beta' ? 'Beta' : p.status === 'dev' ? 'Dev' : 'Soon'}
-            </span>
+            </div>
           </div>
         ))}
       </div>
