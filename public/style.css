@@ -48,7 +48,7 @@ html { overflow-x: clip; }
   /* Fonts */
   --fd: var(--font-space, 'Geist', ui-sans-serif, system-ui, sans-serif);
   --fs: var(--font-space, 'Geist', ui-sans-serif, system-ui, sans-serif);
-  --fm: 'Geist Mono', ui-monospace, monospace;
+  --fm: var(--font-mono, 'Geist Mono', ui-monospace, monospace);
 }
 
 /* Light mode token overrides */
