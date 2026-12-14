@@ -2,30 +2,26 @@ import Link from 'next/link';
 
 export default function HeroSection() {
   return (
-    <section className="hero container">
+    <section className="hero hero--center container">
+      <div className="hero-bg-dots" aria-hidden />
       <p className="hero-eyebrow" data-reveal>Flux0 · Studio & Produkte</p>
       <h1 className="hero-title" data-reveal data-reveal-delay="80">
-        Bauen.<br />
-        Shippen.<br />
-        <em>Wachsen.</em>
+        Bauen. Shippen. <em>Wachsen.</em>
       </h1>
-      <div className="hero-hr" />
-      <div className="hero-bottom" data-reveal data-reveal-delay="160">
-        <p className="hero-sub">
-          Wir bauen Discord-Bots, Web-Apps und Developer-Tools —
-          von der ersten Idee bis zum fertigen Produkt.
-        </p>
-        <div className="hero-cta">
-          <Link href="#produkte" className="btn-primary">Produkte ansehen</Link>
-          <a
-            href="https://discord.gg/D9GwqWpwHT"
-            target="_blank"
-            rel="noopener"
-            className="btn-ghost"
-          >
-            Community
-          </a>
-        </div>
+      <p className="hero-sub" data-reveal data-reveal-delay="140">
+        Wir bauen Discord-Bots, Web-Apps und Developer-Tools —
+        von der ersten Idee bis zum fertigen Produkt.
+      </p>
+      <div className="hero-cta" data-reveal data-reveal-delay="200">
+        <Link href="#produkte" className="btn-primary">Produkte ansehen</Link>
+        <a
+          href="https://discord.gg/D9GwqWpwHT"
+          target="_blank"
+          rel="noopener"
+          className="btn-ghost"
+        >
+          Community
+        </a>
       </div>
     </section>
   );
