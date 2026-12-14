@@ -528,29 +528,6 @@ a { color: inherit; }
 .hero--center .hero-cta {
   text-align: center;
 }
-.hero-bg-text {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-bg-text::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 65% 55% at 50% 50%, var(--bg) 25%, transparent 80%);
-}
-.hero-bg-row {
-  font-family: var(--fm);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: var(--t1);
-  opacity: 0.1;
-  line-height: 1.65;
-  display: block;
-  width: max-content;
-}
 .hero > * { position: relative; z-index: 1; }
 .hero-eyebrow {
   display: inline-flex;
