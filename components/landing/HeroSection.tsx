@@ -1,11 +1,11 @@
 import Link from 'next/link';
 
 const PRODUCTS = [
-  { name: 'Vreo',       desc: 'Discord-Bot für Server-Management',  status: 'live',  color: '#a78bfa' },
-  { name: 'Vex0',       desc: 'Component Registry für Next.js',     status: 'beta',  color: '#60a5fa' },
-  { name: 'LumaSpace',  desc: 'Discord-Bot für Communities',         status: 'live',  color: '#fbbf24' },
-  { name: 'FlowWave',   desc: 'Automation & Workflow Tools',         status: 'dev',   color: '#4ade80' },
-  { name: 'Vylder',     desc: 'Web-App Builder',                     status: 'soon',  color: '#f97316' },
+  { name: 'Vreo',      desc: 'Discord-Bot für Server-Management', status: 'Live',  color: '#a78bfa', statusColor: '#4ade80' },
+  { name: 'Vex0',      desc: 'Component Registry für Next.js',    status: 'Beta',  color: '#60a5fa', statusColor: '#fb923c' },
+  { name: 'LumaSpace', desc: 'Discord-Bot für Communities',        status: 'Live',  color: '#fbbf24', statusColor: '#4ade80' },
+  { name: 'FlowWave',  desc: 'Automation & Workflow Tools',        status: 'Dev',   color: '#4ade80', statusColor: '#60a5fa' },
+  { name: 'Vylder',    desc: 'Web-App Builder',                    status: 'Soon',  color: '#f97316', statusColor: '#444' },
 ];
 
 export default function HeroSection() {
@@ -36,20 +36,49 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-showcase">
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+        gap: '12px',
+        marginTop: 'clamp(2.5rem, 5vw, 4rem)',
+      }}>
         {PRODUCTS.map((p, i) => (
           <div
             key={p.name}
-            className="hero-product-card"
-            style={{ animationDelay: `${0.6 + i * 0.1}s`, '--accent-color': p.color } as React.CSSProperties}
+            className="hpc"
+            style={{ animationDelay: `${0.5 + i * 0.08}s` } as React.CSSProperties}
           >
-            <div className="hpc-dot" style={{ background: p.color }} />
-            <div className="hpc-info">
-              <div className="hpc-name">{p.name}</div>
-              <div className="hpc-desc">{p.desc}</div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+              <div style={{
+                width: 36,
+                height: 36,
+                borderRadius: 10,
+                background: `${p.color}18`,
+                border: `1px solid ${p.color}35`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+                <div style={{ width: 10, height: 10, borderRadius: '50%', background: p.color }} />
+              </div>
+              <span style={{
+                fontSize: '0.65rem',
+                fontWeight: 700,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase' as const,
+                color: p.statusColor,
+                background: `${p.statusColor}18`,
+                padding: '3px 9px',
+                borderRadius: 100,
+              }}>
+                {p.status}
+              </span>
             </div>
-            <div className={`work-item-status ws-${p.status}`}>
-              {p.status === 'live' ? 'Live' : p.status === 'beta' ? 'Beta' : p.status === 'dev' ? 'Dev' : 'Soon'}
+            <div style={{ fontSize: '0.95rem', fontWeight: 700, letterSpacing: '-0.01em', marginBottom: 4 }}>
+              {p.name}
+            </div>
+            <div style={{ fontSize: '0.78rem', color: 'var(--t2)', lineHeight: 1.5 }}>
+              {p.desc}
             </div>
           </div>
         ))}
