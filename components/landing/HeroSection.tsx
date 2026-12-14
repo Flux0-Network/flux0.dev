@@ -1,9 +1,18 @@
 import Link from 'next/link';
 
+const ROW = 'FLUX0 · BAUEN · SHIPPEN · WACHSEN · ';
+const ROWS = Array.from({ length: 28 }, (_, i) =>
+  ROW.repeat(10).slice(i % ROW.length)
+);
+
 export default function HeroSection() {
   return (
     <section className="hero hero--center container">
-      <div className="hero-bg-dots" aria-hidden />
+      <div className="hero-bg-text" aria-hidden>
+        {ROWS.map((row, i) => (
+          <div key={i} className="hero-bg-row">{row}</div>
+        ))}
+      </div>
       <p className="hero-eyebrow" data-reveal>Flux0 · Studio & Produkte</p>
       <h1 className="hero-title" data-reveal data-reveal-delay="80">
         Bauen. Shippen. <em>Wachsen.</em>

@@ -522,15 +522,26 @@ a { color: inherit; }
   align-items: center;
   text-align: center;
 }
-.hero-bg-dots {
+.hero-bg-text {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 50%, black 10%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 50%, black 10%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 50%, black 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 50%, black 0%, transparent 75%);
   pointer-events: none;
   z-index: 0;
+}
+.hero-bg-row {
+  font-family: var(--fm);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--t1);
+  opacity: 0.055;
+  line-height: 1.6;
+  overflow: hidden;
 }
 .hero > * { position: relative; z-index: 1; }
 .hero-eyebrow {
