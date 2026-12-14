@@ -1,11 +1,11 @@
 import Link from 'next/link';
 
 const PRODUCTS = [
-  { name: 'Vreo',      desc: 'Discord-Bot für Server-Management', status: 'Live',  color: '#a78bfa', statusColor: '#4ade80' },
-  { name: 'Vex0',      desc: 'Component Registry für Next.js',    status: 'Beta',  color: '#60a5fa', statusColor: '#fb923c' },
-  { name: 'LumaSpace', desc: 'Discord-Bot für Communities',        status: 'Live',  color: '#fbbf24', statusColor: '#4ade80' },
-  { name: 'FlowWave',  desc: 'Automation & Workflow Tools',        status: 'Dev',   color: '#4ade80', statusColor: '#60a5fa' },
-  { name: 'Vylder',    desc: 'Web-App Builder',                    status: 'Soon',  color: '#f97316', statusColor: '#444' },
+  { name: 'Vreo',      desc: 'Discord-Bot für Server-Management', status: 'Live',  color: '#a78bfa', statusColor: '#4ade80', icon: '/vreo-icon.png' },
+  { name: 'Vex0',      desc: 'Component Registry für Next.js',    status: 'Beta',  color: '#60a5fa', statusColor: '#fb923c', icon: '/vex0-icon.png' },
+  { name: 'LumaSpace', desc: 'Discord-Bot für Communities',        status: 'Live',  color: '#fbbf24', statusColor: '#4ade80', icon: '/lumaspace-icon.png' },
+  { name: 'FlowWave',  desc: 'Automation & Workflow Tools',        status: 'Dev',   color: '#4ade80', statusColor: '#60a5fa', icon: '/flowwave-icon.png' },
+  { name: 'Vylder',    desc: 'Web-App Builder',                    status: 'Soon',  color: '#f97316', statusColor: '#444',    icon: '/vylder-icon.png' },
 ];
 
 export default function HeroSection() {
@@ -58,8 +58,10 @@ export default function HeroSection() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                overflow: 'hidden',
               }}>
-                <div style={{ width: 10, height: 10, borderRadius: '50%', background: p.color }} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.icon} alt={p.name} style={{ width: 24, height: 24, objectFit: 'contain' }} />
               </div>
               <span style={{
                 fontSize: '0.65rem',
