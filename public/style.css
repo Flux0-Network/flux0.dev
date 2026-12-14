@@ -597,6 +597,57 @@ a { color: inherit; }
 .hero--center .hero-sub {
   margin-inline: auto;
 }
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.hcard {
+  position: relative;
+  background: var(--s1);
+  border: 1px solid var(--b1);
+  border-radius: var(--rl);
+  padding: 1rem 1rem 1.25rem;
+  text-align: left;
+  overflow: hidden;
+  transition: background 0.15s, border-color 0.15s;
+}
+.hcard:hover { background: var(--s2); border-color: var(--b2); }
+.hcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.hcard-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hcard-status {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+.hcard-desc {
+  font-size: 0.75rem;
+  color: var(--t2);
+  line-height: 1.5;
+  display: block;
+}
+.hcard-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0.5;
+}
 
 /* ── Work / Products List ────────────────────── */
 .work-section {
@@ -1286,6 +1337,8 @@ a { color: inherit; }
 @media (max-width: 768px) {
   .hero-bottom { flex-direction: column; }
   .hero-sub { max-width: 100%; }
+  .hero-cards { grid-template-columns: repeat(2, 1fr); }
+  .hero-cards .hcard:last-child { grid-column: span 2; }
   .work-header { flex-direction: column; gap: 0.25rem; }
   .cta-band { text-align: left; }
   .cta-band-actions { justify-content: flex-start; }
