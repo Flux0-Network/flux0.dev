@@ -11,7 +11,6 @@ const PRODUCTS = [
 export default function HeroSection() {
   return (
     <section className="hero hero--center container">
-      <p className="hero-eyebrow" data-reveal>Flux0 · Studio & Produkte</p>
       <h1 className="hero-title" data-reveal data-reveal-delay="80">
         Bauen. Shippen. <em>Wachsen.</em>
       </h1>
