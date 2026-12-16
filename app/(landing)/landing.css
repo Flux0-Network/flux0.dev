@@ -583,56 +583,151 @@ a { color: inherit; }
 .hero--center .hero-sub {
   margin-inline: auto;
 }
-.hero-cards {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  width: 100%;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-.hcard {
+/* ── Hero product mockup ─────────────────────── */
+.hero-mockup {
   position: relative;
-  background: var(--s1);
-  border: 1px solid var(--b1);
-  border-radius: var(--rl);
-  padding: 1rem 1rem 1.25rem;
-  text-align: left;
-  overflow: hidden;
-  transition: background 0.15s, border-color 0.15s;
+  width: 100%;
+  max-width: 1000px;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
 }
-.hcard:hover { background: var(--s2); border-color: var(--b2); }
-.hcard-top {
+.mockup-glow {
+  position: absolute;
+  inset: -12% -8% 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 30% 0%, rgba(167,139,250,0.22), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 70% 10%, rgba(96,165,250,0.20), transparent 70%);
+  filter: blur(20px);
+  z-index: 0;
+  pointer-events: none;
+}
+.mockup-window {
+  position: relative;
+  z-index: 1;
+  background: var(--s1);
+  border: 1px solid var(--b2);
+  border-radius: clamp(12px, 1.5vw, 18px);
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  text-align: left;
+}
+.mockup-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
+  gap: 7px;
+  padding: 11px 14px;
+  background: var(--s2);
+  border-bottom: 1px solid var(--b1);
 }
-.hcard-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.mockup-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
-.hcard-status {
-  font-size: 0.6rem;
+.mockup-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: 14px;
+  overflow: hidden;
+}
+.mockup-tab {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--t2);
+  padding: 4px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.mockup-tab.is-active {
+  background: var(--bg);
+  color: var(--t1);
+}
+.mockup-body {
+  display: flex;
+  min-height: 320px;
+}
+.mockup-side {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 170px;
+  flex-shrink: 0;
+  padding: 14px 10px;
+  border-right: 1px solid var(--b1);
+}
+.mockup-nav {
+  font-size: 0.78rem;
+  color: var(--t2);
+  padding: 7px 11px;
+  border-radius: 8px;
+}
+.mockup-nav.is-active {
+  background: var(--s2);
+  color: var(--t1);
+  font-weight: 600;
+}
+.mockup-main {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.mockup-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.mockup-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.mockup-stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mockup-stat-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--t1);
+}
+.mockup-stat-status {
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  margin-left: auto;
   text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 100px;
+  letter-spacing: 0.04em;
 }
-.hcard-desc {
+.mockup-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.mockup-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mockup-row-bar {
+  height: 8px;
+  border-radius: 100px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.mockup-row-label {
   font-size: 0.75rem;
   color: var(--t2);
-  line-height: 1.5;
-  display: block;
-}
-.hcard-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  opacity: 0.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ── Work / Products List ────────────────────── */
@@ -1323,8 +1418,10 @@ a { color: inherit; }
 @media (max-width: 768px) {
   .hero-bottom { flex-direction: column; }
   .hero-sub { max-width: 100%; }
-  .hero-cards { grid-template-columns: repeat(2, 1fr); }
-  .hero-cards .hcard:last-child { grid-column: span 2; }
+  .mockup-side { display: none; }
+  .mockup-tabs .mockup-tab:nth-child(n+3) { display: none; }
+  .mockup-stats { grid-template-columns: repeat(2, 1fr); }
+  .mockup-body { min-height: 0; }
   .work-header { flex-direction: column; gap: 0.25rem; }
   .cta-band { text-align: left; }
   .cta-band-actions { justify-content: flex-start; }
