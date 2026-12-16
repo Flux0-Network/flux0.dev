@@ -55,7 +55,7 @@ export default function HeroSection() {
               <div className="mockup-stats">
                 {PRODUCTS.slice(0, 4).map((p) => (
                   <div key={p.name} className="mockup-stat">
-                    <span className="mockup-stat-dot" style={{ background: p.accent }} />
+                    <span className="mockup-stat-dot" style={{ background: p.accent, color: p.accent }} />
                     <span className="mockup-stat-name">{p.name}</span>
                     <span className="mockup-stat-status" style={{ color: p.statusColor }}>{p.status}</span>
                   </div>
@@ -64,7 +64,7 @@ export default function HeroSection() {
               <div className="mockup-rows">
                 {PRODUCTS.map((p) => (
                   <div key={p.name} className="mockup-row">
-                    <span className="mockup-row-bar" style={{ background: p.accent, width: `${p.bar}%` }} />
+                    <span className="mockup-row-bar" style={{ background: p.accent, color: p.accent, width: `${p.bar}%` }} />
                     <span className="mockup-row-label">{p.desc}</span>
                   </div>
                 ))}
