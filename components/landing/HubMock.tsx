@@ -23,6 +23,12 @@ const NAV = [
   { id: 'admin', label: 'Admin', icon: <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" strokeLinejoin="round" /> },
 ];
 
+const RES = [
+  { id: 'docs', label: 'Docs', icon: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" strokeLinejoin="round" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" strokeLinejoin="round" /></> },
+  { id: 'store', label: 'Store', icon: <><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" strokeLinejoin="round" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" strokeLinecap="round" /></> },
+  { id: 'updates', label: 'Updates', icon: <><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" strokeLinejoin="round" /><path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" /></> },
+];
+
 const ArrowRight = () => (
   <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
@@ -56,6 +62,14 @@ export default function HubMock({ highlight = 'all' }: { highlight?: HubHighligh
           <nav className="hb-snav">
             {NAV.map((n) => (
               <span key={n.id} className={`hb-snav-item${n.id === 'uebersicht' ? ' active' : ''}`}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">{n.icon}</svg>
+                <span>{n.label}</span>
+              </span>
+            ))}
+            <span className="hb-snav-sep" aria-hidden />
+            <span className="hb-snav-grouplabel">Ressourcen</span>
+            {RES.map((n) => (
+              <span key={n.id} className="hb-snav-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">{n.icon}</svg>
                 <span>{n.label}</span>
               </span>

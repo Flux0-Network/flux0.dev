@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import HeroSection from '@/components/landing/HeroSection';
 import HubFeatureScroll from '@/components/landing/HubFeatureScroll';
+import ProductScroll from '@/components/landing/ProductScroll';
 import FaqSection from '@/components/landing/FaqSection';
 import SiteFooter from '@/components/landing/SiteFooter';
 
@@ -15,6 +16,7 @@ export default function LandingPage() {
       <main>
         <HeroSection />
         <HubFeatureScroll />
+        <ProductScroll />
         <FaqSection />
       </main>
       <SiteFooter />

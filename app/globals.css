@@ -457,8 +457,12 @@ a {
 .dpanel-update-chev { width: 18px; height: 18px; color: var(--dim); flex-shrink: 0; transition: transform .25s ease; }
 .dpanel-update[open] .dpanel-update-chev { transform: rotate(180deg); }
 .dpanel-update-body { padding: 0 16px 16px 37px; }
-.dpanel-update-banner { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin: 2px 0 14px; background: var(--bg); }
+.dpanel-update-banner { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 28px -16px rgba(12,13,18,.5); margin: 2px 0 14px; background: var(--bg); }
 .dpanel-update-tagline { margin: 0 0 8px; font-size: 0.86rem; font-weight: 600; color: var(--fg); }
 .dpanel-update-desc { margin: 0 0 10px; font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
 .dpanel-update-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .dpanel-update-list li { font-size: 0.83rem; line-height: 1.55; color: var(--muted); }
+.dpanel-update-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.dpanel-update-link { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--border-md); border-radius: 9px; padding: 7px 12px; cursor: pointer; text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
+.dpanel-update-link:hover { border-color: #6d4aff; color: #6d4aff; }
+.dpanel-update-link svg { width: 15px; height: 15px; }
