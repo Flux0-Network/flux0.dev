@@ -4,11 +4,10 @@ export default function HeroSection() {
   return (
     <section className="hero hero--center container">
       <h1 className="hero-title" data-reveal data-reveal-delay="80">
-        Bauen. Shippen. <em>Wachsen.</em>
+        Wir bauen <em>Discord-Bots</em>, Web-Apps und Developer-Tools.
       </h1>
       <p className="hero-sub" data-reveal data-reveal-delay="140">
-        Wir bauen Discord-Bots, Web-Apps und Developer-Tools —
-        von der ersten Idee bis zum fertigen Produkt.
+        Von der ersten Idee bis zum fertigen Produkt — ein Studio, ein Workspace.
       </p>
       <div className="hero-cta" data-reveal data-reveal-delay="200">
         <Link href="#produkte" className="btn-primary">Produkte ansehen</Link>
