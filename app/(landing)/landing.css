@@ -509,13 +509,12 @@ a { color: inherit; }
 /* ── Hero Section ────────────────────────────── */
 .hero {
   position: relative;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 100px;
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(120px, 15vh, 180px);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
 }
 .hero--center {
@@ -561,7 +560,9 @@ a { color: inherit; }
   max-width: 14ch;
 }
 .hero--center .hero-title {
-  max-width: 20ch;
+  max-width: 24ch;
+  font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
 }
 .hero-title em {
   color: var(--t2);
@@ -1425,7 +1426,7 @@ a { color: inherit; }
 }
 
 /* ── Hub feature scroll (pinned, macro-style, großes Mockup) ── */
-.feat-pinned { padding-block: clamp(2rem, 5vw, 4rem); }
+.feat-pinned { padding-top: 0; padding-bottom: clamp(2rem, 5vw, 4rem); }
 
 /* Stacked: kompakte Caption über dem großen Dashboard */
 .feat-scene { display: flex; flex-direction: column; align-items: center; gap: clamp(1.1rem, 2.5vw, 1.9rem); }
