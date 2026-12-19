@@ -5,6 +5,7 @@ import type { UserData, ProjectData, DocItem, Ticket, AdminUser } from '@/lib/ty
 import DiscordAvatar from '@/components/DiscordAvatar';
 import TopBar from './TopBar';
 import Sidebar from './Sidebar';
+import PanelUebersicht from './panels/PanelUebersicht';
 import PanelProjekt from './panels/PanelProjekt';
 import PanelAnfrage from './panels/PanelAnfrage';
 import PanelDokumente from './panels/PanelDokumente';
@@ -15,7 +16,7 @@ import PanelAdmin from './panels/PanelAdmin';
 type View = 'loading' | 'login' | 'dashboard';
 type EmailStatus = 'idle' | 'loading' | 'error';
 
-export type PanelId = 'projekt' | 'anfrage' | 'dokumente' | 'support' | 'verbindungen' | 'admin';
+export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'support' | 'verbindungen' | 'admin';
 
 const DISCORD_AUTH_URL = '/api/auth/discord';
 
@@ -25,7 +26,7 @@ export default function DashboardClient() {
   const [project, setProject] = useState<ProjectData | null>(null);
   const [docs, setDocs] = useState<DocItem[]>([]);
   const [tickets, setTickets] = useState<Ticket[]>([]);
-  const [activePanel, setActivePanel] = useState<PanelId>('projekt');
+  const [activePanel, setActivePanel] = useState<PanelId>('uebersicht');
   const [errorMsg, setErrorMsg]       = useState<string | null>(null);
   const [emailVal, setEmailVal]       = useState('');
   const [passVal, setPassVal]         = useState('');
@@ -202,6 +203,9 @@ export default function DashboardClient() {
           onNavigate={navigate}
         />
         <main className="dash-main">
+          <div className={`dash-panel${activePanel === 'uebersicht' ? ' active' : ''}`}>
+            <PanelUebersicht userName={userName} openTickets={tickets.length} />
+          </div>
           <div className={`dash-panel${activePanel === 'projekt' ? ' active' : ''}`}>
             <div className="dash-panel-title">Mein Projekt</div>
             <PanelProjekt project={project} />
