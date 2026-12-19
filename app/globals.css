@@ -393,6 +393,9 @@ a {
 /* Übersicht empty states */
 .ov-empty-chart, .ov-empty-feed { margin-top: auto; color: var(--dim); font-size: 0.82rem; line-height: 1.5; padding: 18px 0; }
 .ov-chart .ov-empty-chart { min-height: 110px; display: flex; align-items: center; }
+.ov-members-now { margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding: 8px 0 4px; }
+.ov-members-val { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.ov-members-lbl { font-size: 0.8rem; line-height: 1.5; color: var(--dim); max-width: 42ch; }
 
 /* ── Dashboard: Docs & Store panels ─────────────────── */
 .dash-panel-sub { margin: -14px 0 22px; font-size: 0.9rem; line-height: 1.6; color: var(--muted); max-width: 60ch; }

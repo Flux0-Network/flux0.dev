@@ -152,6 +152,11 @@ export default function PanelUebersicht({ userName, openTickets, docsCount, proj
                 ))}
               </div>
             </>
+          ) : members > 0 ? (
+            <div className="ov-members-now">
+              <span className="ov-members-val">{members.toLocaleString('de-DE')}</span>
+              <span className="ov-members-lbl">Mitglieder aktuell · der Verlauf erscheint, sobald mehr Tageswerte vorliegen.</span>
+            </div>
           ) : (
             <div className="ov-empty-chart">Noch keine Community-Daten. Sobald Vreo oder LumaSpace verbunden sind, erscheint hier dein Wachstum.</div>
           )}
