@@ -28,7 +28,7 @@ export default function HubFeatureScroll() {
           key="u"
           eyebrow="Der Flux0 Hub"
           h="Alles auf einen Blick."
-          p="Deine Reichweite, Server, offene Tickets und das Wachstum deiner Community — zusammengefasst auf einer Startseite."
+          p="Dein Projekt-Status, Dokumente, offene Tickets und das Wachstum deiner Community — zusammengefasst auf einer Startseite."
           highlight="all"
         />,
         <Scene
