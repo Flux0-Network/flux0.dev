@@ -72,7 +72,8 @@ html:has(.motion-grain) body::after { display: none; }
 }
 
 /* Pinned: Default = normale Liste; mit .is-pinned gestapelt */
-.motion-pinned__steps { list-style: none; display: grid; gap: 24px; }
+.motion-pinned__steps { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.motion-pinned__step { min-width: 0; }
 .motion-pinned__dots { display: none; }
 .motion-pinned.is-pinned { min-height: 100vh; display: flex; align-items: center; }
 .motion-pinned.is-pinned .motion-pinned__inner { width: 100%; }

@@ -722,8 +722,9 @@ a { color: inherit; }
   .fxhub .hb-user .hb-uname { display: none; }
   .fxhub .hb-body { flex-direction: column; }
   .fxhub .hb-sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--hb-line); }
-  .fxhub .hb-snav { flex-direction: row; overflow-x: auto; gap: 0; padding: 6px 4px; }
-  .fxhub .hb-snav-item { flex-direction: column; gap: 3px; padding: 7px 10px; font-size: 0.62rem; flex: 1; min-width: 0; align-items: center; }
+  .fxhub .hb-snav { flex-direction: row; overflow-x: auto; gap: 2px; padding: 7px 6px; }
+  .fxhub .hb-snav-item { justify-content: center; padding: 9px; flex: 1; min-width: 0; }
+  .fxhub .hb-snav-item > span { display: none; }
   .fxhub .hb-snav-item svg { width: 19px; height: 19px; }
   .fxhub .hb-sfoot { display: none; }
   .fxhub .hb-bento { grid-template-columns: 1fr; }
