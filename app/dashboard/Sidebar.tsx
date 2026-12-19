@@ -62,13 +62,23 @@ interface Props {
   isAdmin: boolean;
   activePanel: PanelId;
   onNavigate: (panel: PanelId) => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
 }
 
-export default function Sidebar({ isAdmin, activePanel, onNavigate }: Props) {
+export default function Sidebar({ isAdmin, activePanel, onNavigate, mobileOpen = false, onCloseMobile }: Props) {
   const items = isAdmin ? [...NAV_ITEMS, ADMIN_ITEM] : NAV_ITEMS;
 
   return (
-    <aside className="dash-sidebar">
+    <aside className={`dash-sidebar${mobileOpen ? ' is-mobile-open' : ''}`}>
+      <div className="dash-sidebar-mobilehead">
+        <span className="dash-sidebar-mobiletitle">Menü</span>
+        <button className="dash-sidebar-close" onClick={onCloseMobile} aria-label="Menü schließen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <line x1="5" y1="5" x2="19" y2="19" /><line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
       <nav className="dash-sidenav">
         {items.map(({ id, label, icon }) => (
           <button
