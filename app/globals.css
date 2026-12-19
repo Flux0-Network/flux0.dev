@@ -457,6 +457,7 @@ a {
 .dpanel-update-chev { width: 18px; height: 18px; color: var(--dim); flex-shrink: 0; transition: transform .25s ease; }
 .dpanel-update[open] .dpanel-update-chev { transform: rotate(180deg); }
 .dpanel-update-body { padding: 0 16px 16px 37px; }
+.dpanel-update-banner { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); margin: 2px 0 14px; background: var(--bg); }
 .dpanel-update-tagline { margin: 0 0 8px; font-size: 0.86rem; font-weight: 600; color: var(--fg); }
 .dpanel-update-desc { margin: 0 0 10px; font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
 .dpanel-update-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }

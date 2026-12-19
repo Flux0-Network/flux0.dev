@@ -1,6 +1,6 @@
 'use client';
 
-import { UPDATES } from '@/app/(landing)/changelog/updates-data';
+import { UPDATES, ogUrl } from '@/app/(landing)/changelog/updates-data';
 
 const PRODUCT_COLOR: Record<string, string> = {
   Vreo: '#a78bfa', Vex0: '#60a5fa', LumaSpace: '#fbbf24', FlowWave: '#4ade80', Vylder: '#f97316', Flux0: '#6d4aff',
@@ -24,6 +24,8 @@ export default function PanelUpdates() {
               <svg className="dpanel-update-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
             </summary>
             <div className="dpanel-update-body">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ogUrl(u)} alt={`${u.product} ${u.version}`} className="dpanel-update-banner" loading="lazy" />
               {u.tagline && <p className="dpanel-update-tagline">{u.tagline}</p>}
               {u.descDe && <p className="dpanel-update-desc">{u.descDe}</p>}
               {Array.isArray(u.changes) && u.changes.length > 0 && (
