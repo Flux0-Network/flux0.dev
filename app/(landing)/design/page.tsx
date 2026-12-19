@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/landing/Navbar';
 import SiteFooter from '@/components/landing/SiteFooter';
 import CookieNotice from '@/components/landing/CookieNotice';
 
@@ -56,7 +55,6 @@ const PROZESS_STEPS = [
 export default function DesignPage() {
   return (
     <>
-      <Navbar />
 
       <section className="hero hero--small">
         <div className="container">

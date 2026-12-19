@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/landing/Navbar';
 import SiteFooter from '@/components/landing/SiteFooter';
 import CookieNotice from '@/components/landing/CookieNotice';
 import DiscordStats from '@/components/landing/DiscordStats';
@@ -54,7 +53,6 @@ const MC_TAGS = ['Survival', '500+ Mods', 'Tech & Magic', 'Quests', 'Community']
 export default function CommunityPage() {
   return (
     <>
-      <Navbar />
 
       {/* HERO */}
       <div className="comm-hero">

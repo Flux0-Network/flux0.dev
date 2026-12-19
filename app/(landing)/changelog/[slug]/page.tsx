@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Navbar from '@/components/landing/Navbar';
 import SiteFooter from '@/components/landing/SiteFooter';
 import CookieNotice from '@/components/landing/CookieNotice';
 import { UPDATES, ogUrl } from '../updates-data';
@@ -51,7 +50,6 @@ export default async function UpdatePage(
 
   return (
     <>
-      <Navbar />
       <main>
         <section className="hero-small">
           <div className="container">

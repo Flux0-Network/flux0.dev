@@ -1540,7 +1540,7 @@ a { color: inherit; }
 .prodsc-p { font-size: clamp(0.98rem, 1.6vw, 1.12rem); line-height: 1.6; color: var(--t2); max-width: 46ch; margin: 0; }
 .prodsc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .prodsc-tag { font-size: 0.76rem; font-weight: 600; color: var(--t1); background: var(--surface); border: 1px solid var(--b2); border-radius: 100px; padding: 5px 13px; }
-.prodsc-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 0.4rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: #fff; background: var(--t1); border-radius: 100px; padding: 11px 20px; transition: opacity .15s; }
+.prodsc-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 0.4rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; color: var(--bg); background: var(--t1); border-radius: 100px; padding: 11px 20px; transition: opacity .15s; }
 .prodsc-cta:hover { opacity: 0.88; }
 .prodsc-cta svg { width: 16px; height: 16px; }
 .prodsc-cta.soon { color: var(--t2); background: var(--surface); border: 1px dashed var(--b2); }

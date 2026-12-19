@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/landing/Navbar';
 import SiteFooter from '@/components/landing/SiteFooter';
 import CookieNotice from '@/components/landing/CookieNotice';
 
@@ -18,7 +17,6 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
   return (
     <>
-      <Navbar />
 
       <section className="hero hero--small">
         <div className="container">
