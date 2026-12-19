@@ -24,6 +24,8 @@ const PANELS: { id: PanelId; label: string }[] = [
   { id: 'dokumente', label: 'Dokumente' },
   { id: 'support', label: 'Support' },
   { id: 'verbindungen', label: 'Verbindungen' },
+  { id: 'docs', label: 'Docs' },
+  { id: 'store', label: 'Store' },
 ];
 
 const PRODUCTS = [

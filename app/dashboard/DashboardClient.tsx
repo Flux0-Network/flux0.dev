@@ -12,12 +12,14 @@ import PanelAnfrage from './panels/PanelAnfrage';
 import PanelDokumente from './panels/PanelDokumente';
 import PanelSupport from './panels/PanelSupport';
 import PanelVerbindungen from './panels/PanelVerbindungen';
+import PanelDocs from './panels/PanelDocs';
+import PanelStore from './panels/PanelStore';
 import PanelAdmin from './panels/PanelAdmin';
 
 type View = 'loading' | 'login' | 'dashboard';
 type EmailStatus = 'idle' | 'loading' | 'error';
 
-export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'support' | 'verbindungen' | 'admin';
+export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'support' | 'verbindungen' | 'docs' | 'store' | 'admin';
 
 const DISCORD_AUTH_URL = '/api/auth/discord';
 
@@ -236,23 +238,34 @@ export default function DashboardClient() {
           </div>
           <div className={`dash-panel${activePanel === 'projekt' ? ' active' : ''}`}>
             <div className="dash-panel-title">Mein Projekt</div>
+            <p className="dash-panel-sub">Status und Fortschritt deines aktuellen Projekts.</p>
             <PanelProjekt project={project} />
           </div>
           <div className={`dash-panel${activePanel === 'anfrage' ? ' active' : ''}`}>
             <div className="dash-panel-title">Neue Anfrage</div>
+            <p className="dash-panel-sub">Erzähl uns von deinem Vorhaben — wir melden uns innerhalb von 24 Stunden.</p>
             <PanelAnfrage />
           </div>
           <div className={`dash-panel${activePanel === 'dokumente' ? ' active' : ''}`}>
             <div className="dash-panel-title">Dokumente</div>
+            <p className="dash-panel-sub">Angebote, Rechnungen und Verträge an einem Ort.</p>
             <PanelDokumente docs={docs} />
           </div>
           <div className={`dash-panel${activePanel === 'support' ? ' active' : ''}`}>
             <div className="dash-panel-title">Support</div>
+            <p className="dash-panel-sub">Stell eine Frage oder verfolge den Status deiner Tickets.</p>
             <PanelSupport tickets={tickets} onTicketAdded={t => setTickets(prev => [t, ...prev])} />
           </div>
           <div className={`dash-panel${activePanel === 'verbindungen' ? ' active' : ''}`}>
             <div className="dash-panel-title">Verbindungen</div>
+            <p className="dash-panel-sub">Verbinde deine Produkte mit dem Hub und behalte alles im Blick.</p>
             <PanelVerbindungen user={user} userName={userName} />
+          </div>
+          <div className={`dash-panel${activePanel === 'docs' ? ' active' : ''}`}>
+            <PanelDocs onNavigate={navigate} />
+          </div>
+          <div className={`dash-panel${activePanel === 'store' ? ' active' : ''}`}>
+            <PanelStore onNavigate={navigate} />
           </div>
           {user.isAdmin && (
             <div className={`dash-panel dash-panel-admin${activePanel === 'admin' ? ' active' : ''}`}>
