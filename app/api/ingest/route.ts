@@ -64,9 +64,23 @@ export async function POST(req: Request) {
     ops.push(kvCmd('LTRIM', `flux0:activity:${userId}`, 0, 99));
   }
 
+  const date = new Date().toISOString().slice(0, 10);
+
   if (typeof body.memberSnapshot === 'number' && Number.isFinite(body.memberSnapshot)) {
-    const date = new Date().toISOString().slice(0, 10);
     ops.push(kvCmd('HSET', `flux0:ts:members:${userId}`, date, String(body.memberSnapshot)));
+  }
+
+  // Per-server breakdown → selectable communities + per-guild daily snapshots.
+  if (Array.isArray(body.guilds)) {
+    const list = (body.guilds as { id?: unknown; name?: unknown; members?: unknown }[])
+      .filter((g) => g && g.id != null)
+      .map((g) => ({ id: String(g.id), name: String(g.name ?? 'Server'), members: Number(g.members) || 0 }));
+    if (list.length > 0) {
+      ops.push(kvCmd('SET', `flux0:guilds:${userId}`, JSON.stringify(list)));
+      for (const g of list) {
+        ops.push(kvCmd('HSET', `flux0:tsg:${userId}:${g.id}`, date, String(g.members)));
+      }
+    }
   }
 
   if (ops.length === 0) {

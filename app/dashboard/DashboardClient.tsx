@@ -24,12 +24,15 @@ export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'supp
 const DISCORD_AUTH_URL = '/api/auth/discord';
 
 export interface ActivityItem { product?: string; type?: string; text: string; ts?: number }
+export interface Community { id: string; name: string; members: number }
 export interface HubStats {
   reach: number;
   servers: number;
   members: number;
   connections: Record<string, string>;
   chart: { d: string; v: number }[];
+  communities?: Community[];
+  selectedCommunity?: string;
   hasData: boolean;
 }
 
@@ -90,10 +93,7 @@ export default function DashboardClient() {
           }).catch(() => {});
 
         // Load cross-product stats
-        fetch('/api/stats', { credentials: 'include' })
-          .then(r => r.ok ? r.json() : null)
-          .then((s: HubStats | null) => { if (s) setStats(s); })
-          .catch(() => {});
+        loadStats();
 
         // Load project
         fetch('/api/my-project', { credentials: 'include' })
@@ -138,6 +138,26 @@ export default function DashboardClient() {
     setActivePanel(panel);
     setMobileMenuOpen(false);
     try { localStorage.setItem('flux0-dash-section', panel); } catch {}
+  }
+
+  function loadStats() {
+    fetch('/api/stats', { credentials: 'include' })
+      .then(r => r.ok ? r.json() : null)
+      .then((s: HubStats | null) => { if (s) setStats(s); })
+      .catch(() => {});
+  }
+
+  async function selectCommunity(id: string) {
+    setStats(prev => (prev ? { ...prev, selectedCommunity: id } : prev));
+    try {
+      await fetch('/api/community', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ community: id }),
+      });
+    } catch {}
+    loadStats();
   }
 
   if (view === 'loading') {
@@ -257,6 +277,7 @@ export default function DashboardClient() {
               project={project}
               stats={stats}
               activity={activity}
+              onSelectCommunity={selectCommunity}
             />
           </div>
           <div className={`dash-panel${activePanel === 'projekt' ? ' active' : ''}`}>

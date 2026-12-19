@@ -63,9 +63,10 @@ interface Props {
   project: ProjectData | null;
   stats: HubStats | null;
   activity: ActivityItem[];
+  onSelectCommunity?: (id: string) => void;
 }
 
-export default function PanelUebersicht({ userName, openTickets, docsCount, project, stats, activity }: Props) {
+export default function PanelUebersicht({ userName, openTickets, docsCount, project, stats, activity, onSelectCommunity }: Props) {
   const first = (userName || '').trim().split(/\s+/)[0] || 'willkommen';
   const phase = project ? Math.min(PROJECT_STEPS.length - 1, Math.max(0, project.status ?? 0)) : -1;
 
@@ -73,6 +74,8 @@ export default function PanelUebersicht({ userName, openTickets, docsCount, proj
   const chartDates = (stats?.chart || []).map((c) => c.d);
   const chart = chartVals.length >= 2 ? buildChart(chartVals) : null;
   const members = stats?.members ?? 0;
+  const communities = stats?.communities ?? [];
+  const selectedCommunity = stats?.selectedCommunity || 'all';
 
   return (
     <>
@@ -134,6 +137,19 @@ export default function PanelUebersicht({ userName, openTickets, docsCount, proj
           <div className="ov-chart-head">
             <h3>Deine Community</h3>
             <span className="ov-hint">{members > 0 ? `${members.toLocaleString('de-DE')} Mitglieder` : 'Mitglieder gesamt'}</span>
+            {communities.length > 0 && (
+              <select
+                className="ov-community-select"
+                value={selectedCommunity}
+                onChange={(e) => onSelectCommunity?.(e.target.value)}
+                aria-label="Community auswählen"
+              >
+                <option value="all">Alle Server</option>
+                {communities.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </select>
+            )}
           </div>
           {chart ? (
             <>
