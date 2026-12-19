@@ -206,7 +206,12 @@ export default function DashboardClient() {
         />
         <main className="dash-main">
           <div className={`dash-panel${activePanel === 'uebersicht' ? ' active' : ''}`}>
-            <PanelUebersicht userName={userName} openTickets={tickets.length} />
+            <PanelUebersicht
+              userName={userName}
+              openTickets={tickets.filter(t => t.status === 'open').length}
+              docsCount={docs.length}
+              project={project}
+            />
           </div>
           <div className={`dash-panel${activePanel === 'projekt' ? ' active' : ''}`}>
             <div className="dash-panel-title">Mein Projekt</div>

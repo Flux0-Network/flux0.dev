@@ -13,17 +13,24 @@ const ACTIVITY = [
   { color: '#ea580c', title: 'FlowWave', desc: 'Automation „Welcome" aktiviert', time: 'gestern' },
 ];
 
+import type { ProjectData } from '@/lib/types';
+
 const Arrow = () => (
   <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
 
+const PROJECT_STEPS = ['Anfrage', 'Design', 'Entwicklung', 'Launch'];
+
 interface Props {
   userName: string;
   openTickets: number;
+  docsCount: number;
+  project: ProjectData | null;
 }
 
-export default function PanelUebersicht({ userName, openTickets }: Props) {
+export default function PanelUebersicht({ userName, openTickets, docsCount, project }: Props) {
   const first = (userName || '').trim().split(/\s+/)[0] || 'willkommen';
+  const phase = project ? Math.min(PROJECT_STEPS.length - 1, Math.max(0, project.status ?? 0)) : -1;
 
   return (
     <>
@@ -33,12 +40,26 @@ export default function PanelUebersicht({ userName, openTickets }: Props) {
       </div>
 
       <div className="ov-bento">
-        {/* Gradient welcome / quick-launch */}
+        {/* Gradient — real project status + quick-launch */}
         <div className="ov-tile ov-feature">
-          <span className="ov-flabel">Deine Reichweite</span>
-          <span className="ov-fval">4.820</span>
-          <span className="ov-fdelta">▲ 9 % diese Woche</span>
-          <p className="ov-fnote">Mitglieder über deine verbundenen Communities und Server.</p>
+          <span className="ov-flabel">Dein Projekt</span>
+          {project ? (
+            <>
+              <span className="ov-fval">{PROJECT_STEPS[phase]}</span>
+              <span className="ov-fdelta">Phase {phase + 1} / {PROJECT_STEPS.length}</span>
+              <div className="ov-progress" aria-hidden>
+                {PROJECT_STEPS.map((s, i) => (
+                  <span key={s} className={`ov-progress-seg${i <= phase ? ' on' : ''}`} />
+                ))}
+              </div>
+              <p className="ov-fnote">{project.paket ? `${project.paket} · ` : ''}{project.name || 'Dein Website-Projekt'}</p>
+            </>
+          ) : (
+            <>
+              <span className="ov-fval">Noch keins</span>
+              <p className="ov-fnote">Du hast noch kein aktives Projekt. Stelle eine Anfrage — wir melden uns innerhalb von 24h.</p>
+            </>
+          )}
           <div className="ov-launch">
             <span className="ov-llbl">Schnellzugriff</span>
             <span className="ov-lk"><img src="/products/vreo.png" alt="Vreo" /></span>
@@ -48,21 +69,21 @@ export default function PanelUebersicht({ userName, openTickets }: Props) {
           </div>
         </div>
 
-        {/* Personal stats */}
+        {/* Personal stats (real) */}
         <div className="ov-tile ov-stat">
-          <span className="ov-slabel">Deine Server</span>
-          <span className="ov-sval">12</span>
+          <span className="ov-slabel">Dokumente</span>
+          <span className="ov-sval">{docsCount}</span>
           <div className="ov-sfoot">
-            <span className="ov-delta up">▲ 2 neu</span>
-            <svg className="ov-spark" viewBox="0 0 60 24" preserveAspectRatio="none"><polyline fill="none" stroke="#15a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" points="2,20 11,18 20,16 29,15 38,12 47,10 58,6" /></svg>
+            <span className="ov-delta flat">gesamt</span>
+            <svg className="ov-spark" viewBox="0 0 24 24" fill="none" stroke="#6d4aff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20 }}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
           </div>
         </div>
         <div className="ov-tile ov-stat">
           <span className="ov-slabel">Offene Tickets</span>
           <span className="ov-sval">{openTickets}</span>
           <div className="ov-sfoot">
-            <span className="ov-delta flat">diese Woche</span>
-            <svg className="ov-spark" viewBox="0 0 60 24" preserveAspectRatio="none"><polyline fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" points="2,9 11,11 20,8 29,12 38,10 47,13 58,11" /></svg>
+            <span className="ov-delta flat">aktuell</span>
+            <svg className="ov-spark" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 20, height: 20 }}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
           </div>
         </div>
 

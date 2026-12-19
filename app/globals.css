@@ -361,3 +361,8 @@ a {
 .cmdk-foot { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--border); font-size: 0.72rem; color: var(--dim); }
 .cmdk-foot-right { margin-left: auto; }
 .cmdk-k { font-family: inherit; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--muted); margin-right: 4px; }
+
+/* Übersicht: project progress segments (on gradient feature tile) */
+.ov-progress { display: flex; gap: 5px; margin-top: 14px; }
+.ov-progress-seg { flex: 1; height: 5px; border-radius: 100px; background: rgba(255,255,255,0.22); }
+.ov-progress-seg.on { background: #ffffff; }
