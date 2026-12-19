@@ -21,12 +21,24 @@ export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'supp
 
 const DISCORD_AUTH_URL = '/api/auth/discord';
 
+export interface ActivityItem { product?: string; type?: string; text: string; ts?: number }
+export interface HubStats {
+  reach: number;
+  servers: number;
+  members: number;
+  connections: Record<string, string>;
+  chart: { d: string; v: number }[];
+  hasData: boolean;
+}
+
 export default function DashboardClient() {
   const [view, setView] = useState<View>('loading');
   const [user, setUser] = useState<UserData | null>(null);
   const [project, setProject] = useState<ProjectData | null>(null);
   const [docs, setDocs] = useState<DocItem[]>([]);
   const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [activity, setActivity] = useState<ActivityItem[]>([]);
+  const [stats, setStats] = useState<HubStats | null>(null);
   const [activePanel, setActivePanel] = useState<PanelId>('uebersicht');
   const [errorMsg, setErrorMsg]       = useState<string | null>(null);
   const [emailVal, setEmailVal]       = useState('');
@@ -66,12 +78,19 @@ export default function DashboardClient() {
         setUser(data);
         setView('dashboard');
 
-        // Load user data
+        // Load user data (docs + activity feed)
         fetch('/api/user-data', { credentials: 'include' })
           .then(r => r.ok ? r.json() : null)
-          .then((json: { docs?: DocItem[] } | null) => {
+          .then((json: { docs?: DocItem[]; events?: ActivityItem[] } | null) => {
             if (json?.docs) setDocs(json.docs);
+            if (json?.events) setActivity(json.events);
           }).catch(() => {});
+
+        // Load cross-product stats
+        fetch('/api/stats', { credentials: 'include' })
+          .then(r => r.ok ? r.json() : null)
+          .then((s: HubStats | null) => { if (s) setStats(s); })
+          .catch(() => {});
 
         // Load project
         fetch('/api/my-project', { credentials: 'include' })
@@ -211,6 +230,8 @@ export default function DashboardClient() {
               openTickets={tickets.filter(t => t.status === 'open').length}
               docsCount={docs.length}
               project={project}
+              stats={stats}
+              activity={activity}
             />
           </div>
           <div className={`dash-panel${activePanel === 'projekt' ? ' active' : ''}`}>

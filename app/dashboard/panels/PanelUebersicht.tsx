@@ -1,19 +1,5 @@
-const PRODUCTS = [
-  { name: 'Vreo', cat: 'Discord-Bot · Server', icon: '/products/vreo.png', status: 'Aktiv', cls: 'live', open: true },
-  { name: 'Vex0', cat: 'Component Registry', icon: '/products/vex0.png', status: 'Verbunden', cls: 'dev', open: true },
-  { name: 'LumaSpace', cat: 'Discord · Community', icon: '/products/lumaspace.png', status: 'Aktiv', cls: 'live', open: true },
-  { name: 'FlowWave', cat: 'Automation', icon: '/products/flowwave.png', status: 'Verbunden', cls: 'dev', open: true },
-  { name: 'Vylder', cat: 'Web-App Builder', icon: '/products/vylder.png', status: 'Bald', cls: 'soon', open: false },
-];
-
-const ACTIVITY = [
-  { color: '#6d4aff', title: 'Server „Lumen"', desc: '+40 neue Mitglieder', time: '2 Min' },
-  { color: '#15a34a', title: 'Ticket beantwortet', desc: 'Support-Antwort gesendet', time: '1 Std' },
-  { color: '#2563eb', title: 'Vex0', desc: 'Komponente „DataTable" installiert', time: 'heute' },
-  { color: '#ea580c', title: 'FlowWave', desc: 'Automation „Welcome" aktiviert', time: 'gestern' },
-];
-
 import type { ProjectData } from '@/lib/types';
+import type { HubStats, ActivityItem } from '../DashboardClient';
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -21,16 +7,72 @@ const Arrow = () => (
 
 const PROJECT_STEPS = ['Anfrage', 'Design', 'Entwicklung', 'Launch'];
 
+// Products with their connection key + default (fallback) status.
+const PRODUCTS = [
+  { name: 'Vreo', key: 'vreo', cat: 'Discord-Bot · Server', icon: '/products/vreo.png', url: '' },
+  { name: 'Vex0', key: 'vex0', cat: 'Component Registry', icon: '/products/vex0.png', url: 'https://vex0.dev' },
+  { name: 'LumaSpace', key: 'lumaspace', cat: 'Discord · Community', icon: '/products/lumaspace.png', url: 'https://lumaspace.de' },
+  { name: 'FlowWave', key: 'flowwave', cat: 'Automation', icon: '/products/flowwave.png', url: 'https://flowwave.app' },
+  { name: 'Vylder', key: 'vylder', cat: 'Web-App Builder', icon: '/products/vylder.png', url: '' },
+];
+
+const PCOLOR: Record<string, string> = {
+  vreo: '#a78bfa', vex0: '#60a5fa', lumaspace: '#fbbf24', flowwave: '#4ade80', vylder: '#f97316', flux0: '#6d4aff',
+};
+
+function connStatus(v?: string): { label: string; cls: string } {
+  switch ((v || '').toLowerCase()) {
+    case 'active': return { label: 'Aktiv', cls: 'live' };
+    case 'connected': return { label: 'Verbunden', cls: 'dev' };
+    case 'soon': return { label: 'Bald', cls: 'soon' };
+    default: return { label: v || 'Nicht verbunden', cls: 'soon' };
+  }
+}
+
+function relTime(ts?: number): string {
+  if (!ts) return '';
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60) return 'jetzt';
+  if (s < 3600) return `${Math.floor(s / 60)} Min`;
+  if (s < 86400) return `${Math.floor(s / 3600)} Std`;
+  if (s < 172800) return 'gestern';
+  return new Date(ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+}
+
+function buildChart(vals: number[]) {
+  const x0 = 15, x1 = 545, yTop = 20, yBot = 130;
+  const n = vals.length;
+  const max = Math.max(...vals, 1);
+  const min = Math.min(...vals, 0);
+  const span = max - min || 1;
+  const pts = vals.map((v, i) => {
+    const x = n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * (i / (n - 1));
+    const y = yBot - (yBot - yTop) * ((v - min) / span);
+    return [x, y] as const;
+  });
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const last = pts[n - 1];
+  const area = `${line} L${last[0].toFixed(1)},140 L${pts[0][0].toFixed(1)},140 Z`;
+  return { line, area, last };
+}
+
 interface Props {
   userName: string;
   openTickets: number;
   docsCount: number;
   project: ProjectData | null;
+  stats: HubStats | null;
+  activity: ActivityItem[];
 }
 
-export default function PanelUebersicht({ userName, openTickets, docsCount, project }: Props) {
+export default function PanelUebersicht({ userName, openTickets, docsCount, project, stats, activity }: Props) {
   const first = (userName || '').trim().split(/\s+/)[0] || 'willkommen';
   const phase = project ? Math.min(PROJECT_STEPS.length - 1, Math.max(0, project.status ?? 0)) : -1;
+
+  const chartVals = (stats?.chart || []).map((c) => c.v);
+  const chartDates = (stats?.chart || []).map((c) => c.d);
+  const chart = chartVals.length >= 2 ? buildChart(chartVals) : null;
+  const members = stats?.members ?? 0;
 
   return (
     <>
@@ -87,52 +129,75 @@ export default function PanelUebersicht({ userName, openTickets, docsCount, proj
           </div>
         </div>
 
-        {/* Chart */}
+        {/* Community chart (real when data exists) */}
         <div className="ov-tile ov-chart">
           <div className="ov-chart-head">
-            <h3>Deine Community</h3><span className="ov-hint">Mitglieder gesamt</span>
-            <div className="ov-tabs"><span className="ov-tab">7T</span><span className="ov-tab">30T</span><span className="ov-tab active">90T</span></div>
+            <h3>Deine Community</h3>
+            <span className="ov-hint">{members > 0 ? `${members.toLocaleString('de-DE')} Mitglieder` : 'Mitglieder gesamt'}</span>
           </div>
-          <svg className="ov-graph" viewBox="0 0 560 150" preserveAspectRatio="none" aria-label="Wachstum deiner Community über neun Monate, steigend.">
-            <defs><linearGradient id="ovcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6d4aff" stopOpacity="0.22" /><stop offset="1" stopColor="#6d4aff" stopOpacity="0" /></linearGradient></defs>
-            <line x1="0" y1="40" x2="560" y2="40" stroke="rgba(10,12,20,0.06)" />
-            <line x1="0" y1="80" x2="560" y2="80" stroke="rgba(10,12,20,0.06)" />
-            <line x1="0" y1="120" x2="560" y2="120" stroke="rgba(10,12,20,0.06)" />
-            <path d="M15,118 L83,108 L151,111 L219,95 L287,86 L355,76 L423,64 L491,48 L545,32 L545,140 L15,140 Z" fill="url(#ovcf)" />
-            <path d="M15,118 L83,108 L151,111 L219,95 L287,86 L355,76 L423,64 L491,48 L545,32" fill="none" stroke="#6d4aff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="545" cy="32" r="4" fill="#6d4aff" />
-          </svg>
-          <div className="ov-months"><span>Apr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span></div>
+          {chart ? (
+            <>
+              <svg className="ov-graph" viewBox="0 0 560 150" preserveAspectRatio="none" aria-label="Wachstum deiner Community.">
+                <defs><linearGradient id="ovcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6d4aff" stopOpacity="0.22" /><stop offset="1" stopColor="#6d4aff" stopOpacity="0" /></linearGradient></defs>
+                <line x1="0" y1="40" x2="560" y2="40" stroke="rgba(10,12,20,0.06)" />
+                <line x1="0" y1="80" x2="560" y2="80" stroke="rgba(10,12,20,0.06)" />
+                <line x1="0" y1="120" x2="560" y2="120" stroke="rgba(10,12,20,0.06)" />
+                <path d={chart.area} fill="url(#ovcf)" />
+                <path d={chart.line} fill="none" stroke="#6d4aff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx={chart.last[0]} cy={chart.last[1]} r="4" fill="#6d4aff" />
+              </svg>
+              <div className="ov-months">
+                {chartDates.map((d) => (
+                  <span key={d}>{d.slice(8, 10)}.{d.slice(5, 7)}</span>
+                ))}
+              </div>
+            </>
+          ) : (
+            <div className="ov-empty-chart">Noch keine Community-Daten. Sobald Vreo oder LumaSpace verbunden sind, erscheint hier dein Wachstum.</div>
+          )}
         </div>
 
-        {/* Your products */}
+        {/* Your products (status from connections, fallback soon) */}
         <div className="ov-tile ov-products">
           <h3>Deine Produkte</h3>
           <div className="ov-thead"><span>Produkt</span><span>Zugriff</span><span>Aktion</span></div>
-          {PRODUCTS.map((p) => (
-            <div className="ov-prow" key={p.name}>
-              <div className="ov-pprod">
-                <img src={p.icon} alt="" />
-                <div><div className="ov-pn">{p.name}</div><div className="ov-pc">{p.cat}</div></div>
+          {PRODUCTS.map((p) => {
+            const st = connStatus(stats?.connections?.[p.key]);
+            const canOpen = !!p.url && st.cls !== 'soon';
+            return (
+              <div className="ov-prow" key={p.name}>
+                <div className="ov-pprod">
+                  <img src={p.icon} alt="" />
+                  <div><div className="ov-pn">{p.name}</div><div className="ov-pc">{p.cat}</div></div>
+                </div>
+                <span className={`ov-status ${st.cls}`}>{st.label}</span>
+                {canOpen
+                  ? <a className="ov-open" href={p.url} target="_blank" rel="noopener">Öffnen <Arrow /></a>
+                  : <span className="ov-open off">{st.cls === 'soon' ? 'Warteliste' : '—'}</span>}
               </div>
-              <span className={`ov-status ${p.cls}`}>{p.status}</span>
-              {p.open ? <span className="ov-open">Öffnen <Arrow /></span> : <span className="ov-open off">Warteliste</span>}
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Your activity */}
+        {/* Your activity (real feed) */}
         <div className="ov-tile ov-activity">
           <h3>Deine Aktivität</h3>
-          <div className="ov-feed">
-            {ACTIVITY.map((e) => (
-              <div className="ov-ev" key={e.title}>
-                <span className="ov-evdot" style={{ background: e.color }} />
-                <div className="ov-evtx"><b>{e.title}</b><span>{e.desc}</span></div>
-                <span className="ov-evtime">{e.time}</span>
-              </div>
-            ))}
-          </div>
+          {activity.length > 0 ? (
+            <div className="ov-feed">
+              {activity.slice(0, 6).map((e, i) => (
+                <div className="ov-ev" key={`${e.ts ?? i}-${i}`}>
+                  <span className="ov-evdot" style={{ background: PCOLOR[(e.product || 'flux0').toLowerCase()] || '#6d4aff' }} />
+                  <div className="ov-evtx">
+                    <b>{e.product ? e.product.charAt(0).toUpperCase() + e.product.slice(1) : 'Flux0'}</b>
+                    <span>{e.text}</span>
+                  </div>
+                  <span className="ov-evtime">{relTime(e.ts)}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="ov-empty-feed">Noch keine Aktivität. Ereignisse aus deinen Produkten erscheinen hier.</div>
+          )}
         </div>
       </div>
     </>
