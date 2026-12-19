@@ -1402,25 +1402,31 @@ a { color: inherit; }
   .cta-band-sub { margin-inline: 0; }
 }
 
-/* ── Hub feature scroll (pinned, macro-style) ─────────── */
-.feat-pinned { padding-block: clamp(3rem, 8vw, 6rem); }
-.feat-intro { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.feat-intro-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent, #a78bfa); }
-.feat-intro-h { font-family: var(--fd); font-size: clamp(1.6rem, 4.5vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-top: 0.5rem; color: var(--t1); text-wrap: balance; }
+/* ── Hub feature scroll (pinned, macro-style, großes Mockup) ── */
+.feat-pinned { padding-block: clamp(2rem, 5vw, 4rem); }
 
-.feat-scene { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.feat-copy { display: flex; flex-direction: column; gap: 0.9rem; }
-.feat-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent, #a78bfa); }
-.feat-h { font-family: var(--fd); font-size: clamp(1.7rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; color: var(--t1); margin: 0; }
-.feat-p { font-size: clamp(0.95rem, 1.5vw, 1.08rem); line-height: 1.65; color: var(--t2); max-width: 44ch; margin: 0; }
+/* Stacked: kompakte Caption über dem großen Dashboard */
+.feat-scene { display: flex; flex-direction: column; align-items: center; gap: clamp(1.1rem, 2.5vw, 1.9rem); }
+.feat-cap { text-align: center; max-width: 60ch; display: flex; flex-direction: column; gap: 0.5rem; }
+.feat-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #a78bfa); }
+.feat-h { font-family: var(--fd); font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; color: var(--t1); margin: 0; }
+.feat-p { font-size: clamp(0.92rem, 1.4vw, 1.05rem); line-height: 1.55; color: var(--t2); max-width: 56ch; margin: 0 auto; }
 
-/* Real dashboard as the scroll visual (macro-style spotlight) */
-.feat-visual { min-width: 0; }
-.feat-visual .fxhub {
+/* Real dashboard as the big scroll visual — fixed "screen" that pans to the spotlight */
+.feat-visual {
+  --feat-win: min(62vh, 600px);
+  width: 100%; max-width: 1080px; margin-inline: auto; min-width: 0;
+  height: var(--feat-win); overflow: hidden; position: relative;
   border-radius: 22px;
-  box-shadow: 0 50px 110px -40px rgba(12,13,18,0.55), 0 2px 0 0 rgba(255,255,255,0.6) inset;
-  position: relative;
+  box-shadow: 0 50px 110px -40px rgba(12,13,18,0.55), 0 0 0 1px rgba(12,13,18,0.05);
 }
+.feat-visual .fxhub {
+  width: 100%; border-radius: 22px; box-shadow: none;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+/* Pan the big dashboard so the spotlighted row sits inside the screen */
+.feat-visual[data-pan="bottom"] .fxhub { transform: translateY(calc(var(--feat-win) - 100%)); }
 
 /* Dim the dashboard, lift the highlighted tile */
 .fxhub[data-spot] .hb-tile { transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease; }
@@ -1462,9 +1468,10 @@ a { color: inherit; }
 .hb-cmdk-row:last-child { margin-bottom: 8px; }
 
 @media (max-width: 767px) {
-  .feat-scene { grid-template-columns: 1fr; gap: 1.5rem; }
-  .feat-visual { order: 2; }
-  /* On narrow screens all scenes stack as a list — show every tile clearly. */
+  .feat-scene { gap: 1.2rem; }
+  /* On narrow screens all scenes stack as a list — no screen clipping or pan. */
+  .feat-visual { height: auto; overflow: visible; }
+  .feat-visual[data-pan="bottom"] .fxhub { transform: none; }
   .fxhub[data-spot] .hb-tile { opacity: 1 !important; filter: none !important; }
   .fxhub[data-spot="palette"] .hb-pad { filter: none; opacity: 1; }
   .hb-cmdk { position: static; background: none; padding: 14px 0 0; }

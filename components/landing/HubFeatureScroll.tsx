@@ -2,14 +2,15 @@ import { Pinned } from '@/components/motion';
 import HubMock, { type HubHighlight } from './HubMock';
 
 function Scene({ eyebrow, h, p, highlight }: { eyebrow: string; h: string; p: string; highlight: HubHighlight }) {
+  const pan = highlight === 'products' || highlight === 'activity' ? 'bottom' : 'top';
   return (
     <div className="feat-scene">
-      <div className="feat-copy">
+      <div className="feat-cap">
         <span className="feat-eyebrow">{eyebrow}</span>
         <h3 className="feat-h">{h}</h3>
         <p className="feat-p">{p}</p>
       </div>
-      <div className="feat-visual">
+      <div className="feat-visual" data-pan={pan}>
         <HubMock highlight={highlight} />
       </div>
     </div>
@@ -21,17 +22,11 @@ export default function HubFeatureScroll() {
     <Pinned
       id="features"
       className="feat-pinned container"
-      stepLength={85}
-      intro={
-        <div className="feat-intro">
-          <span className="feat-intro-eyebrow">Der Flux0 Hub</span>
-          <h2 className="feat-intro-h">Ein Workspace für alle Produkte.</h2>
-        </div>
-      }
+      stepLength={90}
       steps={[
         <Scene
           key="u"
-          eyebrow="Übersicht"
+          eyebrow="Der Flux0 Hub"
           h="Alles auf einen Blick."
           p="Deine Reichweite, Server, offene Tickets und das Wachstum deiner Community — zusammengefasst auf einer Startseite."
           highlight="all"

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import HubShowcase from './HubShowcase';
 
 export default function HeroSection() {
   return (
@@ -22,8 +21,6 @@ export default function HeroSection() {
           Community
         </a>
       </div>
-
-      <HubShowcase />
     </section>
   );
 }
