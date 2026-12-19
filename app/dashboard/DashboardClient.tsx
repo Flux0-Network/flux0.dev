@@ -14,12 +14,13 @@ import PanelSupport from './panels/PanelSupport';
 import PanelVerbindungen from './panels/PanelVerbindungen';
 import PanelDocs from './panels/PanelDocs';
 import PanelStore from './panels/PanelStore';
+import PanelUpdates from './panels/PanelUpdates';
 import PanelAdmin from './panels/PanelAdmin';
 
 type View = 'loading' | 'login' | 'dashboard';
 type EmailStatus = 'idle' | 'loading' | 'error';
 
-export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'support' | 'verbindungen' | 'docs' | 'store' | 'admin';
+export type PanelId = 'uebersicht' | 'projekt' | 'anfrage' | 'dokumente' | 'support' | 'verbindungen' | 'docs' | 'store' | 'updates' | 'admin';
 
 const DISCORD_AUTH_URL = '/api/auth/discord';
 
@@ -310,6 +311,9 @@ export default function DashboardClient() {
           </div>
           <div className={`dash-panel${activePanel === 'store' ? ' active' : ''}`}>
             <PanelStore onNavigate={navigate} />
+          </div>
+          <div className={`dash-panel${activePanel === 'updates' ? ' active' : ''}`}>
+            <PanelUpdates />
           </div>
           {user.isAdmin && (
             <div className={`dash-panel dash-panel-admin${activePanel === 'admin' ? ' active' : ''}`}>

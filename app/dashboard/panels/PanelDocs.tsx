@@ -2,30 +2,66 @@
 
 import type { PanelId } from '../DashboardClient';
 
-const CATEGORIES = [
+const SECTIONS = [
   {
-    title: 'Erste Schritte',
-    desc: 'Account einrichten, Hub verstehen und direkt loslegen.',
-    href: '/docs',
-    icon: <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" strokeLinejoin="round" />,
+    name: 'Erste Schritte',
+    color: '#6d4aff',
+    intro: 'So startest du mit Flux0 und dem Hub.',
+    points: [
+      'Mit Discord im Hub anmelden — dein Account verbindet automatisch deine Produkte.',
+      'Unter „Neue Anfrage" ein Projekt starten; wir melden uns innerhalb von 24 Stunden.',
+      'Verbundene Produkte, Dokumente und Tickets findest du jederzeit in der Übersicht.',
+    ],
   },
   {
-    title: 'Der Hub',
-    desc: 'Projektstatus, Dokumente, Support und Verbindungen im Überblick.',
-    href: '/docs',
-    icon: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
+    name: 'PrismLobby',
+    color: '#a78bfa',
+    intro: 'Lobby-Management-Plugin für PaperMC-Server.',
+    points: [
+      'Installation: JAR von Modrinth in den /plugins-Ordner legen und Server neu starten (Paper 1.21+).',
+      'Konfiguration: Lobby-Bereiche, Spawns und Spieler-Routing in der config.yml festlegen.',
+      'Commands: /lobby, /setlobby, /reload — Rechte über Permissions prismlobby.*.',
+      'Platzhalter für Scoreboards und Nachrichten werden unterstützt.',
+    ],
   },
   {
-    title: 'Produkte',
-    desc: 'Vreo, Vex0, LumaSpace und FlowWave einrichten und nutzen.',
-    href: '/docs',
-    icon: <><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" strokeLinejoin="round" /><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12" /></>,
+    name: 'LumaSpace',
+    color: '#fbbf24',
+    intro: 'Community-Plattform rund um Discord.',
+    points: [
+      'Quickstart: LumaSpace mit deinem Server verbinden und Rollen zuordnen.',
+      'Features: Community-Seiten, Mitglieder-Verwaltung und Events.',
+      'API: Endpunkte für Mitglieder- und Aktivitätsdaten zur Integration in den Hub.',
+    ],
   },
   {
-    title: 'Integrationen',
-    desc: 'Produkte verbinden und Daten automatisch in den Hub holen.',
-    href: '/docs',
-    icon: <><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" strokeLinecap="round" strokeLinejoin="round" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" strokeLinecap="round" strokeLinejoin="round" /></>,
+    name: 'FlowWave',
+    color: '#4ade80',
+    intro: 'Automationen und Web-Builder für Bots & Apps.',
+    points: [
+      'Web Builder: Automationen per Oberfläche zusammenklicken — ohne Code.',
+      'Commands & Events: auf Discord-Events reagieren und Aktionen auslösen.',
+      'Container-Deployment: Flows laufen isoliert und skalierbar.',
+      'pycord v2 Engine für moderne Discord-Features.',
+    ],
+  },
+  {
+    name: 'Vex0',
+    color: '#60a5fa',
+    intro: 'Component Registry im shadcn-Stil.',
+    points: [
+      'Installation: Komponenten per CLI aus der Registry in dein Projekt holen.',
+      'Komponenten: fertige, kopierbare UI-Bausteine inklusive Quellcode.',
+    ],
+  },
+  {
+    name: 'Vylder',
+    color: '#f97316',
+    intro: 'Web-App Builder — bald verfügbar.',
+    points: [
+      'Baue Web-Apps visuell zusammen und deploye sie direkt.',
+      'Status: in Entwicklung — über Updates bekommst du den Launch mit.',
+    ],
   },
 ];
 
@@ -35,29 +71,28 @@ export default function PanelDocs({ onNavigate }: { onNavigate: (p: PanelId) => 
       <div className="dash-panel-title">Docs</div>
       <p className="dash-panel-sub">Anleitungen und Referenzen zu Flux0, dem Hub und allen Produkten.</p>
 
-      <div className="dpanel-grid">
-        {CATEGORIES.map((c) => (
-          <a key={c.title} className="dpanel-card" href={c.href} target="_blank" rel="noopener">
-            <span className="dpanel-ic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">{c.icon}</svg>
-            </span>
-            <div className="dpanel-ct">
-              <b>{c.title}</b>
-              <span>{c.desc}</span>
+      <div className="dpanel-updates">
+        {SECTIONS.map((s, i) => (
+          <details className="dpanel-update" key={s.name} open={i === 0}>
+            <summary className="dpanel-update-head">
+              <span className="dpanel-update-dot" style={{ background: s.color }} />
+              <span className="dpanel-update-main">
+                <span className="dpanel-update-title">{s.name}</span>
+                <span className="dpanel-update-meta">{s.intro}</span>
+              </span>
+              <svg className="dpanel-update-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+            </summary>
+            <div className="dpanel-update-body">
+              <ul className="dpanel-update-list">
+                {s.points.map((p, j) => <li key={j}>{p}</li>)}
+              </ul>
             </div>
-            <span className="dpanel-arrow" aria-hidden>↗</span>
-          </a>
+          </details>
         ))}
       </div>
 
       <div className="dpanel-foot">
-        <a className="dpanel-cta" href="/docs" target="_blank" rel="noopener">
-          Ganze Dokumentation öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        </a>
-        <button className="dpanel-cta ghost" onClick={() => onNavigate('support')}>
-          Frage offen? Zum Support
-        </button>
+        <button className="dpanel-cta ghost" onClick={() => onNavigate('support')}>Frage offen? Zum Support</button>
       </div>
     </>
   );

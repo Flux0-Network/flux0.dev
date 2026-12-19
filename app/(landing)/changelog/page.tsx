@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/landing/Navbar';
-import SiteFooter from '@/components/landing/SiteFooter';
-import CookieNotice from '@/components/landing/CookieNotice';
+import { redirect } from 'next/navigation';
 import ChangelogClient from './ChangelogClient';
 
 export const metadata: Metadata = {
@@ -14,10 +12,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ChangelogPage() {
+export default async function ChangelogPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const embed = ((await searchParams) || {}).embed === '1';
+  if (!embed) redirect('/dashboard');
   return (
-    <>
-      <Navbar />
+    <div className="embed-page">
       <main>
         <section className="hero-small">
           <div className="container">
@@ -38,8 +37,6 @@ export default function ChangelogPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
-      <CookieNotice />
-    </>
+    </div>
   );
 }

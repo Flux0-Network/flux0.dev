@@ -1519,3 +1519,7 @@ a { color: inherit; }
 .faq-item[open] .faq-chevron { transform: rotate(180deg); }
 .faq-a { padding: 0 clamp(1.1rem, 2.5vw, 1.6rem) clamp(1.1rem, 2.2vw, 1.4rem); }
 .faq-a p { margin: 0; font-size: clamp(0.92rem, 1.5vw, 1.02rem); line-height: 1.7; color: var(--t2); max-width: 62ch; }
+
+/* Embed mode: pages shown inside the dashboard (no site chrome) */
+.embed-page { padding-top: 0; }
+.docs-body--embed { padding-top: 0; }

@@ -432,3 +432,32 @@ a {
 @media (max-width: 640px) {
   .dpanel-grid, .dpanel-grid--store { grid-template-columns: 1fr; }
 }
+
+/* Embedded pages (Docs / Store / Updates) fill the panel */
+.dash-panel--embed { padding: 0 !important; overflow: hidden; }
+.dash-panel--embed.active { display: flex; flex-direction: column; }
+.dash-embed { flex: 1; width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+
+/* Store banner + section label */
+.dpanel-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 18px 20px; border-radius: 16px; background: linear-gradient(135deg, rgba(109,74,255,.1), rgba(109,74,255,.03)); border: 1px solid rgba(109,74,255,.2); margin-bottom: 22px; }
+.dpanel-banner b { display: block; font-size: 0.98rem; font-weight: 600; color: var(--fg); margin-bottom: 4px; }
+.dpanel-banner span { font-size: 0.85rem; line-height: 1.5; color: var(--muted); max-width: 60ch; }
+.dpanel-sectlabel { font-size: 0.66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin: 0 2px 10px; }
+
+/* Updates / Docs accordions */
+.dpanel-updates { display: flex; flex-direction: column; gap: 10px; }
+.dpanel-update { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.dpanel-update[open] { border-color: var(--border-md); }
+.dpanel-update-head { display: flex; align-items: center; gap: 12px; padding: 15px 16px; cursor: pointer; list-style: none; }
+.dpanel-update-head::-webkit-details-marker { display: none; }
+.dpanel-update-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.dpanel-update-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.dpanel-update-title { font-size: 0.95rem; font-weight: 600; color: var(--fg); }
+.dpanel-update-meta { font-size: 0.76rem; color: var(--dim); }
+.dpanel-update-chev { width: 18px; height: 18px; color: var(--dim); flex-shrink: 0; transition: transform .25s ease; }
+.dpanel-update[open] .dpanel-update-chev { transform: rotate(180deg); }
+.dpanel-update-body { padding: 0 16px 16px 37px; }
+.dpanel-update-tagline { margin: 0 0 8px; font-size: 0.86rem; font-weight: 600; color: var(--fg); }
+.dpanel-update-desc { margin: 0 0 10px; font-size: 0.84rem; line-height: 1.6; color: var(--muted); }
+.dpanel-update-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.dpanel-update-list li { font-size: 0.83rem; line-height: 1.55; color: var(--muted); }

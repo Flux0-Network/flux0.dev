@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import DocsNav from '@/components/landing/DocsNav';
 import CookieNotice from '@/components/landing/CookieNotice';
-import Navbar from '@/components/landing/Navbar';
 
 export const metadata: Metadata = {
   title: 'Docs · Flux Network',
@@ -17,11 +17,12 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://flux0.dev/docs' },
 };
 
-export default function DocsPage() {
+export default async function DocsPage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const embed = ((await searchParams) || {}).embed === '1';
+  if (!embed) redirect('/dashboard');
   return (
-    <div className="docs-body">
+    <div className="docs-body docs-body--embed">
       <DocsNav />
-      <Navbar />
 
       <div className="docs-overlay" />
 

@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/landing/Navbar';
-import SiteFooter from '@/components/landing/SiteFooter';
-import CookieNotice from '@/components/landing/CookieNotice';
+import { redirect } from 'next/navigation';
 import { modrinthDownloads } from '@/lib/modrinth';
 
 // Download-Zahlen höchstens einmal pro Stunde neu von Modrinth holen
@@ -141,7 +139,9 @@ function PluginIcon({ name }: { name: string }) {
   );
 }
 
-export default async function StorePage() {
+export default async function StorePage({ searchParams }: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const embed = ((await searchParams) || {}).embed === '1';
+  if (!embed) redirect('/dashboard');
   const items = await Promise.all(ITEMS.map(async item => {
     if (item.platform !== 'modrinth' || !item.platformUrl || item.comingSoon) return item;
     const live = await modrinthDownloads(item.slug);
@@ -149,9 +149,7 @@ export default async function StorePage() {
   }));
   const prism = items.find(i => i.slug === 'prismlobby')?.downloads;
   return (
-    <>
-      <Navbar />
-
+    <div className="embed-page">
       {/* HERO */}
       <div className="store-hero">
         <div className="container">
@@ -343,9 +341,6 @@ export default async function StorePage() {
           </div>
         </div>
       </section>
-
-      <SiteFooter />
-      <CookieNotice />
-    </>
+    </div>
   );
 }
