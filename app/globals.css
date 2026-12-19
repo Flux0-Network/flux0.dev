@@ -114,16 +114,16 @@ a {
   .dash-sidebar-footer a .dash-sidenav-label { display: block; }
 }
 /* Mobile menu scaffolding (hidden on desktop) */
-.dash-burger, .dash-sidebar-mobilehead, .dash-mobile-backdrop { display: none; }
+.dash-fab, .dash-sidebar-mobilehead, .dash-mobile-backdrop { display: none; }
 @media (max-width: 700px) {
   .dash-body { flex-direction: column; position: relative; }
-  /* Sidebar becomes a slide-in drawer */
+  /* Sidebar becomes a slide-in drawer from the right */
   .dash-sidebar {
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 320;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 320;
     width: min(286px, 84vw); flex-direction: column;
-    background: var(--bg); border-right: 1px solid var(--border);
+    background: var(--bg); border-left: 1px solid var(--border);
     box-shadow: 0 0 44px rgba(0,0,0,.28);
-    transform: translateX(-100%); transition: transform .28s cubic-bezier(.4,0,.2,1);
+    transform: translateX(100%); transition: transform .28s cubic-bezier(.4,0,.2,1);
     overflow-y: auto; overflow-x: hidden;
   }
   .dash-sidebar.is-mobile-open { transform: translateX(0); }
@@ -141,8 +141,8 @@ a {
   .dash-main { flex: 1; overflow: hidden; order: 1; }
   .dash-panel { padding: 18px 16px; }
   .dash-mobile-header { order: 0; }
-  .dash-burger { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-md); background: var(--surface); color: var(--fg); cursor: pointer; flex-shrink: 0; }
-  .dash-burger svg { width: 20px; height: 20px; }
+  .dash-fab { display: inline-flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: 16px; z-index: 305; width: 54px; height: 54px; border-radius: 50%; border: none; background: #6d4aff; color: #fff; cursor: pointer; box-shadow: 0 10px 28px -8px rgba(109,74,255,.6); }
+  .dash-fab svg { width: 24px; height: 24px; }
 }
 @keyframes dashFade { from { opacity: 0; } to { opacity: 1; } }
 .dash-mobile-header { display: none; }

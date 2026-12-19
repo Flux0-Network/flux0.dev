@@ -212,22 +212,25 @@ export default function DashboardClient() {
       <CommandPalette isAdmin={!!user.isAdmin} onNavigate={navigate} />
       {/* Mobile header */}
       <div className="dash-mobile-header">
-        <button
-          className="dash-burger"
-          onClick={() => setMobileMenuOpen(true)}
-          aria-label="Menü öffnen"
-          aria-expanded={mobileMenuOpen}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <line x1="3" y1="8" x2="21" y2="8" />
-            <line x1="3" y1="16" x2="21" y2="16" />
-          </svg>
-        </button>
         <img src="/flux-logo.png" alt="Flux0" className="dash-mobile-logo" style={{ height: 26, width: 'auto' }} />
         <div className="dash-mobile-avatar">
           <DiscordAvatar id={user.id} avatar={user.avatar} username={userName} size={60} style={{ width: '100%', height: '100%' }} />
         </div>
       </div>
+
+      {/* Floating menu button (mobile, bottom-right) */}
+      {!mobileMenuOpen && (
+        <button
+          className="dash-fab"
+          onClick={() => setMobileMenuOpen(true)}
+          aria-label="Menü öffnen"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <line x1="3" y1="8" x2="21" y2="8" />
+            <line x1="3" y1="16" x2="21" y2="16" />
+          </svg>
+        </button>
+      )}
 
       {/* Desktop top bar */}
       <TopBar user={user} userName={userName} />
