@@ -5,6 +5,7 @@ import type { UserData, ProjectData, DocItem, Ticket, AdminUser } from '@/lib/ty
 import DiscordAvatar from '@/components/DiscordAvatar';
 import TopBar from './TopBar';
 import Sidebar from './Sidebar';
+import CommandPalette from './CommandPalette';
 import PanelUebersicht from './panels/PanelUebersicht';
 import PanelProjekt from './panels/PanelProjekt';
 import PanelAnfrage from './panels/PanelAnfrage';
@@ -185,6 +186,7 @@ export default function DashboardClient() {
 
   return (
     <div className="dash-app">
+      <CommandPalette isAdmin={!!user.isAdmin} onNavigate={navigate} />
       {/* Mobile header */}
       <div className="dash-mobile-header">
         <img src="/flux-logo.png" alt="Flux0" className="dash-mobile-logo" style={{ height: 26, width: 'auto' }} />

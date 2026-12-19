@@ -42,6 +42,15 @@ export default function TopBar({ user, userName }: Props) {
       <a href="/" className="dash-top-bar-logo">
         <img src="/flux-logo.png" alt="Flux Network" style={{ height: '26px', width: 'auto' }} />
       </a>
+      <button
+        className="dash-cmdk-trigger"
+        onClick={() => window.dispatchEvent(new Event('flux0-open-cmdk'))}
+        aria-label="Befehle suchen"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4-4" /></svg>
+        <span>Suchen…</span>
+        <kbd>⌘K</kbd>
+      </button>
       <div className="dash-top-bar-spacer" />
       <div
         className="dash-top-bar-profile"
