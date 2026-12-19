@@ -40,6 +40,22 @@ const ADMIN_ITEM: NavItem = {
   icon: <><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" fill="none" /></>,
 };
 
+// Public resource pages, now reached from the Hub (kept out of the landing nav).
+const RESOURCE_LINKS = [
+  {
+    href: '/docs', label: 'Docs',
+    icon: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" fill="none" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" fill="none" /></>,
+  },
+  {
+    href: '/store', label: 'Store',
+    icon: <><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" fill="none" /><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" strokeWidth="1.7" /><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" fill="none" /></>,
+  },
+  {
+    href: '/changelog', label: 'Updates',
+    icon: <><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" fill="none" /><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" fill="none" /></>,
+  },
+];
+
 interface Props {
   isAdmin: boolean;
   activePanel: PanelId;
@@ -64,6 +80,17 @@ export default function Sidebar({ isAdmin, activePanel, onNavigate }: Props) {
             </svg>
             <span className="dash-sidenav-label">{label}</span>
           </button>
+        ))}
+
+        <div className="dash-sidenav-sep" aria-hidden />
+        <span className="dash-sidenav-grouplabel">Ressourcen</span>
+        {RESOURCE_LINKS.map(({ href, label, icon }) => (
+          <a key={href} href={href} className="dash-sidenav-item" title={label}>
+            <svg className="dash-sidenav-icon" viewBox="0 0 24 24" width="16" height="16">
+              {icon}
+            </svg>
+            <span className="dash-sidenav-label">{label}</span>
+          </a>
         ))}
       </nav>
       <div className="dash-sidebar-footer">

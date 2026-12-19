@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import HeroSection from '@/components/landing/HeroSection';
 import HubFeatureScroll from '@/components/landing/HubFeatureScroll';
+import FaqSection from '@/components/landing/FaqSection';
+import SiteFooter from '@/components/landing/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'Flux0 · Studio & Produkte',
@@ -9,9 +11,13 @@ export const metadata: Metadata = {
 
 export default function LandingPage() {
   return (
-    <main>
-      <HeroSection />
-      <HubFeatureScroll />
-    </main>
+    <>
+      <main>
+        <HeroSection />
+        <HubFeatureScroll />
+        <FaqSection />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

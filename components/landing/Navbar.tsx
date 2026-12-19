@@ -15,9 +15,6 @@ type ThemePref = 'light' | 'dark' | 'system';
 
 const NAV_LINKS = [
   { href: '#produkte',                        label: 'Produkte'  },
-  { href: '/docs',                            label: 'Docs'      },
-  { href: '/store',                           label: 'Store'     },
-  { href: '/changelog',                       label: 'Updates'   },
   { href: 'https://discord.gg/flux-network',  label: 'Community', external: true },
 ];
 
