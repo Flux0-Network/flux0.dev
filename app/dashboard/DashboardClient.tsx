@@ -234,6 +234,14 @@ export default function DashboardClient() {
       {/* Mobile header */}
       <div className="dash-mobile-header">
         <img src="/flux-logo.png" alt="Flux0" className="dash-mobile-logo" style={{ height: 26, width: 'auto' }} />
+        <button
+          className="dash-mobile-search"
+          onClick={() => window.dispatchEvent(new Event('flux0-open-cmdk'))}
+          aria-label="Befehle suchen"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4-4" /></svg>
+          <span>Suchen…</span>
+        </button>
         <div className="dash-mobile-avatar">
           <DiscordAvatar id={user.id} avatar={user.avatar} username={userName} size={60} style={{ width: '100%', height: '100%' }} />
         </div>

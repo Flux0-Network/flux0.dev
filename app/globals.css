@@ -147,9 +147,12 @@ a {
 @keyframes dashFade { from { opacity: 0; } to { opacity: 1; } }
 .dash-mobile-header { display: none; }
 @media (max-width: 700px) {
-  .dash-mobile-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--bg); flex-shrink: 0; }
-  .dash-mobile-logo { height: 22px; width: auto; opacity: .8; }
-  .dash-mobile-avatar { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; background: var(--surface); }
+  .dash-mobile-header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg); flex-shrink: 0; }
+  .dash-mobile-logo { height: 22px; width: auto; opacity: .8; flex-shrink: 0; }
+  .dash-mobile-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border-md); background: var(--surface); color: var(--dim); font: inherit; font-size: 0.86rem; cursor: pointer; text-align: left; }
+  .dash-mobile-search svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .dash-mobile-search span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dash-mobile-avatar { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; background: var(--surface); }
   .dash-mobile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 }
 
