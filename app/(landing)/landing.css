@@ -719,20 +719,21 @@ a { color: inherit; }
 .fxhub .hb-evtx span { display: block; font-size: 0.72rem; color: var(--hb-t2); }
 .fxhub .hb-evtime { margin-left: auto; font-size: 0.68rem; color: var(--hb-t3); white-space: nowrap; }
 
+/* Decorative floating menu button — only shown in the mobile mock */
+.fxhub .hb-fab { display: none; }
+
 @media (max-width: 820px) {
+  .fxhub { position: relative; }
+  /* Match the real mobile dashboard: header + stacked content, no visible nav rail */
   .fxhub .hb-search { min-width: 0; flex: 1; }
-  .fxhub .hb-user .hb-uname { display: none; }
+  .fxhub .hb-user .hb-uname, .fxhub .hb-user .hb-caret { display: none; }
   .fxhub .hb-body { flex-direction: column; }
-  .fxhub .hb-sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--hb-line); }
-  .fxhub .hb-snav { flex-direction: row; overflow-x: auto; gap: 2px; padding: 7px 6px; }
-  .fxhub .hb-snav-item { justify-content: center; padding: 9px; flex: 1; min-width: 0; }
-  .fxhub .hb-snav-item > span { display: none; }
-  .fxhub .hb-snav-item svg { width: 19px; height: 19px; }
-  .fxhub .hb-snav-sep, .fxhub .hb-snav-grouplabel { display: none; }
-  .fxhub .hb-sfoot { display: none; }
+  .fxhub .hb-sidebar { display: none; }
   .fxhub .hb-bento { grid-template-columns: 1fr; }
   .fxhub .hb-feature, .fxhub .hb-stat, .fxhub .hb-chart, .fxhub .hb-products, .fxhub .hb-activity { grid-column: 1 / -1; grid-row: auto; }
   .fxhub .hb-feature { min-height: 260px; }
+  .fxhub .hb-fab { display: inline-flex; align-items: center; justify-content: center; position: absolute; right: 16px; bottom: 16px; z-index: 4; width: 48px; height: 48px; border-radius: 50%; background: var(--hb-accent); color: #fff; box-shadow: 0 10px 24px -8px rgba(109,74,255,0.6); }
+  .fxhub .hb-fab svg { width: 22px; height: 22px; }
 }
 
 /* ── Work / Products List ────────────────────── */

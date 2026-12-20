@@ -183,6 +183,11 @@ export default function HubMock({ highlight = 'all' }: { highlight?: HubHighligh
         </div>
       </div>
 
+      {/* Mobile-only: floating menu button like the real dashboard */}
+      <span className="hb-fab" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><line x1="3" y1="8" x2="21" y2="8" /><line x1="3" y1="16" x2="21" y2="16" /></svg>
+      </span>
+
       {highlight === 'palette' && (
         <div className="hb-cmdk" aria-hidden="true">
           <div className="hb-cmdk-card">
