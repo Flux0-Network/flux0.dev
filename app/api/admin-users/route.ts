@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ docs });
   }
 
-  if (!kvAvailable()) return NextResponse.json({ users: [], kv: false });
+  if (!kvAvailable()) return NextResponse.json({ users: [], pending: [], kv: false });
   const ids = (await kvCmd<string[]>('SMEMBERS', 'flux0:users:all')) || [];
   const users = (await Promise.all(ids.map(async id => {
     const raw = await kvCmd<string>('GET', `flux0:user:${id}`);
@@ -34,7 +34,16 @@ export async function GET(request: NextRequest) {
     return u;
   }))).filter(Boolean).sort((a, b) => (b as Record<string, number>).lastLogin - (a as Record<string, number>).lastLogin);
 
-  return NextResponse.json({ users, kv: true });
+  // Pending customers created by admin for an email that hasn't logged in yet
+  const pendingEmails = (await kvCmd<string[]>('SMEMBERS', 'flux0:requests:pending')) || [];
+  const pending = (await Promise.all(pendingEmails.map(async email => {
+    const raw = await kvCmd<string>('GET', `flux0:req:pending:${email}`);
+    if (!raw) return null;
+    const p = typeof raw === 'string' ? JSON.parse(raw) : raw as Record<string, unknown>;
+    return { ...p, email };
+  }))).filter(Boolean).sort((a, b) => (b as Record<string, number>).createdAt - (a as Record<string, number>).createdAt);
+
+  return NextResponse.json({ users, pending, kv: true });
 }
 
 export async function POST(request: NextRequest) {
@@ -69,15 +78,39 @@ export async function PATCH(request: NextRequest) {
   if (!userId) return NextResponse.json({ error: 'missing_userId' }, { status: 400 });
 
   const raw = await kvCmd<string>('GET', `flux0:req:${userId}`);
-  if (!raw) return NextResponse.json({ error: 'no_project' }, { status: 404 });
+  let proj: Record<string, unknown>;
+  let created = false;
 
-  const proj = typeof raw === 'string' ? JSON.parse(raw) : raw as Record<string, unknown>;
+  if (raw) {
+    proj = typeof raw === 'string' ? JSON.parse(raw) : raw as Record<string, unknown>;
+  } else {
+    // Upsert: create a project for an existing user who doesn't have one yet
+    const profRaw = await kvCmd<string>('GET', `flux0:user:${userId}`);
+    const prof = profRaw ? (typeof profRaw === 'string' ? JSON.parse(profRaw) : profRaw) as Record<string, unknown> : null;
+    proj = {
+      userId,
+      manual: true,
+      username: prof?.username ?? null,
+      global_name: prof?.global_name ?? prof?.username ?? null,
+      avatar: prof?.avatar ?? null,
+      status: 0,
+      createdAt: Date.now(),
+    };
+    created = true;
+  }
+
   if (typeof status === 'number') proj.status = status;
   if (name?.trim()) proj.name = name.trim();
   if (paket?.trim()) proj.paket = paket.trim();
   if (note !== undefined) proj.note = note.trim().slice(0, 500);
   proj.updatedAt = Date.now();
   await kvCmd('SET', `flux0:req:${userId}`, JSON.stringify(proj));
+  if (created) {
+    await kvCmd('SADD', 'flux0:requests', userId);
+    const actEntry = JSON.stringify({ type: 'project_created', text: 'Projekt wurde angelegt', createdAt: Date.now() });
+    kvCmd('LPUSH', `flux0:activity:${userId}`, actEntry).catch(() => {});
+    kvCmd('LTRIM', `flux0:activity:${userId}`, 0, 49).catch(() => {});
+  }
 
   return NextResponse.json({ ok: true, proj });
 }

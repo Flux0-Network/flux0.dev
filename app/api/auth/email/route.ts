@@ -86,6 +86,24 @@ export async function POST(req: NextRequest) {
   await kvCmd('SET', profileKey, JSON.stringify(profile));
   await kvCmd('SADD', 'flux0:users:all', userId);
 
+  // Claim any pending project an admin created for this email before registration
+  const normEmail = email.toLowerCase().trim();
+  const pendRaw = await kvCmd<string>('GET', `flux0:req:pending:${normEmail}`);
+  if (pendRaw) {
+    const existingReq = await kvCmd<string>('GET', `flux0:req:${userId}`);
+    if (!existingReq) {
+      const pend = typeof pendRaw === 'string' ? JSON.parse(pendRaw) : pendRaw as Record<string, unknown>;
+      const claimed = { ...pend, userId, email: normEmail, username, global_name: (pend as Record<string, unknown>).name || username, pending: false, claimedAt: now };
+      await kvCmd('SET', `flux0:req:${userId}`, JSON.stringify(claimed));
+      await kvCmd('SADD', 'flux0:requests', userId);
+      const actEntry = JSON.stringify({ type: 'project_created', text: 'Projekt wurde dir zugewiesen', createdAt: now });
+      kvCmd('LPUSH', `flux0:activity:${userId}`, actEntry).catch(() => {});
+      kvCmd('LTRIM', `flux0:activity:${userId}`, 0, 49).catch(() => {});
+    }
+    await kvCmd('DEL', `flux0:req:pending:${normEmail}`);
+    await kvCmd('SREM', 'flux0:requests:pending', normEmail);
+  }
+
   const token = makeJwt({
     id: userId,
     username,

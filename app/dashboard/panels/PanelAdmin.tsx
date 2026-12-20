@@ -16,9 +16,19 @@ interface LogEntry {
   ip?: string | null;
 }
 
+export interface PendingCustomer {
+  email: string;
+  name?: string;
+  paket?: string;
+  note?: string;
+  status?: number;
+  createdAt?: number;
+}
+
 export default function PanelAdmin() {
   const [tab, setTab] = useState<AdminTab>('benutzer');
   const [users, setUsers] = useState<AdminUser[]>([]);
+  const [pending, setPending] = useState<PendingCustomer[]>([]);
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [loadedTabs, setLoadedTabs] = useState<Set<AdminTab>>(new Set());
@@ -29,15 +39,20 @@ export default function PanelAdmin() {
     loadTab('benutzer');
   }, []);
 
+  async function reloadBenutzer() {
+    const r = await fetch('/api/admin-users', { credentials: 'include' });
+    const { users: u = [], pending: p = [] } = await r.json() as { users: AdminUser[]; pending: PendingCustomer[] };
+    setUsers(u);
+    setPending(p);
+  }
+
   async function loadTab(t: AdminTab) {
     if (loadedTabs.has(t)) { setTab(t); return; }
     setTab(t);
     setLoading(s => ({ ...s, [t]: true }));
     try {
       if (t === 'benutzer') {
-        const r = await fetch('/api/admin-users', { credentials: 'include' });
-        const { users: u = [] } = await r.json() as { users: AdminUser[] };
-        setUsers(u);
+        await reloadBenutzer();
       } else if (t === 'tickets') {
         const r = await fetch('/api/admin-tickets', { credentials: 'include' });
         const { tickets: tk = [] } = await r.json() as { tickets: Ticket[] };
@@ -64,8 +79,13 @@ export default function PanelAdmin() {
       <div className="dash-admin-content">
         {tab === 'benutzer' && (
           loading.benutzer ? <Spinner /> :
-          users.length === 0 ? <Empty msg="Noch keine Benutzer." /> :
-          <UsersTab users={users} onSelectUser={setModalUser} />
+          <>
+            <NewCustomerForm onChanged={reloadBenutzer} />
+            {pending.length > 0 && <PendingList pending={pending} onChanged={reloadBenutzer} />}
+            {users.length === 0
+              ? <Empty msg="Noch keine Benutzer." />
+              : <UsersTab users={users} onSelectUser={setModalUser} />}
+          </>
         )}
         {tab === 'tickets' && (
           loading.tickets ? <Spinner /> :
@@ -85,6 +105,98 @@ export default function PanelAdmin() {
         }} />
       )}
     </>
+  );
+}
+
+// ─── New customer ─────────────────────────────────────────────────────────
+
+function NewCustomerForm({ onChanged }: { onChanged: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [contact, setContact] = useState('');
+  const [name, setName] = useState('');
+  const [paket, setPaket] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<string | null>(null);
+
+  async function submit() {
+    if (!contact.trim()) return;
+    setBusy(true); setResult(null);
+    try {
+      const r = await fetch('/api/admin-customer', {
+        method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contact: contact.trim(), name: name.trim(), paket: paket.trim(), note: note.trim() }),
+      });
+      const data = await r.json() as { ok?: boolean; pending?: boolean; claimed?: boolean };
+      if (r.ok && data.ok) {
+        setResult(data.pending
+          ? 'Kunde angelegt — Projekt wird automatisch verknüpft, sobald er sich mit dieser E-Mail einloggt.'
+          : 'Kunde angelegt und Projekt direkt zugewiesen.');
+        setContact(''); setName(''); setPaket(''); setNote('');
+        onChanged();
+      } else {
+        setResult('Fehler beim Anlegen.');
+      }
+    } catch { setResult('Fehler beim Anlegen.'); }
+    setBusy(false);
+  }
+
+  return (
+    <div style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}>
+      <button
+        onClick={() => setOpen(o => !o)}
+        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '13px 20px', background: 'transparent', border: 'none', color: 'var(--fg)', cursor: 'pointer', fontSize: '0.88rem', fontWeight: 600, fontFamily: 'inherit' }}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+        Neuer Kunde
+        <span style={{ marginLeft: 'auto', fontSize: '0.7rem', color: 'var(--dim)', transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }}>▾</span>
+      </button>
+      {open && (
+        <div style={{ padding: '0 20px 18px', display: 'flex', flexDirection: 'column', gap: 9 }}>
+          <div className="aum-field" style={{ margin: 0 }}>
+            <label>E-Mail oder Discord-ID</label>
+            <input value={contact} onChange={e => setContact(e.target.value)} placeholder="kunde@mail.de  oder  123456789012345678" />
+          </div>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: -3, lineHeight: 1.4 }}>
+            Der Kunde loggt sich ganz normal ein (E-Mail oder Discord). Das Projekt wird automatisch mit seinem Account verknüpft.
+          </div>
+          <div style={{ display: 'flex', gap: 9 }}>
+            <div className="aum-field" style={{ margin: 0, flex: 1 }}><label>Name</label><input value={name} onChange={e => setName(e.target.value)} placeholder="z.B. Max GmbH" /></div>
+            <div className="aum-field" style={{ margin: 0, flex: 1 }}><label>Paket</label><input value={paket} onChange={e => setPaket(e.target.value)} placeholder="z.B. Individuell" /></div>
+          </div>
+          <div className="aum-field" style={{ margin: 0 }}><label>Notiz (intern)</label><textarea value={note} onChange={e => setNote(e.target.value)} placeholder="Interne Notiz…" /></div>
+          <button className="aum-btn aum-btn-primary" onClick={submit} disabled={busy} style={{ alignSelf: 'flex-start' }}>{busy ? '…' : 'Kunde anlegen'}</button>
+          {result && <div style={{ fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.45 }}>{result}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PendingList({ pending, onChanged }: { pending: PendingCustomer[]; onChanged: () => void }) {
+  async function remove(email: string) {
+    if (!confirm(`Ausstehenden Kunden ${email} entfernen?`)) return;
+    await fetch('/api/admin-customer', { method: 'DELETE', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+    onChanged();
+  }
+  return (
+    <div style={{ borderBottom: '1px solid var(--border)' }}>
+      <div style={{ padding: '11px 20px 7px', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '.04em', textTransform: 'uppercase', color: 'var(--dim)' }}>
+        Ausstehend · noch nicht eingeloggt
+      </div>
+      {pending.map(p => (
+        <div key={p.email} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 20px', borderTop: '1px solid var(--border)' }}>
+          <div style={{ width: 34, height: 34, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center', background: 'var(--surface)', border: '1px dashed var(--border-md)', color: 'var(--dim)' }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4h16v16H4z" opacity="0" /><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+          </div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: 600 }}>{p.name || p.email}</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 1 }}>{p.email}{p.paket ? ` · ${p.paket}` : ''}</div>
+          </div>
+          <button onClick={() => remove(p.email)} style={{ padding: '6px 11px', borderRadius: 8, background: 'var(--bg)', color: 'var(--muted)', border: '1px solid var(--border-md)', cursor: 'pointer', fontSize: '0.76rem', fontFamily: 'inherit', flexShrink: 0 }}>Entfernen</button>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -247,6 +359,7 @@ function LogsTab({ logs }: { logs: LogEntry[] }) {
 function UserModal({ user, onClose, onUpdate }: { user: AdminUser; onClose: () => void; onUpdate: (u: AdminUser) => void }) {
   const name = user.global_name || user.username || '?';
   const proj = user.project;
+  const [hasProject, setHasProject] = useState(!!proj);
   const [status, setStatus] = useState(proj?.status ?? 0);
   const [projName, setProjName] = useState(proj?.name || '');
   const [paket, setPaket] = useState(proj?.paket || '');
@@ -273,6 +386,7 @@ function UserModal({ user, onClose, onUpdate }: { user: AdminUser; onClose: () =
     if (r.ok) {
       const { proj: p } = await r.json() as { proj: { status: number; name?: string; paket?: string; note?: string } };
       onUpdate({ ...user, project: p as AdminUser['project'] });
+      setHasProject(true);
       setSavedOk(true);
       setTimeout(() => setSavedOk(false), 1600);
     }
@@ -320,23 +434,22 @@ function UserModal({ user, onClose, onUpdate }: { user: AdminUser; onClose: () =
           {/* Project section */}
           <div className="aum-section">
             <div className="aum-section-title">Projekt</div>
-            {!proj ? (
-              <div style={{ fontSize: '0.84rem', color: 'var(--dim)', padding: '10px 0' }}>Kein aktives Projekt.</div>
-            ) : (
-              <>
-                <div className="aum-status-row">
-                  {STATUS_LABELS_SHORT.map((lbl, i) => (
-                    <button key={lbl} className={`aum-status-btn${i === status ? ' active' : ''}`} style={i === status ? { background: STATUS_COLORS[i], color: '#fff', borderColor: STATUS_COLORS[i] } : {}} onClick={() => updateStatus(i)}>
-                      {lbl}
-                    </button>
-                  ))}
-                </div>
-                <div className="aum-field"><label>Projektname</label><input value={projName} onChange={e => setProjName(e.target.value)} placeholder="z.B. Firmenwebsite" /></div>
-                <div className="aum-field"><label>Paket</label><input value={paket} onChange={e => setPaket(e.target.value)} placeholder="z.B. Individuell" /></div>
-                <div className="aum-field"><label>Notiz (intern)</label><textarea value={note} onChange={e => setNote(e.target.value)} placeholder="Interne Notiz…" /></div>
-                <button className="aum-btn aum-btn-primary" onClick={saveProject} disabled={saving}>{saving ? '…' : savedOk ? 'Gespeichert ✓' : 'Speichern'}</button>
-              </>
+            {!hasProject && (
+              <div style={{ fontSize: '0.8rem', color: 'var(--dim)', padding: '2px 0 12px' }}>Noch kein Projekt — unten anlegen und zuweisen.</div>
             )}
+            {hasProject && (
+              <div className="aum-status-row">
+                {STATUS_LABELS_SHORT.map((lbl, i) => (
+                  <button key={lbl} className={`aum-status-btn${i === status ? ' active' : ''}`} style={i === status ? { background: STATUS_COLORS[i], color: '#fff', borderColor: STATUS_COLORS[i] } : {}} onClick={() => updateStatus(i)}>
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="aum-field"><label>Projektname</label><input value={projName} onChange={e => setProjName(e.target.value)} placeholder="z.B. Firmenwebsite" /></div>
+            <div className="aum-field"><label>Paket</label><input value={paket} onChange={e => setPaket(e.target.value)} placeholder="z.B. Individuell" /></div>
+            <div className="aum-field"><label>Notiz (intern)</label><textarea value={note} onChange={e => setNote(e.target.value)} placeholder="Interne Notiz…" /></div>
+            <button className="aum-btn aum-btn-primary" onClick={saveProject} disabled={saving}>{saving ? '…' : savedOk ? 'Gespeichert ✓' : hasProject ? 'Speichern' : 'Projekt anlegen'}</button>
           </div>
           {/* Documents section */}
           <div className="aum-section">
