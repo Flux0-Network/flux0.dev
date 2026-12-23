@@ -2,6 +2,7 @@
 
 import type { UserData } from '@/lib/types';
 import DiscordAvatar from '@/components/DiscordAvatar';
+import { useLang, type Lang } from '@/lib/i18n';
 
 interface Props {
   user: UserData;
@@ -9,27 +10,34 @@ interface Props {
 }
 
 export default function PanelVerbindungen({ user, userName }: Props) {
+  const { lang } = useLang();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <ConnectionCard
         icon="/flowwave-icon.png"
         name="FlowWave"
-        subtitle="Discord Bot Builder · pycord v2"
+        subtitle={lang === 'de' ? 'Discord Bot Builder · pycord v2' : 'Discord bot builder · pycord v2'}
         status="Open Beta"
         statusColor="#f59e0b"
         user={user}
         userName={userName}
-        note={<>Jetzt in der Open Beta verfügbar, öffne <a href="https://flowwave.app" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>flowwave.app</a> und leg los.</>}
+        lang={lang}
+        note={lang === 'de'
+          ? <>Jetzt in der Open Beta verfügbar, öffne <a href="https://flowwave.app" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>flowwave.app</a> und leg los.</>
+          : <>Now available in open beta — open <a href="https://flowwave.app" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>flowwave.app</a> and get started.</>}
       />
       <ConnectionCard
         icon="/lumaspace-icon.png"
         name="LumaSpace"
-        subtitle="KI-Produktivität · Collaboration · Workflows"
+        subtitle={lang === 'de' ? 'KI-Produktivität · Collaboration · Workflows' : 'AI productivity · collaboration · workflows'}
         status="Live"
         statusColor="#22c55e"
         user={user}
         userName={userName}
-        note={<>Öffne LumaSpace unter <a href="https://lumaspace.de/" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>lumaspace.de</a>, dein Flux0-Account ist bereits verknüpft.</>}
+        lang={lang}
+        note={lang === 'de'
+          ? <>Öffne LumaSpace unter <a href="https://lumaspace.de/" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>lumaspace.de</a>, dein Flux0-Account ist bereits verknüpft.</>
+          : <>Open LumaSpace at <a href="https://lumaspace.de/" target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>lumaspace.de</a> — your Flux0 account is already linked.</>}
       />
     </div>
   );
@@ -43,10 +51,11 @@ interface CardProps {
   statusColor: string;
   user: UserData;
   userName: string;
+  lang: Lang;
   note: React.ReactNode;
 }
 
-function ConnectionCard({ icon, name, subtitle, status, statusColor, user, userName, note }: CardProps) {
+function ConnectionCard({ icon, name, subtitle, status, statusColor, user, userName, lang, note }: CardProps) {
   return (
     <div style={{ border: '1px solid var(--border-md)', borderRadius: 14, padding: '20px', background: 'var(--surface)', display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -69,7 +78,7 @@ function ConnectionCard({ icon, name, subtitle, status, statusColor, user, userN
         </div>
         <span style={{ fontSize: '0.72rem', fontWeight: 600, padding: '3px 9px', borderRadius: 20, background: '#22c55e15', color: '#22c55e', display: 'flex', alignItems: 'center', gap: 5 }}>
           <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} />
-          Verbunden
+          {lang === 'de' ? 'Verbunden' : 'Connected'}
         </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: '10px 14px', background: 'rgba(255,255,255,.04)', borderRadius: 8, fontSize: '0.82rem', color: 'var(--muted)', lineHeight: 1.5 }}>
