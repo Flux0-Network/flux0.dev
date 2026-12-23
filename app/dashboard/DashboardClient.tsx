@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { UserData, ProjectData, DocItem, Ticket, AdminUser } from '@/lib/types';
 import DiscordAvatar from '@/components/DiscordAvatar';
+import { useLang } from '@/lib/i18n';
+import LangToggle from '@/components/LangToggle';
 import TopBar from './TopBar';
 import Sidebar from './Sidebar';
 import CommandPalette from './CommandPalette';
@@ -38,6 +40,7 @@ export interface HubStats {
 }
 
 export default function DashboardClient() {
+  const { lang } = useLang();
   const [view, setView] = useState<View>('loading');
   const [user, setUser] = useState<UserData | null>(null);
   const [project, setProject] = useState<ProjectData | null>(null);
@@ -61,14 +64,7 @@ export default function DashboardClient() {
 
     // URL error from OAuth callback
     const urlError = new URLSearchParams(window.location.search).get('error');
-    if (urlError) {
-      const ERRORS: Record<string, string> = {
-        cancelled: 'Login abgebrochen.',
-        token: 'Discord hat keinen gültigen Token zurückgegeben.',
-        server: 'Interner Fehler beim Login.',
-      };
-      setErrorMsg(ERRORS[urlError] || 'Unbekannter Fehler.');
-    }
+    if (urlError) setErrorMsg(urlError);
 
     // Restore last active panel
     try {
@@ -164,23 +160,34 @@ export default function DashboardClient() {
   if (view === 'loading') {
     return (
       <div className="dash-app" style={{ alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ color: 'var(--dim)', fontSize: '0.9rem' }}>Wird geladen…</div>
+        <div style={{ color: 'var(--dim)', fontSize: '0.9rem' }}>{lang === 'de' ? 'Wird geladen…' : 'Loading…'}</div>
       </div>
     );
   }
 
   if (view === 'login') {
+    const ERRORS: Record<string, { de: string; en: string }> = {
+      cancelled: { de: 'Login abgebrochen.', en: 'Login cancelled.' },
+      token: { de: 'Discord hat keinen gültigen Token zurückgegeben.', en: 'Discord did not return a valid token.' },
+      server: { de: 'Interner Fehler beim Login.', en: 'Internal error during login.' },
+    };
+    const errorText = errorMsg ? (ERRORS[errorMsg]?.[lang] ?? (lang === 'de' ? 'Unbekannter Fehler.' : 'Unknown error.')) : null;
     return (
       <div className="dash-app" style={{ alignItems: 'center', justifyContent: 'center' }}>
-        {errorMsg && (
+        <div style={{ position: 'absolute', top: 18, right: 18 }}><LangToggle /></div>
+        {errorText && (
           <div style={{ marginBottom: 16, padding: '10px 16px', background: 'rgba(245,158,11,.1)', border: '1px solid #f59e0b', borderRadius: 10, color: '#f59e0b', fontSize: '0.85rem', maxWidth: 400, textAlign: 'center' }}>
-            {errorMsg}
+            {errorText}
           </div>
         )}
         <div className="dash-login-card">
           <img src="/flux-logo.png" alt="Flux Network" style={{ height: 26, width: 'auto', marginBottom: 24 }} />
-          <h2 style={{ marginBottom: 6 }}>Anmelden</h2>
-          <p style={{ marginBottom: 20 }}>Early Access &amp; Beta-Releases, für alle die eingeloggt sind.</p>
+          <h2 style={{ marginBottom: 6 }}>{lang === 'de' ? 'Anmelden' : 'Sign in'}</h2>
+          <p style={{ marginBottom: 20 }}>
+            {lang === 'de'
+              ? 'Early Access & Beta-Releases, für alle die eingeloggt sind.'
+              : 'Early access & beta releases, for everyone who is signed in.'}
+          </p>
 
           {/* Email form */}
           <form onSubmit={handleEmailLogin} style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%' }}>
@@ -195,7 +202,7 @@ export default function DashboardClient() {
             />
             <input
               type="password"
-              placeholder="Passwort (min. 6 Zeichen)"
+              placeholder={lang === 'de' ? 'Passwort (min. 6 Zeichen)' : 'Password (min. 6 characters)'}
               value={passVal}
               onChange={e => setPassVal(e.target.value)}
               required
@@ -206,18 +213,20 @@ export default function DashboardClient() {
               <div style={{ fontSize: '0.78rem', color: '#f87171', textAlign: 'center' }}>{emailErr}</div>
             )}
             <button type="submit" className="dash-login-email-btn" disabled={emailStatus === 'loading'}>
-              {emailStatus === 'loading' ? 'Wird geladen…' : 'Anmelden / Registrieren →'}
+              {emailStatus === 'loading'
+                ? (lang === 'de' ? 'Wird geladen…' : 'Loading…')
+                : (lang === 'de' ? 'Anmelden / Registrieren →' : 'Sign in / Register →')}
             </button>
           </form>
 
-          <div className="dash-login-divider"><span>oder</span></div>
+          <div className="dash-login-divider"><span>{lang === 'de' ? 'oder' : 'or'}</span></div>
 
           <a href={DISCORD_AUTH_URL} className="btn-discord">
             <DiscordIcon size={18} />
-            Mit Discord einloggen
+            {lang === 'de' ? 'Mit Discord einloggen' : 'Sign in with Discord'}
           </a>
           <p style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 16, textAlign: 'center' }}>
-            Neue Email-Adresse? Konto wird automatisch erstellt.
+            {lang === 'de' ? 'Neue Email-Adresse? Konto wird automatisch erstellt.' : 'New email address? An account is created automatically.'}
           </p>
         </div>
       </div>
@@ -237,10 +246,10 @@ export default function DashboardClient() {
         <button
           className="dash-mobile-search"
           onClick={() => window.dispatchEvent(new Event('flux0-open-cmdk'))}
-          aria-label="Befehle suchen"
+          aria-label={lang === 'de' ? 'Befehle suchen' : 'Search commands'}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4-4" /></svg>
-          <span>Suchen…</span>
+          <span>{lang === 'de' ? 'Suchen…' : 'Search…'}</span>
         </button>
         <div className="dash-mobile-avatar">
           <DiscordAvatar id={user.id} avatar={user.avatar} username={userName} size={60} style={{ width: '100%', height: '100%' }} />
@@ -252,7 +261,7 @@ export default function DashboardClient() {
         <button
           className="dash-fab"
           onClick={() => setMobileMenuOpen(true)}
-          aria-label="Menü öffnen"
+          aria-label={lang === 'de' ? 'Menü öffnen' : 'Open menu'}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             <line x1="3" y1="8" x2="21" y2="8" />
@@ -290,28 +299,28 @@ export default function DashboardClient() {
             />
           </div>
           <div className={`dash-panel${activePanel === 'projekt' ? ' active' : ''}`}>
-            <div className="dash-panel-title">Mein Projekt</div>
-            <p className="dash-panel-sub">Status und Fortschritt deines aktuellen Projekts.</p>
+            <div className="dash-panel-title">{lang === 'de' ? 'Mein Projekt' : 'My project'}</div>
+            <p className="dash-panel-sub">{lang === 'de' ? 'Status und Fortschritt deines aktuellen Projekts.' : 'Status and progress of your current project.'}</p>
             <PanelProjekt project={project} />
           </div>
           <div className={`dash-panel${activePanel === 'anfrage' ? ' active' : ''}`}>
-            <div className="dash-panel-title">Neue Anfrage</div>
-            <p className="dash-panel-sub">Erzähl uns von deinem Vorhaben — wir melden uns innerhalb von 24 Stunden.</p>
+            <div className="dash-panel-title">{lang === 'de' ? 'Neue Anfrage' : 'New request'}</div>
+            <p className="dash-panel-sub">{lang === 'de' ? 'Erzähl uns von deinem Vorhaben — wir melden uns innerhalb von 24 Stunden.' : 'Tell us about your idea — we get back to you within 24 hours.'}</p>
             <PanelAnfrage />
           </div>
           <div className={`dash-panel${activePanel === 'dokumente' ? ' active' : ''}`}>
-            <div className="dash-panel-title">Dokumente</div>
-            <p className="dash-panel-sub">Angebote, Rechnungen und Verträge an einem Ort.</p>
+            <div className="dash-panel-title">{lang === 'de' ? 'Dokumente' : 'Documents'}</div>
+            <p className="dash-panel-sub">{lang === 'de' ? 'Angebote, Rechnungen und Verträge an einem Ort.' : 'Quotes, invoices and contracts in one place.'}</p>
             <PanelDokumente docs={docs} />
           </div>
           <div className={`dash-panel${activePanel === 'support' ? ' active' : ''}`}>
             <div className="dash-panel-title">Support</div>
-            <p className="dash-panel-sub">Stell eine Frage oder verfolge den Status deiner Tickets.</p>
+            <p className="dash-panel-sub">{lang === 'de' ? 'Stell eine Frage oder verfolge den Status deiner Tickets.' : 'Ask a question or track the status of your tickets.'}</p>
             <PanelSupport tickets={tickets} onTicketAdded={t => setTickets(prev => [t, ...prev])} />
           </div>
           <div className={`dash-panel${activePanel === 'verbindungen' ? ' active' : ''}`}>
-            <div className="dash-panel-title">Verbindungen</div>
-            <p className="dash-panel-sub">Verbinde deine Produkte mit dem Hub und behalte alles im Blick.</p>
+            <div className="dash-panel-title">{lang === 'de' ? 'Verbindungen' : 'Connections'}</div>
+            <p className="dash-panel-sub">{lang === 'de' ? 'Verbinde deine Produkte mit dem Hub und behalte alles im Blick.' : 'Connect your products to the Hub and keep an eye on everything.'}</p>
             <PanelVerbindungen user={user} userName={userName} />
           </div>
           <div className={`dash-panel${activePanel === 'docs' ? ' active' : ''}`}>
