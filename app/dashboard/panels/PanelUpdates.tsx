@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import { UPDATES, ogUrl, type Update } from '@/app/(landing)/changelog/updates-data';
+import { useLang } from '@/lib/i18n';
 
 const PRODUCT_COLOR: Record<string, string> = {
   Vreo: '#a78bfa', Vex0: '#60a5fa', LumaSpace: '#fbbf24', FlowWave: '#4ade80', Vylder: '#f97316', Flux0: '#6d4aff',
 };
 
 function UpdateItem({ u, open }: { u: Update; open: boolean }) {
+  const { lang } = useLang();
   const [copied, setCopied] = useState(false);
 
   async function copyLink(e: React.MouseEvent) {
@@ -43,13 +45,13 @@ function UpdateItem({ u, open }: { u: Update; open: boolean }) {
         <div className="dpanel-update-actions">
           <a className="dpanel-update-link" href={`/changelog/${u.slug}`} target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
-            Öffnen
+            {lang === 'de' ? 'Öffnen' : 'Open'}
           </a>
           <button className="dpanel-update-link" onClick={copyLink}>
             {copied ? (
-              <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>Kopiert</>
+              <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>{lang === 'de' ? 'Kopiert' : 'Copied'}</>
             ) : (
-              <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>Link kopieren</>
+              <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>{lang === 'de' ? 'Link kopieren' : 'Copy link'}</>
             )}
           </button>
         </div>
@@ -59,10 +61,11 @@ function UpdateItem({ u, open }: { u: Update; open: boolean }) {
 }
 
 export default function PanelUpdates() {
+  const { lang } = useLang();
   return (
     <>
       <div className="dash-panel-title">Updates</div>
-      <p className="dash-panel-sub">Alle Releases, Features und Fixes aus dem Flux0-Ökosystem.</p>
+      <p className="dash-panel-sub">{lang === 'de' ? 'Alle Releases, Features und Fixes aus dem Flux0-Ökosystem.' : 'All releases, features and fixes from the Flux0 ecosystem.'}</p>
 
       <div className="dpanel-updates">
         {UPDATES.map((u, i) => (
