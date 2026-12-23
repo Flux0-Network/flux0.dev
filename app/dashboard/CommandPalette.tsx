@@ -2,6 +2,13 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import type { PanelId } from './DashboardClient';
+import { useLang } from '@/lib/i18n';
+
+const GROUP_LABELS: Record<string, { de: string; en: string }> = {
+  Produkte: { de: 'Produkte', en: 'Products' },
+  Navigation: { de: 'Navigation', en: 'Navigation' },
+  Aktionen: { de: 'Aktionen', en: 'Actions' },
+};
 
 interface CmdItem {
   id: string;
@@ -34,16 +41,16 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
 const ICON_DISCORD = <path d="M19 5a16 16 0 0 0-4-1l-.3.6a12 12 0 0 1 3.5 1.8A14 14 0 0 0 6 5.4 12 12 0 0 1 9.3 4.6L9 4a16 16 0 0 0-4 1C2.5 8.7 2 12.3 2.2 15.8A16 16 0 0 0 7 18l.6-1a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 9.2 0l.4.3a10 10 0 0 1-1.6.8l.6 1a16 16 0 0 0 4.8-2.2C22 12.3 21.5 8.7 19 5zM9 14c-.7 0-1.3-.7-1.3-1.5S8.3 11 9 11s1.3.7 1.3 1.5S9.7 14 9 14zm6 0c-.7 0-1.3-.7-1.3-1.5S14.3 11 15 11s1.3.7 1.3 1.5S15.7 14 15 14z" strokeLinejoin="round" />;
 const ICON_LOGOUT = <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" strokeLinecap="round" strokeLinejoin="round" /><polyline points="16 17 21 12 16 7" strokeLinecap="round" strokeLinejoin="round" /><line x1="21" y1="12" x2="9" y2="12" strokeLinecap="round" /></>;
 
-const PANELS: { id: PanelId; label: string }[] = [
-  { id: 'uebersicht', label: 'Übersicht' },
-  { id: 'projekt', label: 'Mein Projekt' },
-  { id: 'anfrage', label: 'Neue Anfrage' },
-  { id: 'dokumente', label: 'Dokumente' },
-  { id: 'support', label: 'Support' },
-  { id: 'verbindungen', label: 'Verbindungen' },
-  { id: 'docs', label: 'Docs' },
-  { id: 'store', label: 'Store' },
-  { id: 'updates', label: 'Updates' },
+const PANELS: { id: PanelId; label: { de: string; en: string } }[] = [
+  { id: 'uebersicht', label: { de: 'Übersicht', en: 'Overview' } },
+  { id: 'projekt', label: { de: 'Mein Projekt', en: 'My project' } },
+  { id: 'anfrage', label: { de: 'Neue Anfrage', en: 'New request' } },
+  { id: 'dokumente', label: { de: 'Dokumente', en: 'Documents' } },
+  { id: 'support', label: { de: 'Support', en: 'Support' } },
+  { id: 'verbindungen', label: { de: 'Verbindungen', en: 'Connections' } },
+  { id: 'docs', label: { de: 'Docs', en: 'Docs' } },
+  { id: 'store', label: { de: 'Store', en: 'Store' } },
+  { id: 'updates', label: { de: 'Updates', en: 'Updates' } },
 ];
 
 const PRODUCTS = [
@@ -55,6 +62,7 @@ const PRODUCTS = [
 ];
 
 export default function CommandPalette({ isAdmin, onNavigate }: Props) {
+  const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [sel, setSel] = useState(0);
@@ -62,10 +70,10 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
 
   const items = useMemo<CmdItem[]>(() => {
     const panels = [...PANELS];
-    if (isAdmin) panels.push({ id: 'admin', label: 'Admin' });
+    if (isAdmin) panels.push({ id: 'admin', label: { de: 'Admin', en: 'Admin' } });
     const nav: CmdItem[] = panels.map((p) => ({
       id: `nav-${p.id}`,
-      label: p.label,
+      label: p.label[lang],
       group: 'Navigation',
       svg: NAV_ICONS[p.id],
       run: () => { onNavigate(p.id); setOpen(false); },
@@ -75,7 +83,7 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
       label: p.name,
       group: 'Produkte',
       icon: p.icon,
-      hint: p.url ? 'Öffnen' : 'Verbindungen',
+      hint: p.url ? (lang === 'de' ? 'Öffnen' : 'Open') : (lang === 'de' ? 'Verbindungen' : 'Connections'),
       run: () => {
         if (p.url) window.open(p.url, '_blank', 'noopener');
         else onNavigate('verbindungen');
@@ -83,17 +91,17 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
       },
     }));
     const actions: CmdItem[] = [
-      { id: 'act-discord', label: 'Community (Discord) öffnen', group: 'Aktionen', svg: ICON_DISCORD, run: () => { window.open('https://discord.gg/D9GwqWpwHT', '_blank', 'noopener'); setOpen(false); } },
-      { id: 'act-logout', label: 'Ausloggen', group: 'Aktionen', svg: ICON_LOGOUT, run: () => { window.location.href = '/api/logout'; } },
+      { id: 'act-discord', label: lang === 'de' ? 'Community (Discord) öffnen' : 'Open community (Discord)', group: 'Aktionen', svg: ICON_DISCORD, run: () => { window.open('https://discord.gg/D9GwqWpwHT', '_blank', 'noopener'); setOpen(false); } },
+      { id: 'act-logout', label: lang === 'de' ? 'Ausloggen' : 'Log out', group: 'Aktionen', svg: ICON_LOGOUT, run: () => { window.location.href = '/api/logout'; } },
     ];
     return [...prod, ...nav, ...actions];
-  }, [isAdmin, onNavigate]);
+  }, [isAdmin, onNavigate, lang]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
-    return items.filter((it) => it.label.toLowerCase().includes(q) || it.group.toLowerCase().includes(q));
-  }, [items, query]);
+    return items.filter((it) => it.label.toLowerCase().includes(q) || (GROUP_LABELS[it.group]?.[lang] || it.group).toLowerCase().includes(q));
+  }, [items, query, lang]);
 
   // Global shortcut: Cmd/Ctrl+K, and open via custom event (e.g. a topbar button)
   useEffect(() => {
@@ -140,7 +148,7 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
 
   return (
     <div className="cmdk-overlay" onMouseDown={() => setOpen(false)}>
-      <div className="cmdk" role="dialog" aria-label="Befehle" onMouseDown={(e) => e.stopPropagation()}>
+      <div className="cmdk" role="dialog" aria-label={lang === 'de' ? 'Befehle' : 'Commands'} onMouseDown={(e) => e.stopPropagation()}>
         <div className="cmdk-search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4-4" /></svg>
           <input
@@ -148,20 +156,20 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
-            placeholder="Produkt öffnen oder Befehl suchen…"
-            aria-label="Suche"
+            placeholder={lang === 'de' ? 'Produkt öffnen oder Befehl suchen…' : 'Open a product or search a command…'}
+            aria-label={lang === 'de' ? 'Suche' : 'Search'}
           />
           <span className="cmdk-esc">esc</span>
         </div>
 
         <div className="cmdk-list">
-          {filtered.length === 0 && <div className="cmdk-empty">Keine Treffer</div>}
+          {filtered.length === 0 && <div className="cmdk-empty">{lang === 'de' ? 'Keine Treffer' : 'No results'}</div>}
           {groups.map((g) => {
             const inGroup = filtered.filter((it) => it.group === g);
             if (inGroup.length === 0) return null;
             return (
               <div key={g} className="cmdk-group">
-                <div className="cmdk-group-label">{g}</div>
+                <div className="cmdk-group-label">{GROUP_LABELS[g]?.[lang] || g}</div>
                 {inGroup.map((it) => {
                   idx += 1;
                   const active = idx === sel;
@@ -190,9 +198,9 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
         </div>
 
         <div className="cmdk-foot">
-          <span><span className="cmdk-k">↑↓</span> navigieren</span>
-          <span><span className="cmdk-k">↵</span> öffnen</span>
-          <span className="cmdk-foot-right"><span className="cmdk-k">⌘</span><span className="cmdk-k">K</span> überall</span>
+          <span><span className="cmdk-k">↑↓</span> {lang === 'de' ? 'navigieren' : 'navigate'}</span>
+          <span><span className="cmdk-k">↵</span> {lang === 'de' ? 'öffnen' : 'open'}</span>
+          <span className="cmdk-foot-right"><span className="cmdk-k">⌘</span><span className="cmdk-k">K</span> {lang === 'de' ? 'überall' : 'anywhere'}</span>
         </div>
       </div>
     </div>
