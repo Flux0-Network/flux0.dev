@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLang } from '@/lib/i18n';
+import LangToggle from '@/components/LangToggle';
 
 interface MeData {
   id: string;
@@ -13,9 +15,9 @@ interface MeData {
 
 type ThemePref = 'light' | 'dark' | 'system';
 
-const NAV_LINKS = [
-  { href: '#produkte',                        label: 'Produkte'  },
-  { href: 'https://discord.gg/flux-network',  label: 'Community', external: true },
+const NAV_LINKS: { href: string; label: { de: string; en: string }; external?: boolean }[] = [
+  { href: '#produkte',                        label: { de: 'Produkte', en: 'Products' } },
+  { href: 'https://discord.gg/flux-network',  label: { de: 'Community', en: 'Community' }, external: true },
 ];
 
 function SunIcon() {
@@ -91,6 +93,7 @@ function ThemeToggle() {
 }
 
 export default function Navbar() {
+  const { lang } = useLang();
   const [user, setUser]         = useState<MeData | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -142,11 +145,11 @@ export default function Navbar() {
             link.external ? (
               <a key={link.href} href={link.href} target="_blank" rel="noopener"
                 className="site-header-link">
-                {link.label}
+                {link.label[lang]}
               </a>
             ) : (
               <Link key={link.href} href={link.href} className="site-header-link">
-                {link.label}
+                {link.label[lang]}
               </Link>
             )
           )}
@@ -154,6 +157,7 @@ export default function Navbar() {
 
         {/* ── Right: Theme + Login + Hamburger ──── */}
         <div className="site-header-right">
+          <LangToggle />
           <ThemeToggle />
 
           {user ? (
@@ -211,17 +215,17 @@ export default function Navbar() {
             link.external ? (
               <a key={link.href} href={link.href} target="_blank" rel="noopener"
                 className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-                {link.label}
+                {link.label[lang]}
               </a>
             ) : link.href.startsWith('#') ? (
               <a key={link.href} href={link.href}
                 className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-                {link.label}
+                {link.label[lang]}
               </a>
             ) : (
               <Link key={link.href} href={link.href}
                 className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-                {link.label}
+                {link.label[lang]}
               </Link>
             )
           )}

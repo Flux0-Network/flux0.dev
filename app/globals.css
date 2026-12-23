@@ -471,3 +471,34 @@ a {
 .dpanel-update-link { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--fg); background: var(--bg); border: 1px solid var(--border-md); border-radius: 9px; padding: 7px 12px; cursor: pointer; text-decoration: none; transition: border-color .15s, color .15s, background .15s; }
 .dpanel-update-link:hover { border-color: #6d4aff; color: #6d4aff; }
 .dpanel-update-link svg { width: 15px; height: 15px; }
+
+/* ── Language toggle (DE/EN) — dashboard ── */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 3px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.lang-btn {
+  height: 24px;
+  min-width: 26px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+.lang-btn--active { background: var(--surface); color: var(--fg); }
+.lang-btn:not(.lang-btn--active):hover { color: var(--fg); }

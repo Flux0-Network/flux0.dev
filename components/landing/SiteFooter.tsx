@@ -1,4 +1,9 @@
+'use client';
+
+import { useLang } from '@/lib/i18n';
+
 export default function SiteFooter() {
+  const { lang } = useLang();
   return (
     <footer className="footer">
       <div className="container">
@@ -10,7 +15,11 @@ export default function SiteFooter() {
               <img src="/logo1.png" alt="Flux Network" className="footer-logo-img" />
             </a>
             <p className="footer-tagline">
-              Professionelle Webseiten &amp; digitale Produkte.<br />Gebaut von Flux Network.
+              {lang === 'de' ? (
+                <>Professionelle Webseiten &amp; digitale Produkte.<br />Gebaut von Flux Network.</>
+              ) : (
+                <>Professional websites &amp; digital products.<br />Built by Flux Network.</>
+              )}
             </p>
             <div className="footer-socials">
               <a href="https://discord.gg/D9GwqWpwHT" target="_blank" rel="noopener" aria-label="Discord">
@@ -27,7 +36,7 @@ export default function SiteFooter() {
 
           {/* Produkte */}
           <div className="footer-col">
-            <div className="footer-col-title">Produkte</div>
+            <div className="footer-col-title">{lang === 'de' ? 'Produkte' : 'Products'}</div>
             <ul className="footer-links">
               <li><a href="https://lumaspace.de/" target="_blank" rel="noopener">LumaSpace</a></li>
               <li><a href="https://flowwave.app" target="_blank" rel="noopener">FlowWave</a></li>
@@ -42,10 +51,10 @@ export default function SiteFooter() {
             <ul className="footer-links">
               <li><a href="/dashboard">Store</a></li>
               <li><a href="/community">Community</a></li>
-              <li><a href="/dashboard">Dokumentation</a></li>
+              <li><a href="/dashboard">{lang === 'de' ? 'Dokumentation' : 'Documentation'}</a></li>
               <li><a href="/dashboard">Dashboard</a></li>
-              <li><a href="/impressum">Impressum</a></li>
-              <li><a href="/datenschutz">Datenschutz</a></li>
+              <li><a href="/impressum">{lang === 'de' ? 'Impressum' : 'Legal notice'}</a></li>
+              <li><a href="/datenschutz">{lang === 'de' ? 'Datenschutz' : 'Privacy policy'}</a></li>
             </ul>
           </div>
         </div>
