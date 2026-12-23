@@ -1,16 +1,20 @@
 'use client';
 
 import type { DocItem } from '@/lib/types';
+import { useLang } from '@/lib/i18n';
 
 interface Props {
   docs: DocItem[];
 }
 
 export default function PanelDokumente({ docs }: Props) {
+  const { lang } = useLang();
   if (!docs.length) {
     return (
       <div style={{ color: 'var(--dim)', fontSize: '0.88rem', padding: '24px 0' }}>
-        Noch keine Dokumente vorhanden. Dokumente werden von uns hinzugefügt, z.B. Angebote, Rechnungen oder Verträge.
+        {lang === 'de'
+          ? 'Noch keine Dokumente vorhanden. Dokumente werden von uns hinzugefügt, z.B. Angebote, Rechnungen oder Verträge.'
+          : 'No documents yet. We add documents for you, e.g. quotes, invoices or contracts.'}
       </div>
     );
   }
