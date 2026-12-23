@@ -1,9 +1,10 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import type { PanelId } from '../DashboardClient';
 
 const PLUGINS = [
-  { name: 'PrismLobby', tag: 'Verfügbar', cls: 'live', desc: 'Lobby-Management für PaperMC: Bereiche, Spieler-Routing und flexible Konfiguration.', href: 'https://modrinth.com/plugin/prismlobby', meta: '147 Downloads · Modrinth' },
+  { name: 'PrismLobby', slug: 'prismlobby', tag: 'Verfügbar', cls: 'live', desc: 'Lobby-Management für PaperMC: Bereiche, Spieler-Routing und flexible Konfiguration.', href: 'https://modrinth.com/plugin/prismlobby', meta: 'Modrinth' },
   { name: 'PrismEconomy', tag: 'Bald', cls: 'soon', desc: 'Wirtschaftssystem: Währung, Shops, Transaktionen und eine vollständige Economy-API.', href: '', meta: 'PaperMC · 1.21' },
   { name: 'PrismQuests', tag: 'Bald', cls: 'soon', desc: 'Quest-System: erstelle Quests, Belohnungen und Fortschritte für deine Spieler.', href: '', meta: 'PaperMC · 1.21' },
   { name: 'PrismTeam', tag: 'Bald', cls: 'soon', desc: 'Team-Management: Teams gründen, Mitglieder einladen und gemeinsam Ziele verfolgen.', href: '', meta: 'PaperMC · 1.21' },
@@ -12,6 +13,22 @@ const PLUGINS = [
 ];
 
 export default function PanelStore({ onNavigate }: { onNavigate: (p: PanelId) => void }) {
+  const [downloads, setDownloads] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    PLUGINS.forEach((p) => {
+      if (!p.slug) return;
+      fetch(`/api/modrinth?slug=${p.slug}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { downloads?: number | null } | null) => {
+          if (d && typeof d.downloads === 'number') {
+            setDownloads((s) => ({ ...s, [p.slug!]: d.downloads! }));
+          }
+        })
+        .catch(() => {});
+    });
+  }, []);
+
   return (
     <>
       <div className="dash-panel-title">Store</div>
@@ -43,7 +60,11 @@ export default function PanelStore({ onNavigate }: { onNavigate: (p: PanelId) =>
               <span className={`dpanel-badge ${p.cls}`}>{p.tag}</span>
             </div>
             <b className="dpanel-store-name">{p.name}</b>
-            <span className="dpanel-store-cat">{p.meta}</span>
+            <span className="dpanel-store-cat">
+              {p.slug && downloads[p.slug] !== undefined
+                ? `${downloads[p.slug].toLocaleString('de-DE')} Downloads · Modrinth`
+                : p.meta}
+            </span>
             <span className="dpanel-store-desc">{p.desc}</span>
           </a>
         ))}
