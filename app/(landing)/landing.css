@@ -1614,3 +1614,76 @@ a { color: inherit; }
   box-shadow: none;
 }
 [data-theme="dark"] .lang-btn:not(.lang-btn--active):hover { color: rgba(255,255,255,0.75); }
+
+/* ── Partner-Strip (Logo-Marquee) ───────────────── */
+.partner-strip {
+  padding: clamp(3rem, 8vh, 5.5rem) 0;
+  border-top: 1px solid var(--b1);
+  border-bottom: 1px solid var(--b1);
+  background: var(--bg);
+  overflow: hidden;
+}
+.partner-head {
+  text-align: center;
+  margin: 0 auto clamp(1.8rem, 4vw, 2.75rem);
+  padding: 0 var(--gutter);
+}
+.partner-eyebrow {
+  display: inline-block;
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--t2);
+}
+.partner-sub {
+  margin-top: 0.6rem;
+  font-size: clamp(0.92rem, 2vw, 1.1rem);
+  color: var(--muted);
+}
+.partner-marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.partner-track {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding-right: clamp(2.5rem, 6vw, 5rem);
+  animation: partnerScroll 30s linear infinite;
+  will-change: transform;
+}
+@keyframes partnerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+.partner-marquee:hover .partner-track { animation-play-state: paused; }
+.partner-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--t1);
+  opacity: 0.5;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.partner-item:hover { opacity: 1; transform: translateY(-1px); }
+.partner-glyph {
+  width: 0.95em;
+  height: 0.95em;
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-track { animation: none; }
+  .partner-marquee { overflow-x: auto; }
+}
