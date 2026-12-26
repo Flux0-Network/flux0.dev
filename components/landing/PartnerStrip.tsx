@@ -22,23 +22,6 @@ export default function PartnerStrip() {
   const { lang } = useLang();
   const t = (de: string, en: string) => (lang === 'de' ? de : en);
 
-  // Repeat so the marquee is well-filled; a second identical group makes the loop seamless.
-  const group = Array.from({ length: 5 }).flatMap(() => PARTNERS);
-
-  const Item = ({ p, i }: { p: Partner; i: number }) => (
-    <a
-      key={i}
-      href={p.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="partner-item"
-      aria-label={p.name}
-    >
-      <DiscordMark />
-      <span>{p.name}</span>
-    </a>
-  );
-
   return (
     <section className="partner-strip" aria-label={t('Partner', 'Partners')}>
       <div className="partner-head">
@@ -48,17 +31,20 @@ export default function PartnerStrip() {
         </p>
       </div>
 
-      <div className="partner-marquee">
-        <div className="partner-track" aria-hidden="false">
-          {group.map((p, i) => (
-            <Item key={`a-${i}`} p={p} i={i} />
-          ))}
-        </div>
-        <div className="partner-track" aria-hidden="true">
-          {group.map((p, i) => (
-            <Item key={`b-${i}`} p={p} i={i} />
-          ))}
-        </div>
+      <div className="partner-row">
+        {PARTNERS.map((p) => (
+          <a
+            key={p.name}
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="partner-item"
+            aria-label={p.name}
+          >
+            <DiscordMark />
+            <span>{p.name}</span>
+          </a>
+        ))}
       </div>
     </section>
   );
