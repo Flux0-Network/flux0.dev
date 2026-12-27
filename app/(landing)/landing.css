@@ -1664,9 +1664,3 @@ a { color: inherit; }
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .partner-item:hover { opacity: 1; transform: translateY(-1px); }
-.partner-glyph {
-  width: 0.95em;
-  height: 0.95em;
-  flex: 0 0 auto;
-  opacity: 0.85;
-}
