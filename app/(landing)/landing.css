@@ -1676,3 +1676,36 @@ a { color: inherit; }
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
   flex-shrink: 0;
 }
+
+/* ── Netzwerk-Zahlen (aggregiert, oeffentlich) ──── */
+.netstats {
+  border-top: 1px solid var(--b1);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.netstats-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(3rem, 12vw, 8rem);
+  text-align: center;
+}
+.netstat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.netstat-val {
+  font-family: var(--fd);
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.netstat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t2);
+}

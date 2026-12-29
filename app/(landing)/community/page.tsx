@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import SiteFooter from '@/components/landing/SiteFooter';
 import PartnerStrip from '@/components/landing/PartnerStrip';
 import CommunityHero from '@/components/landing/CommunityHero';
+import NetworkStats from '@/components/landing/NetworkStats';
 import CookieNotice from '@/components/landing/CookieNotice';
 import DiscordStats from '@/components/landing/DiscordStats';
 
@@ -56,6 +57,8 @@ export default function CommunityPage() {
 
       {/* HERO */}
       <CommunityHero />
+
+      <NetworkStats />
 
       {/* DISCORD */}
       <section className="comm-section">
