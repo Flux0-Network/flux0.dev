@@ -41,7 +41,7 @@ export default function DatenschutzPage() {
                 Sandbrink 7<br />
                 31558 Hagenburg<br />
                 Deutschland<br />
-                E-Mail: <a href="mailto:flux0@gmx.de" className="impressum-link">flux0@gmx.de</a>
+                E-Mail: <a href="mailto:support@flux0.dev" className="impressum-link">support@flux0.dev</a>
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export default function DatenschutzPage() {
               </p>
               <p style={{ marginTop: '12px' }}>
                 Zur Ausubung Ihrer Rechte wenden Sie sich bitte an:{' '}
-                <a href="mailto:flux0@gmx.de" className="impressum-link">flux0@gmx.de</a>
+                <a href="mailto:support@flux0.dev" className="impressum-link">support@flux0.dev</a>
               </p>
               <p style={{ marginTop: '12px' }}>
                 Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehorde uber die
@@ -158,12 +158,22 @@ export default function DatenschutzPage() {
                   Datenschutzerklarung von Vercel
                 </a>.
               </p>
+              <p style={{ marginTop: '12px' }}>
+                Für unsere E-Mail-Kommunikation nutzen wir <strong>Zoho Mail</strong> der Zoho
+                Corporation B.V. (Beneluxlaan 4B, 3527 HT Utrecht, Niederlande). Wenn Sie uns per
+                E-Mail kontaktieren, werden Ihre Nachricht und Ihre Kontaktdaten auf Servern von Zoho
+                im Rechenzentrum in der EU gespeichert und nur zur Bearbeitung Ihrer Anfrage
+                verwendet (Art. 6 Abs. 1 lit. b und f DSGVO). Details entnehmen Sie der{' '}
+                <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener" className="impressum-link">
+                  Datenschutzerklärung von Zoho
+                </a>.
+              </p>
             </div>
 
             <div className="impressum-block">
               <h2>9. Aktualitat und Anderung dieser Datenschutzerklarung</h2>
               <p>
-                Diese Datenschutzerklarung ist aktuell gultig und hat den Stand Oktober 2026. Durch die
+                Diese Datenschutzerklarung ist aktuell gultig und hat den Stand Dezember 2026. Durch die
                 Weiterentwicklung unserer Website und Angebote oder aufgrund geanderte gesetzlicher bzw.
                 behordlicher Vorgaben kann es notwendig werden, diese Datenschutzerklarung zu andern.
               </p>
