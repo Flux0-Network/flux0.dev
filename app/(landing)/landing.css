@@ -1664,3 +1664,42 @@ a { color: inherit; }
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .partner-item:hover { opacity: 1; transform: translateY(-1px); }
+
+/* ── Discord-Card: Live-Stats ───────────────────── */
+.discord-card-stats {
+  display: flex;
+  gap: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+.discord-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.discord-stat-val {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.discord-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t2);
+}
+.discord-stat-online .discord-stat-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.discord-stat-online .discord-stat-val::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grün);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.55);
+  flex-shrink: 0;
+}

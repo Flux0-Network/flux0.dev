@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import SiteFooter from '@/components/landing/SiteFooter';
+import PartnerStrip from '@/components/landing/PartnerStrip';
 import CookieNotice from '@/components/landing/CookieNotice';
 import DiscordStats from '@/components/landing/DiscordStats';
-import CopyButton from '@/components/landing/CopyButton';
 
 export const metadata: Metadata = {
   title: 'Community, Flux Network',
-  description: 'Werde Teil der Flux Network Community, Discord, Minecraft Server und mehr.',
+  description: 'Werde Teil der Flux Network Community, Discord, Gaming, Entwicklung und mehr.',
 };
 
 const TOPICS = [
@@ -26,7 +26,7 @@ const TOPICS = [
     color: { bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.2)', text: '#16a34a' },
     icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 7h4M6 11h2"/></svg>,
     title: 'Gaming',
-    text: 'Minecraft, Valorant, weitere Games, organisierte Sessions, Server-Updates und alles rund ums Zocken in der Community.',
+    text: 'Minecraft, Valorant und weitere Games, organisierte Sessions und alles rund ums Zocken in der Community.',
   },
   {
     color: { bg: 'rgba(59,130,246,0.08)', border: 'rgba(59,130,246,0.2)', text: '#2563eb' },
@@ -48,7 +48,6 @@ const TOPICS = [
   },
 ];
 
-const MC_TAGS = ['Survival', '500+ Mods', 'Tech & Magic', 'Quests', 'Community'];
 
 export default function CommunityPage() {
   return (
@@ -65,8 +64,8 @@ export default function CommunityPage() {
             Werde Teil von<br />
             <span style={{ color: 'var(--accent)' }}>Flux Network.</span>
           </h1>
-          <p>Discord, Minecraft &amp; mehr, eine aktive Community rund um Technik, Gaming und Entwicklung.</p>
-          <a href="https://discord.gg/D9GwqWpwHT" className="btn-primary" target="_blank" rel="noopener">
+          <p>Eine aktive Community rund um Technik, Gaming und Entwicklung, komm auf unseren Discord.</p>
+          <a href="https://discord.gg/flux-network" className="btn-primary" target="_blank" rel="noopener">
             Discord beitreten →
           </a>
         </div>
@@ -92,9 +91,9 @@ export default function CommunityPage() {
             </div>
             <div className="discord-card-body">
               <div className="discord-card-name">Flux Network</div>
-              <div className="discord-card-meta">discord.gg/D9GwqWpwHT</div>
+              <div className="discord-card-meta">discord.gg/flux-network</div>
               <DiscordStats />
-              <a href="https://discord.gg/D9GwqWpwHT" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex' }}>
+              <a href="https://discord.gg/flux-network" className="btn-primary" target="_blank" rel="noopener" style={{ display: 'inline-flex' }}>
                 Beitreten →
               </a>
             </div>
@@ -123,93 +122,13 @@ export default function CommunityPage() {
                 </div>
                 <h3>{topic.title}</h3>
                 <p>{topic.text}</p>
-                <a
-                  href="https://discord.gg/D9GwqWpwHT"
-                  className="btn-ghost"
-                  target="_blank"
-                  rel="noopener"
-                  style={{ fontSize: '0.82rem', padding: '6px 14px' }}
-                >
-                  Zum Channel →
-                </a>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* MINECRAFT */}
-      <section className="comm-section">
-        <div className="container">
-          <div className="comm-section-label">
-            <span className="dot" style={{ background: '#4ade80' }} />
-            MINECRAFT
-          </div>
-          <h2 className="comm-section-title">Unser Modded Server</h2>
-          <p className="comm-section-sub">
-            All The Mods 10, hunderte Mods, endlose Möglichkeiten. Tritt unserem Server bei und bau mit der Community.
-          </p>
-
-          <div className="mc-card">
-            <div className="mc-card-header">
-              <div className="mc-card-icon">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" />
-                </svg>
-              </div>
-              <div>
-                <div className="mc-card-title">Flux Network · ATM10</div>
-                <div className="mc-card-version">All The Mods 10 · v8.0 · MC 1.21.1</div>
-              </div>
-              <div className="mc-online-dot" title="Server online" />
-            </div>
-
-            <div className="mc-card-body">
-              <div className="mc-info-grid">
-                {[
-                  { label: 'Modpack', val: 'All The Mods 10' },
-                  { label: 'Version', val: '8.0' },
-                  { label: 'Minecraft', val: '1.21.1' },
-                  { label: 'Modloader', val: 'NeoForge' },
-                ].map(item => (
-                  <div key={item.label} className="mc-info-item">
-                    <span className="mc-info-label">{item.label}</span>
-                    <span className="mc-info-val">{item.val}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mc-ip-row">
-                <div>
-                  <div className="mc-ip-label">Server-IP</div>
-                  <div className="mc-ip-val">mc.flux0.dev</div>
-                </div>
-                <CopyButton text="mc.flux0.dev" />
-              </div>
-
-              <div className="mc-tags">
-                {MC_TAGS.map(tag => (
-                  <span key={tag} className="mc-tag">
-                    <span className="mc-tag-dot" />
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <p style={{ fontSize: '0.82rem', color: 'var(--muted)', lineHeight: '1.6', margin: '0' }}>
-                Das Modpack herunterladen:{' '}
-                <a href="https://www.curseforge.com/minecraft/modpacks/all-the-mods-10" target="_blank" rel="noopener" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: '600' }}>
-                  CurseForge →
-                </a>
-                {' '}oder{' '}
-                <a href="https://modrinth.com/modpack/all-the-mods-10" target="_blank" rel="noopener" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: '600' }}>
-                  Modrinth →
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PartnerStrip />
 
       <SiteFooter />
       <CookieNotice />
