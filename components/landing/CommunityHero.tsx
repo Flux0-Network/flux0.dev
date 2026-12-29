@@ -7,10 +7,6 @@ export default function CommunityHero() {
 
   return (
     <section className="hero hero--center container">
-      <span className="hero-eyebrow" data-reveal>
-        Community
-      </span>
-
       <h1 className="hero-title" data-reveal data-reveal-delay="80">
         {lang === 'de' ? (
           <>Werde Teil von <em>Flux Network</em>.</>
