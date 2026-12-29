@@ -122,11 +122,6 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', fn);
   }, [menuOpen]);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [menuOpen]);
-
   const displayName = user?.global_name ?? user?.username ?? null;
 
   return (
@@ -201,42 +196,42 @@ export default function Navbar() {
             )}
           </button>
         </div>
-      </div>
 
-      {/* ── Floating mobile menu ────────────────── */}
-      <div
-        className={`site-header-mobile${menuOpen ? ' site-header-mobile--open' : ''}`}
-        aria-hidden={!menuOpen}
-        role="dialog"
-        aria-label="Navigation"
-      >
-        <nav>
-          {NAV_LINKS.map(link =>
-            link.external ? (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener"
-                className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-                {link.label[lang]}
+        {/* ── Floating mobile menu ────────────────── */}
+        <div
+          className={`site-header-mobile${menuOpen ? ' site-header-mobile--open' : ''}`}
+          aria-hidden={!menuOpen}
+          role="dialog"
+          aria-label="Navigation"
+        >
+          <nav>
+            {NAV_LINKS.map(link =>
+              link.external ? (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener"
+                  className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                  {link.label[lang]}
+                </a>
+              ) : link.href.startsWith('#') ? (
+                <a key={link.href} href={link.href}
+                  className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                  {link.label[lang]}
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href}
+                  className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                  {link.label[lang]}
+                </Link>
+              )
+            )}
+          </nav>
+          {!user && (
+            <div className="mobile-nav-footer">
+              <a href="/dashboard" className="mobile-nav-cta" onClick={() => setMenuOpen(false)}>
+                Login
               </a>
-            ) : link.href.startsWith('#') ? (
-              <a key={link.href} href={link.href}
-                className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-                {link.label[lang]}
-              </a>
-            ) : (
-              <Link key={link.href} href={link.href}
-                className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
-                {link.label[lang]}
-              </Link>
-            )
+            </div>
           )}
-        </nav>
-        {!user && (
-          <div className="mobile-nav-footer">
-            <a href="/dashboard" className="mobile-nav-cta" onClick={() => setMenuOpen(false)}>
-              Login
-            </a>
-          </div>
-        )}
+        </div>
       </div>
     </header>
   );
