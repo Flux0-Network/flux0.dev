@@ -7,6 +7,7 @@ export const UPDATES = [
     tagCls:  'cl-tag--vreo',
     title:   'Meme-Launchpad, Widgets und Votes',
     tagline: 'Starte deinen eigenen Meme-Coin.',
+    image:   '/updates/vreo-beta-5.png',
     descDe:  'Vreo setzt voll auf die Börse: Mit dem Meme-Launchpad starten Mitglieder eigene Coins wie bei pump.fun, echte Trending-Memes sind mit Spielgeld handelbar, und Copytrading und Sammelkarten kommen als Beta dazu. Das Dashboard bekommt anpassbare Widgets, Vreo eigene Icons, und Votes auf top.gg werden jetzt sofort gezählt und belohnt.',
     changes: [
       'Meme-Launchpad: /pump oder der neue Beitrag „🐸 Meme-Launchpad“ im Economy-Forum. Eigene Coins starten, jeder Kauf macht den Coin teurer, ab der Aufstiegsschwelle wird er ein normaler Wert der Börse mit Chart und Hebel',
@@ -387,6 +388,8 @@ export const UPDATES = [
 export type Update = typeof UPDATES[number];
 
 export function ogUrl(u: Update, base = '') {
+  // Eigenes Banner, falls vorhanden, sonst das automatisch erzeugte
+  if ('image' in u && u.image) return `${base}${u.image}`;
   const p = new URLSearchParams({
     product: u.product,
     version: u.version,
