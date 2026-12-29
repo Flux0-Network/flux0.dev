@@ -5,6 +5,7 @@ import type { UserData } from '@/lib/types';
 import DiscordAvatar from '@/components/DiscordAvatar';
 import { useLang } from '@/lib/i18n';
 import LangToggle from '@/components/LangToggle';
+import ThemeToggle from '@/components/ThemeToggle';
 
 interface Props {
   user: UserData;
@@ -55,6 +56,7 @@ export default function TopBar({ user, userName }: Props) {
         <kbd>⌘K</kbd>
       </button>
       <div className="dash-top-bar-spacer" />
+      <ThemeToggle />
       <LangToggle />
       <div
         className="dash-top-bar-profile"
