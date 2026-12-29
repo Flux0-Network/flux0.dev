@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SiteFooter from '@/components/landing/SiteFooter';
 import PartnerStrip from '@/components/landing/PartnerStrip';
+import CommunityHero from '@/components/landing/CommunityHero';
 import CookieNotice from '@/components/landing/CookieNotice';
 import DiscordStats from '@/components/landing/DiscordStats';
 
@@ -54,22 +55,7 @@ export default function CommunityPage() {
     <>
 
       {/* HERO */}
-      <div className="comm-hero">
-        <div className="container">
-          <div className="section-label-row" style={{ justifyContent: 'center', marginBottom: '16px' }}>
-            <span className="dot dot--grün" />
-            COMMUNITY
-          </div>
-          <h1>
-            Werde Teil von<br />
-            <span style={{ color: 'var(--accent)' }}>Flux Network.</span>
-          </h1>
-          <p>Eine aktive Community rund um Technik, Gaming und Entwicklung, komm auf unseren Discord.</p>
-          <a href="https://discord.gg/flux-network" className="btn-primary" target="_blank" rel="noopener">
-            Discord beitreten →
-          </a>
-        </div>
-      </div>
+      <CommunityHero />
 
       {/* DISCORD */}
       <section className="comm-section">
@@ -102,7 +88,7 @@ export default function CommunityPage() {
       </section>
 
       {/* THEMEN */}
-      <section className="comm-section">
+      <section className="comm-section" id="themen">
         <div className="container">
           <div className="comm-section-label">
             <span className="dot dot--gelb" />
