@@ -47,7 +47,7 @@ export default function ImpressumPage() {
             <div className="impressum-block">
               <h2>Kontakt</h2>
               <p>
-                E-Mail: <a href="mailto:support@lumaspace.de" className="impressum-link">support@lumaspace.de</a><br />
+                E-Mail: <a href="mailto:support@flux0.dev" className="impressum-link">support@flux0.dev</a><br />
                 Discord: <a href="https://discord.gg/yqQutP6EKV" target="_blank" rel="noopener" className="impressum-link">discord.gg/yqQutP6EKV</a>
               </p>
             </div>

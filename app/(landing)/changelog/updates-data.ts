@@ -1,5 +1,34 @@
 export const UPDATES = [
   {
+    slug:    'vreo-launchpad-widgets-votes-dez-2026',
+    date:    'Dez 2026',
+    product: 'Vreo',
+    version: 'Beta 5',
+    tagCls:  'cl-tag--vreo',
+    title:   'Meme-Launchpad, Widgets und Votes',
+    tagline: 'Starte deinen eigenen Meme-Coin.',
+    image:   '/updates/vreo-beta-5.png',
+    descDe:  'Vreo setzt voll auf die Börse: Mit dem Meme-Launchpad starten Mitglieder eigene Coins wie bei pump.fun, echte Trending-Memes sind mit Spielgeld handelbar, und Copytrading und Sammelkarten kommen als Beta dazu. Das Dashboard bekommt anpassbare Widgets, Vreo eigene Icons, und Votes auf top.gg werden jetzt sofort gezählt und belohnt.',
+    changes: [
+      'Meme-Launchpad: /pump oder der neue Beitrag „🐸 Meme-Launchpad“ im Economy-Forum. Eigene Coins starten, jeder Kauf macht den Coin teurer, ab der Aufstiegsschwelle wird er ein normaler Wert der Börse mit Chart und Hebel',
+      'Launchpad-Karten mit Fortschritt, King of the Hill, Live-Feed aller Käufe und Warnung, wenn der Ersteller verkauft. Es entsteht kein Geld aus dem Nichts, ausgezahlt wird nur, was eingezahlt wurde',
+      'Echte Meme-Coins: DOGE, PEPE, BONK, WIF und mehr mit einem Klick handelbar, dazu die trendenden Coins von DexScreener (mit Mindest-Liquidität gegen Fake-Coins)',
+      'Copytrading (Beta): erfolgreichen Tradern folgen und ihre Hebel-Trades anteilig mitmachen. Alles über /copytrade, Trader-Werte ab 3 Trades im /profil',
+      'Sammelkarten (Beta): Serie „Neon Coast“ mit Gratis-Karte, Packs, Album, Tauschen und Verkaufen per /karten',
+      'Dashboard-Übersicht mit Widgets: Kennzahlen, Kurse, VreoMarkt, Rangliste, Launchpad, Mitglieder, Tickets und mehr. Über „Anpassen“ verschieben, vergrößern oder ausblenden',
+      'Votes: jeder Vote auf top.gg wird sofort gezählt und mit XP, Coins oder Rolle belohnt, am Wochenende doppelt. Erinnerung per DM nach 12 Stunden, in /vote geht es direkt zum Bewerten',
+      'Eigene Vreo-Icons statt Emojis in Nachrichten, Buttons und Menüs, echte Coin-Logos in den Börsen-Menüs',
+      'Klickbare Befehle: Befehle in Vreo-Texten lassen sich direkt anklicken',
+      'FAQ-Modul: häufige Fragen im Dashboard pflegen, Vreo antwortet im Chat und schlägt neue Einträge vor, dazu /faq',
+      'Zeitpläne veröffentlichen in Ankündigungskanälen automatisch, damit sie bei allen folgenden Servern ankommen',
+      '/geld für Mods und Admins: Coins geben, abziehen oder setzen. /massenrolle: bis zu drei Rollen an alle verteilen oder wegnehmen, mit Fortschritt und Stopp',
+      'Mod-Log: alle Mitglieder-Einträge landen in einem gemeinsamen Beitrag statt einem pro Mitglied',
+      'Zcash (ZEC) im Krypto-Katalog',
+      'Neue Startseite auf vreo.app mit Fokus auf die Börse, Launchpad-Szene im Showcase und einer Tour durch das echte Dashboard, auch am Handy',
+      'Fix: Votes wurden nicht immer gezählt und die Vote-Erinnerung kam nicht',
+    ],
+  },
+  {
     slug:    'vreo-terminal-turniere-dez-2026',
     date:    'Dez 2026',
     product: 'Vreo',
@@ -359,6 +388,8 @@ export const UPDATES = [
 export type Update = typeof UPDATES[number];
 
 export function ogUrl(u: Update, base = '') {
+  // Eigenes Banner, falls vorhanden, sonst das automatisch erzeugte
+  if ('image' in u && u.image) return `${base}${u.image}`;
   const p = new URLSearchParams({
     product: u.product,
     version: u.version,
