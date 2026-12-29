@@ -41,7 +41,7 @@ export default function DatenschutzPage() {
                 Sandbrink 7<br />
                 31558 Hagenburg<br />
                 Deutschland<br />
-                E-Mail: <a href="mailto:support@lumaspace.de" className="impressum-link">support@lumaspace.de</a>
+                E-Mail: <a href="mailto:flux0@gmx.de" className="impressum-link">flux0@gmx.de</a>
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export default function DatenschutzPage() {
               </p>
               <p style={{ marginTop: '12px' }}>
                 Zur Ausubung Ihrer Rechte wenden Sie sich bitte an:{' '}
-                <a href="mailto:support@lumaspace.de" className="impressum-link">support@lumaspace.de</a>
+                <a href="mailto:flux0@gmx.de" className="impressum-link">flux0@gmx.de</a>
               </p>
               <p style={{ marginTop: '12px' }}>
                 Sie haben zudem das Recht, sich bei einer Datenschutz-Aufsichtsbehorde uber die
