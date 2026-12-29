@@ -24,7 +24,7 @@ export default function HeroSection() {
           {lang === 'de' ? 'Produkte ansehen' : 'View products'}
         </Link>
         <a
-          href="https://discord.gg/D9GwqWpwHT"
+          href="https://discord.gg/flux-network"
           target="_blank"
           rel="noopener"
           className="btn-ghost"

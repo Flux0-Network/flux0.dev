@@ -17,7 +17,7 @@ type ThemePref = 'light' | 'dark' | 'system';
 
 const NAV_LINKS: { href: string; label: { de: string; en: string }; external?: boolean }[] = [
   { href: '#produkte',                        label: { de: 'Produkte', en: 'Products' } },
-  { href: 'https://discord.gg/flux-network',  label: { de: 'Community', en: 'Community' }, external: true },
+  { href: '/community',                       label: { de: 'Community', en: 'Community' } },
 ];
 
 function SunIcon() {

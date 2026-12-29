@@ -220,7 +220,7 @@ export default async function StorePage({ searchParams }: { searchParams?: Promi
                 Schreib uns auf Discord oder per E-Mail — wir besprechen dein Projekt und machen dir ein Angebot.
               </p>
               <a
-                href="https://discord.gg/D9GwqWpwHT"
+                href="https://discord.gg/flux-network"
                 className="store-card-cta"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -11,7 +11,7 @@ export default function DiscordStats() {
   const [stats, setStats] = useState<DiscordStats>({ members: '-', online: '-' });
 
   useEffect(() => {
-    fetch('https://discord.com/api/v9/invites/D9GwqWpwHT?with_counts=true')
+    fetch('https://discord.com/api/v9/invites/flux-network?with_counts=true')
       .then(r => r.ok ? r.json() : null)
       .then((data) => {
         if (!data) return;

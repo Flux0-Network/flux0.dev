@@ -91,7 +91,7 @@ export default function CommandPalette({ isAdmin, onNavigate }: Props) {
       },
     }));
     const actions: CmdItem[] = [
-      { id: 'act-discord', label: lang === 'de' ? 'Community (Discord) öffnen' : 'Open community (Discord)', group: 'Aktionen', svg: ICON_DISCORD, run: () => { window.open('https://discord.gg/D9GwqWpwHT', '_blank', 'noopener'); setOpen(false); } },
+      { id: 'act-discord', label: lang === 'de' ? 'Community (Discord) öffnen' : 'Open community (Discord)', group: 'Aktionen', svg: ICON_DISCORD, run: () => { window.open('https://discord.gg/flux-network', '_blank', 'noopener'); setOpen(false); } },
       { id: 'act-logout', label: lang === 'de' ? 'Ausloggen' : 'Log out', group: 'Aktionen', svg: ICON_LOGOUT, run: () => { window.location.href = '/api/logout'; } },
     ];
     return [...prod, ...nav, ...actions];
