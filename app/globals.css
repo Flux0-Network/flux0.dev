@@ -126,7 +126,7 @@ a {
   .dash-sidebar-footer a .dash-sidenav-label { display: block; }
 }
 /* Mobile menu scaffolding (hidden on desktop) */
-.dash-fab, .dash-sidebar-mobilehead, .dash-mobile-backdrop { display: none; }
+.dash-fab, .dash-sidebar-mobilehead, .dash-mobile-backdrop, .dash-sidebar-prefs { display: none; }
 @media (max-width: 700px) {
   .dash-body { flex-direction: column; position: relative; }
   /* Sidebar becomes a slide-in drawer from the right */
@@ -150,6 +150,7 @@ a {
   .dash-sidenav-icon { width: 19px; height: 19px; }
   .dash-sidenav-grouplabel { display: block; }
   .dash-sidebar-footer { display: block; }
+  .dash-sidebar-prefs { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; margin-top: auto; border-top: 1px solid var(--border); }
   .dash-mobile-backdrop.open { display: block; position: fixed; inset: 0; z-index: 310; background: rgba(0,0,0,.45); animation: dashFade .2s ease; }
   .dash-main { flex: 1; overflow: hidden; order: 1; }
   .dash-panel { padding: 18px 16px; }

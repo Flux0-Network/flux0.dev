@@ -2,6 +2,8 @@
 
 import type { PanelId } from './DashboardClient';
 import { useLang } from '@/lib/i18n';
+import ThemeToggle from '@/components/ThemeToggle';
+import LangToggle from '@/components/LangToggle';
 
 interface NavItem {
   id: PanelId;
@@ -111,6 +113,12 @@ export default function Sidebar({ isAdmin, activePanel, onNavigate, mobileOpen =
           </button>
         ))}
       </nav>
+      {/* Theme/Sprache: nur mobil, auf Desktop sitzen sie in der TopBar */}
+      <div className="dash-sidebar-prefs">
+        <ThemeToggle />
+        <LangToggle />
+      </div>
+
       <div className="dash-sidebar-footer">
         <a href="/api/logout" title={lang === "de" ? "Ausloggen" : "Log out"}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
